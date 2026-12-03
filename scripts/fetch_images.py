@@ -115,6 +115,92 @@ def fetch_one(emoji: str, cache: dict[str, str]) -> tuple[str | None, bytes, str
     return None, b"", "、".join(tried) or "沒有候選檔名"
 
 
+TOPIC_FILE = DATA / "topics.xlsx"
+TOPIC_COLUMNS = ("id", "name_en", "name_zh", "emoji", "order", "image")
+
+
+def read_topics() -> tuple[list[dict[str, Any]], list[str]]:
+    workbook = load_workbook(TOPIC_FILE, read_only=True, data_only=True)
+    sheet = workbook[workbook.sheetnames[0]]
+    rows = list(sheet.iter_rows(values_only=True))
+    header = [str(cell) for cell in rows[0]]
+    data = [dict(zip(header, row)) for row in rows[1:] if row and row[0]]
+    return cast("list[dict[str, Any]]", data), header
+
+
+def write_topics(rows: Sequence[dict[str, Any]]) -> None:
+    workbook = Workbook()
+    sheet = workbook.active
+    if sheet is None:
+        raise RuntimeError("openpyxl 沒有建立預設工作表")
+    sheet.title = "topics"
+    sheet.append(list(TOPIC_COLUMNS))
+    for cell in sheet[1]:
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill("solid", fgColor="FFF3C4")
+    for row in sorted(rows, key=lambda item: int(item["order"])):
+        sheet.append([row.get(column) or None for column in TOPIC_COLUMNS])
+    for index, width in enumerate([14, 18, 16, 8, 8, 26], start=1):
+        sheet.column_dimensions[get_column_letter(index)].width = width
+    sheet.freeze_panes = "A2"
+    workbook.save(TOPIC_FILE)
+
+
+def run_topics(args: argparse.Namespace, cache: dict[str, str]) -> int:
+    r"""主題卡圖：topics.xlsx 的 emoji → images/topic_{id}.svg。
+
+    檔名固定加 `topic_` 前綴 —— 契約的 image_value 不允許子目錄
+    （`^images/[a-z0-9_-]+\.(svg|png|webp)$`），靠前綴跟單字圖區隔。
+    """
+    rows, _header = read_topics()
+    targets = [row for row in rows if args.force or not str(row.get("image") or "").strip()]
+    log("START", "開始轉主題圖", targets=len(targets), dry_run=args.dry_run)
+    if not targets:
+        log("DONE", "主題圖都已換完")
+        return 0
+
+    failures: list[str] = []
+    resolved: dict[str, tuple[str | None, bytes, str]] = {}
+    to_fetch = sorted({str(row["emoji"]) for row in targets})
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for emoji, outcome in zip(to_fetch, pool.map(lambda item: fetch_one(item, cache), to_fetch)):
+            resolved[emoji] = outcome
+
+    converted = 0
+    for row in targets:
+        emoji = str(row["emoji"])
+        name, payload, reason = resolved[emoji]
+        if name is None:
+            failures.append(f"{row['id']}（{emoji}）：{reason}")
+            continue
+        target = IMAGES / f"topic_{row['id']}.svg"
+        if args.dry_run:
+            log("PLAN", "將寫入", id=row["id"], emoji=emoji, twemoji=name, bytes=len(payload))
+            continue
+        tmp = IMAGES / f".topic_{row['id']}.svg.tmp"
+        tmp.write_bytes(payload)
+        os.replace(tmp, target)
+        issues = validate_svg(target)
+        if issues:
+            failures.append(f"{row['id']}：寫入後檢查失敗 {'；'.join(issues)}")
+            continue
+        cache[emoji] = name
+        row["image"] = f"images/topic_{row['id']}.svg"
+        converted += 1
+
+    for leftover in IMAGES.glob(".*.svg.tmp"):
+        leftover.unlink(missing_ok=True)
+
+    if not args.dry_run and converted:
+        write_topics(rows)
+        save_map(cache)
+
+    log("DONE", "主題圖完成", converted=converted, failed=len(failures))
+    for failure in failures:
+        log("FAIL", failure)
+    return 1 if failures else 0
+
+
 def read_words() -> tuple[list[dict[str, Any]], list[str]]:
     workbook = load_workbook(DATA / "words.xlsx", read_only=True, data_only=True)
     sheet = workbook[workbook.sheetnames[0]]
@@ -165,6 +251,12 @@ def check_all() -> int:
         str(row["image_value"]).removeprefix("images/")
         for row in rows if str(row.get("image_type") or "") == "file"
     }
+    topic_rows, _ = read_topics()
+    topic_referenced = {
+        str(row["image"]).removeprefix("images/")
+        for row in topic_rows if str(row.get("image") or "").strip()
+    }
+    referenced |= topic_referenced
     files = {path.name for path in IMAGES.glob("*.svg")}
     problems: list[str] = []
 
@@ -182,6 +274,9 @@ def check_all() -> int:
           f"（平均 {total_bytes / max(len(files), 1):.0f} B）")
     if still_emoji:
         print(f"仍是 emoji 的：{len(still_emoji)} 個 → {still_emoji[:8]}{' …' if len(still_emoji) > 8 else ''}")
+    topic_missing = [str(row["id"]) for row in topic_rows if not str(row.get("image") or "").strip()]
+    if topic_missing:
+        print(f"主題仍是 emoji 的：{len(topic_missing)} 個 → {topic_missing[:8]}")
     if problems:
         print(f"✗ 有 {len(problems)} 個問題：")
         for problem in problems:
@@ -198,10 +293,14 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--ids", help="只處理這些 id（逗號分隔）")
     parser.add_argument("--limit", type=int, help="只處理前 N 個（除錯用）")
     parser.add_argument("--check", action="store_true", help="只驗證已下載的 SVG，不下載")
+    parser.add_argument("--topics", action="store_true", help="改處理主題卡圖（topics.xlsx）")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     if args.check:
         return check_all()
+    if args.topics:
+        IMAGES.mkdir(parents=True, exist_ok=True)
+        return run_topics(args, load_map())
 
     IMAGES.mkdir(parents=True, exist_ok=True)
     rows, header = read_words()

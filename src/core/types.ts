@@ -36,6 +36,8 @@ export interface Word {
   image: WordImage;
   example: Example | null;
   ipa: string | null;
+  /** 家長參考用：義項來源、取第幾種讀音、圖片來源；沒有就是 null */
+  note: string | null;
   audio: AudioPaths;
 }
 
@@ -43,7 +45,10 @@ export interface Topic {
   id: string;
   name_en: string;
   name_zh: string;
+  /** 舊的 emoji，保留下來當 image 的 fallback 與資料稽核用 */
   emoji: string;
+  /** 主題卡圖；與 Word.image 共用同一種 discriminated union */
+  image: WordImage;
   order: number;
   word_count: number;
 }
@@ -64,4 +69,5 @@ export interface Content {
   manifest: Manifest;
 }
 
-export const SUPPORTED_SCHEMA_VERSION = 1;
+/** v2：Topic 多了 image、Word 多了 note（build_data 會擋版本不符） */
+export const SUPPORTED_SCHEMA_VERSION = 2;

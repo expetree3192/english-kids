@@ -83,9 +83,14 @@ npm run add -- --topic greetings --manual-file data/inbox/greetings.tsv --update
 ```bash
 npm run images            # 預設只轉還是 emoji 的列（已轉的會跳過）
 npm run images -- --ids dog,cat --force    # 指定字重抓
-npm run check-images      # 驗證 SVG 本體與引用
+npm run images -- --topics                 # 主題卡圖（topics.xlsx → images/topic_{id}.svg）
+npm run check-images      # 驗證 SVG 本體與引用（含主題圖、孤兒檔）
 npm run data              # 重建 JSON（build 也會驗檔案大小）
 ```
+
+主題圖檔名固定加 `topic_` 前綴：契約的 `image_value` 不允許子目錄
+（`^images/[a-z0-9_-]+\.(svg|png|webp)$`），靠前綴跟單字圖區隔；`topics.xlsx`
+的 `image` 欄留空就退回用 `emoji` 顯示。
 
 規則與坑（都實測）：
 

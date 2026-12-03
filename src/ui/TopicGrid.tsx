@@ -1,4 +1,5 @@
 import type { Topic } from '../core/types';
+import { WordImage } from './WordImage';
 
 interface Props {
   topics: readonly Topic[];
@@ -21,9 +22,8 @@ export function TopicGrid({ topics, onSelect }: Props): React.JSX.Element {
               empty ? 'opacity-40' : 'active:bg-amber-50'
             }`}
           >
-            <span aria-hidden="true" className="text-4xl">
-              {topic.emoji}
-            </span>
+            {/* 主題圖與單字圖走同一條渲染路徑：換成 Twemoji 後風格才跟卡片一致 */}
+            <WordImage image={topic.image} alt={topic.name_en} className="text-4xl" />
             <span className="text-xl font-bold text-slate-800">{topic.name_zh}</span>
             <span className="text-base text-slate-600">{topic.name_en}</span>
             <span className="text-sm font-semibold text-amber-700">

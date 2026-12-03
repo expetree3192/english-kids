@@ -17,10 +17,11 @@ from scripts import build_data
 
 REAL_SCHEMA = Path(__file__).resolve().parents[1] / "data" / "schema.json"
 
+# v2 契約：topics 多了 image 欄（空字串 = 用 emoji 顯示）
 TOPICS_CSV = (
-    "id,name_en,name_zh,emoji,order\n"
-    "animals,Animals,動物,🐾,1\n"
-    "food,Food & Drink,食物與飲料,🍎,2\n"
+    "id,name_en,name_zh,emoji,order,image\n"
+    "animals,Animals,動物,🐾,1,\n"
+    "food,Food & Drink,食物與飲料,🍎,2,\n"
 )
 
 WORDS_CSV = (
@@ -72,7 +73,7 @@ def test_builds_three_json_files_with_expected_shape(tmp_path: Path) -> None:
     topics = read_json(out / "topics.json")
     words = read_json(out / "words.json")
 
-    assert topics["schema_version"] == 1
+    assert topics["schema_version"] == build_data.SCHEMA_VERSION == 2
     assert [t["id"] for t in topics["topics"]] == ["animals", "food"]
     assert [t["word_count"] for t in topics["topics"]] == [1, 1]
     assert [w["id"] for w in words["words"]] == ["dog", "apple"]
@@ -353,6 +354,71 @@ def test_image_path_must_not_be_absolute(tmp_path: Path) -> None:
     # 由 schema 的 image_value pattern 攔下（^images/...），訊息會提到 image_value
     assert "image_value" in issues_of(exc)
     assert "does not match" in issues_of(exc)
+
+
+# ------------------------------------------------------- v2：主題圖與 note ---
+
+VALID_SVG = (
+    b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">'
+    b'<path fill="#FFCC4D" d="M36 18a18 18 0 1 1-36 0 18 18 0 0 1 36 0"/>'
+    b'<circle cx="12" cy="15" r="2.5"/></svg>'
+)
+
+TOPICS_WITH_IMAGE = (
+    "id,name_en,name_zh,emoji,order,image\n"
+    "animals,Animals,動物,🐾,1,images/topic_animals.svg\n"
+    "food,Food & Drink,食物與飲料,🍎,2,\n"
+)
+
+
+def test_topic_image_becomes_file_type(tmp_path: Path) -> None:
+    root = make_project(tmp_path, topics=TOPICS_WITH_IMAGE)
+    (root / "public" / "images").mkdir(parents=True, exist_ok=True)
+    (root / "public" / "images" / "topic_animals.svg").write_bytes(VALID_SVG)
+    build_data.run(root)
+    topics = read_json(root / "public" / "data" / "topics.json")["topics"]
+    by_id = {topic["id"]: topic for topic in topics}
+    assert by_id["animals"]["image"] == {
+        "type": "file", "src": "images/topic_animals.svg", "alt": "Animals",
+    }
+    assert by_id["food"]["image"] == {"type": "emoji", "value": "🍎"}
+
+
+def test_missing_topic_image_is_rejected(tmp_path: Path) -> None:
+    root = make_project(tmp_path, topics=TOPICS_WITH_IMAGE)
+    with pytest.raises(build_data.DataError) as exc:
+        build_data.run(root)
+    assert "找不到主題圖" in issues_of(exc)
+
+
+def test_tiny_topic_image_is_rejected(tmp_path: Path) -> None:
+    root = make_project(tmp_path, topics=TOPICS_WITH_IMAGE)
+    (root / "public" / "images").mkdir(parents=True, exist_ok=True)
+    (root / "public" / "images" / "topic_animals.svg").write_bytes(b"<svg/>")
+    with pytest.raises(build_data.DataError) as exc:
+        build_data.run(root)
+    assert "主題圖太小" in issues_of(exc)
+
+
+def test_absolute_topic_image_path_is_rejected(tmp_path: Path) -> None:
+    topics = TOPICS_WITH_IMAGE.replace("images/topic_animals.svg", "/images/topic_animals.svg")
+    root = make_project(tmp_path, topics=topics)
+    with pytest.raises(build_data.DataError) as exc:
+        build_data.run(root)
+    assert "image" in issues_of(exc)
+
+
+def test_word_note_is_written_to_payload(tmp_path: Path) -> None:
+    words = WORDS_CSV.replace(
+        "A dog can run.,狗會跑。,/dɔɡ/,\n",
+        "A dog can run.,狗會跑。,/dɔɡ/,自動草稿：詞典首義是「狗」\n",
+    )
+    root = make_project(tmp_path, words=words)
+    build_data.run(root)
+    dog = read_json(root / "public" / "data" / "words.json")["words"][0]
+    assert dog["note"] == "自動草稿：詞典首義是「狗」"
+    apple = read_json(root / "public" / "data" / "words.json")["words"][1]
+    assert apple["note"] is None, "沒有 note 的列要給 null，不是空字串"
 
 
 def test_schema_version_mismatch_is_rejected(tmp_path: Path) -> None:

@@ -1,6 +1,7 @@
 import type { Word } from '../core/types';
 import { SpeakButton } from './SpeakButton';
 import { WordImage } from './WordImage';
+import { WordNote } from './WordNote';
 
 interface Props {
   word: Word;
@@ -53,6 +54,10 @@ export function WordCard({ word, onSpeak, learned = false }: Props): React.JSX.E
           <span className="ml-2 text-base text-slate-500">{word.example.zh}</span>
         </p>
       ) : null}
+
+      <div className="mt-2 border-t border-amber-50 pt-1">
+        <WordNote note={word.note} />
+      </div>
 
       <div className="mt-3 flex justify-end">
         <SpeakButton

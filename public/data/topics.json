@@ -1,10 +1,15 @@
 {
-  "content_hash": "sha256:cce8eec1f5b8a4d2b3389f25b77d1da2cb77b6cd38c23b50d30b4ea9daf253be",
-  "schema_version": 1,
+  "content_hash": "sha256:3d752379af6bd9e0e297a2f14ca63d46e8e9cf136c2db6ec72885f61335f83b8",
+  "schema_version": 2,
   "topics": [
     {
       "emoji": "🐾",
       "id": "animals",
+      "image": {
+        "alt": "Animals",
+        "src": "images/topic_animals.svg",
+        "type": "file"
+      },
       "name_en": "Animals",
       "name_zh": "動物",
       "order": 1,
@@ -13,6 +18,11 @@
     {
       "emoji": "🍎",
       "id": "food",
+      "image": {
+        "alt": "Food & Drink",
+        "src": "images/topic_food.svg",
+        "type": "file"
+      },
       "name_en": "Food & Drink",
       "name_zh": "食物與飲料",
       "order": 2,
@@ -21,6 +31,11 @@
     {
       "emoji": "🎨",
       "id": "colors",
+      "image": {
+        "alt": "Colors & Shapes",
+        "src": "images/topic_colors.svg",
+        "type": "file"
+      },
       "name_en": "Colors & Shapes",
       "name_zh": "顏色與形狀",
       "order": 3,
@@ -29,6 +44,11 @@
     {
       "emoji": "👨‍👩‍👧",
       "id": "family",
+      "image": {
+        "alt": "Family",
+        "src": "images/topic_family.svg",
+        "type": "file"
+      },
       "name_en": "Family",
       "name_zh": "家人",
       "order": 4,
@@ -37,6 +57,11 @@
     {
       "emoji": "🖐️",
       "id": "body",
+      "image": {
+        "alt": "My Body",
+        "src": "images/topic_body.svg",
+        "type": "file"
+      },
       "name_en": "My Body",
       "name_zh": "身體",
       "order": 5,
@@ -45,6 +70,11 @@
     {
       "emoji": "✏️",
       "id": "school",
+      "image": {
+        "alt": "School Things",
+        "src": "images/topic_school.svg",
+        "type": "file"
+      },
       "name_en": "School Things",
       "name_zh": "文具與學校",
       "order": 6,
@@ -53,6 +83,11 @@
     {
       "emoji": "🏃",
       "id": "actions",
+      "image": {
+        "alt": "Actions",
+        "src": "images/topic_actions.svg",
+        "type": "file"
+      },
       "name_en": "Actions",
       "name_zh": "動作",
       "order": 7,
@@ -61,6 +96,11 @@
     {
       "emoji": "🔢",
       "id": "numbers",
+      "image": {
+        "alt": "Numbers",
+        "src": "images/topic_numbers.svg",
+        "type": "file"
+      },
       "name_en": "Numbers",
       "name_zh": "數字",
       "order": 8,
@@ -69,6 +109,11 @@
     {
       "emoji": "👕",
       "id": "clothes",
+      "image": {
+        "alt": "Clothes",
+        "src": "images/topic_clothes.svg",
+        "type": "file"
+      },
       "name_en": "Clothes",
       "name_zh": "衣服",
       "order": 9,
@@ -77,6 +122,11 @@
     {
       "emoji": "🌦️",
       "id": "weather",
+      "image": {
+        "alt": "Weather",
+        "src": "images/topic_weather.svg",
+        "type": "file"
+      },
       "name_en": "Weather",
       "name_zh": "天氣",
       "order": 10,
@@ -85,6 +135,11 @@
     {
       "emoji": "🚌",
       "id": "transport",
+      "image": {
+        "alt": "Transport",
+        "src": "images/topic_transport.svg",
+        "type": "file"
+      },
       "name_en": "Transport",
       "name_zh": "交通工具",
       "order": 11,
@@ -93,6 +148,11 @@
     {
       "emoji": "😊",
       "id": "feelings",
+      "image": {
+        "alt": "Feelings",
+        "src": "images/topic_feelings.svg",
+        "type": "file"
+      },
       "name_en": "Feelings",
       "name_zh": "感覺",
       "order": 12,
@@ -101,6 +161,11 @@
     {
       "emoji": "⏰",
       "id": "time",
+      "image": {
+        "alt": "Time & Days",
+        "src": "images/topic_time.svg",
+        "type": "file"
+      },
       "name_en": "Time & Days",
       "name_zh": "時間與日子",
       "order": 13,
@@ -109,6 +174,11 @@
     {
       "emoji": "👩‍⚕️",
       "id": "jobs",
+      "image": {
+        "alt": "Jobs",
+        "src": "images/topic_jobs.svg",
+        "type": "file"
+      },
       "name_en": "Jobs",
       "name_zh": "職業",
       "order": 14,
@@ -117,6 +187,11 @@
     {
       "emoji": "👋",
       "id": "greetings",
+      "image": {
+        "alt": "Greetings",
+        "src": "images/topic_greetings.svg",
+        "type": "file"
+      },
       "name_en": "Greetings",
       "name_zh": "打招呼",
       "order": 15,
@@ -125,6 +200,11 @@
     {
       "emoji": "🏫",
       "id": "classroom",
+      "image": {
+        "alt": "Classroom English",
+        "src": "images/topic_classroom.svg",
+        "type": "file"
+      },
       "name_en": "Classroom English",
       "name_zh": "教室用語",
       "order": 16,

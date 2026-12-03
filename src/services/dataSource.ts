@@ -70,6 +70,9 @@ function assertTopicShape(topic: unknown, index: number): asserts topic is Topic
   if (typeof candidate.name_zh !== 'string' || typeof candidate.emoji !== 'string') {
     throw new DataLoadError(`${where} (${candidate.id}) 缺少 name_zh / emoji`);
   }
+  if (!candidate.image || (candidate.image.type !== 'emoji' && candidate.image.type !== 'file')) {
+    throw new DataLoadError(`${where} (${candidate.id}) image.type 不合法`);
+  }
 }
 
 /** 載入三份 JSON 並組成單一 Content（前端只認這一個物件）。 */

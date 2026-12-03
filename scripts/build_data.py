@@ -33,13 +33,14 @@ import opencc
 from jsonschema import Draft202012Validator
 from opencc import OpenCC
 
-SCHEMA_VERSION = 1
+# v2：topics 多了可選的 image（Twemoji 圖檔路徑）；words 的 payload 多了 note
+SCHEMA_VERSION = 2
 
 WORD_COLUMNS: tuple[str, ...] = (
     "id", "word", "pos", "zh", "topic", "level",
     "image_type", "image_value", "example_en", "example_zh", "ipa", "note",
 )
-TOPIC_COLUMNS: tuple[str, ...] = ("id", "name_en", "name_zh", "emoji", "order")
+TOPIC_COLUMNS: tuple[str, ...] = ("id", "name_en", "name_zh", "emoji", "order", "image")
 
 # ★ CSV 全部是字串；只有這兩個欄位在輸出前要轉成 int。
 COLUMN_TYPES: dict[str, type] = {"level": int, "order": int}
@@ -406,6 +407,19 @@ def check_cross_row(
                     f"（{image_path.stat().st_size} B < {MIN_IMAGE_BYTES} B）"
                 )
 
+    for topic in topics:
+        src = str(topic.get("image") or "").strip()
+        if not src:
+            continue
+        image_path = public_dir / src
+        if not image_path.is_file():
+            issues.append(f"topics: {topic.get('id')} 找不到主題圖 public/{src}")
+        elif image_path.stat().st_size < MIN_IMAGE_BYTES:
+            issues.append(
+                f"topics: {topic.get('id')} 主題圖太小 public/{src}"
+                f"（{image_path.stat().st_size} B < {MIN_IMAGE_BYTES} B）"
+            )
+
     used = {str(w.get("topic", "")) for w in words}
     empty_topics = [t for t in topic_ids if t not in used]
     if empty_topics:
@@ -444,12 +458,20 @@ def build_payload(
         key = str(word.get("topic", ""))
         count_by_topic[key] = count_by_topic.get(key, 0) + 1
 
+    def topic_image(topic: dict[str, Any]) -> dict[str, Any]:
+        """主題圖與單字圖用同一種 discriminated union，前端只認 type。"""
+        src = str(topic.get("image") or "").strip()
+        if src:
+            return {"type": "file", "src": src, "alt": str(topic["name_en"])}
+        return {"type": "emoji", "value": topic["emoji"]}
+
     topics_out = [
         {
             "id": t["id"],
             "name_en": t["name_en"],
             "name_zh": t["name_zh"],
             "emoji": t["emoji"],
+            "image": topic_image(t),
             "order": int(t["order"]),
             "word_count": count_by_topic.get(str(t["id"]), 0),
         }
@@ -486,6 +508,8 @@ def build_payload(
                 "image": image,
                 "example": example,
                 "ipa": word.get("ipa"),
+                # 家長參考用的註記（義項來源、取第幾種讀音、圖片來源）；沒有就 null
+                "note": (str(word.get("note")).strip() or None) if word.get("note") else None,
                 "audio": {
                     # 相對路徑、不帶開頭斜線：前端以 import.meta.env.BASE_URL 解析（PLAN §2.3）
                     "normal": f"audio/words/{wid}.mp3",

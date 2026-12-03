@@ -313,7 +313,7 @@ def test_parse_create_topic_accepts_explicit_id() -> None:
     row, issues = add_words.parse_create_topic("classroom,Classroom English,教室用語,🏫,16")
     assert issues == []
     assert row == {"id": "classroom", "name_en": "Classroom English",
-                   "name_zh": "教室用語", "emoji": "🏫", "order": 16}
+                   "name_zh": "教室用語", "emoji": "🏫", "order": 16, "image": ""}
 
 
 def test_parse_create_topic_requires_five_fields() -> None:

@@ -318,7 +318,7 @@ def read_topics() -> list[dict[str, Any]]:
     return cast("list[dict[str, Any]]", [dict(zip(header, r)) for r in rows[1:] if r and r[0]])
 
 
-TOPIC_COLUMNS = ("id", "name_en", "name_zh", "emoji", "order")
+TOPIC_COLUMNS = ("id", "name_en", "name_zh", "emoji", "order", "image")
 
 
 def write_topics(rows: Sequence[dict[str, Any]]) -> None:
@@ -332,8 +332,8 @@ def write_topics(rows: Sequence[dict[str, Any]]) -> None:
         cell.font = Font(bold=True)
         cell.fill = PatternFill("solid", fgColor="FFF3C4")
     for row in sorted(rows, key=lambda item: int(item["order"])):
-        sheet.append([row[column] for column in TOPIC_COLUMNS])
-    for index, width in enumerate([14, 18, 16, 8, 8], start=1):
+        sheet.append([row.get(column) or None for column in TOPIC_COLUMNS])
+    for index, width in enumerate([14, 18, 16, 8, 8, 26], start=1):
         letter = sheet.cell(row=1, column=index).column_letter
         sheet.column_dimensions[letter].width = width
     sheet.freeze_panes = "A2"
@@ -369,6 +369,8 @@ def parse_create_topic(spec: str) -> tuple[dict[str, Any] | None, list[str]]:
         "name_zh": name_zh,
         "emoji": emoji,
         "order": order,
+        # 主題圖留空 → 先用 emoji 顯示；之後跑 npm run images -- --topics 會補上
+        "image": "",
     }, []
 
 

@@ -14,6 +14,7 @@ function word(id: string, topic: string): Word {
     image: { type: 'emoji', value: '🐶' },
     example: null,
     ipa: null,
+    note: null,
     audio: { normal: `audio/words/${id}.mp3`, slow: `audio/words/${id}.slow.mp3` },
   };
 }

@@ -839,3 +839,35 @@ banana → /bəˈnænə/    computer → /kəmˈpjuːtɚ/    watermelon → /ˈw
 
 **版面驗證（CDP 模擬 + 量測，不是目視）**：390×844、390×640、1440×700 三種視窗，
 卡片模式逐張掃 30 張：`clipY = 0`、`clipX = 0`、`offscreen = 0`（按鈕沒有一顆掉出視窗）。
+
+---
+
+## Task 17：主題卡換圖（契約 v2）+ note 進 UI
+
+**契約 v2**（`schemaVersion` 1 → 2，前後端一起改，build 會擋版本不符）
+
+| 變更 | 內容 |
+|---|---|
+| `topics.image`（新增，可選） | `images/topic_{id}.svg`；空值＝退回用 emoji。schema pattern 不允許子目錄，所以靠 `topic_` 前綴區隔 |
+| `words.note` 進 payload | 原本只存在 xlsx，前端看不到；現在有值才輸出、沒有給 `null` |
+| 前端型別 | `Topic.image: WordImage`（與 `Word.image` 共用 discriminated union）、`Word.note: string \| null` |
+| build 驗證 | 主題圖也驗「存在 + 大小 ≥ 150 B」，與單字圖同一條規則 |
+
+**主題圖**：16 個主題全部換成 Twemoji（`--topics` 模式），`fetch_images.py --check`
+顯示 312 檔 / 459.9 KB（296 單字 + 16 主題，平均 1,509 B）。
+
+**note 顯示**：新增 `WordNote` 元件（`<details>` 收合，標題「ℹ️ 家長參考」），
+列表卡與卡片模式都有。內容按「；」拆成清單。
+
+**兩個設計判斷**
+
+1. 過濾開發用資訊：`圖：Twemoji 1f43b` 是追溯用的 codepoint、`自動草稿：規則判定無疑義`
+   等於沒說 → 兩者都濾掉。實測 296 字裡 **114 個**仍有教學意義的註記（義項來源、
+   取第幾種讀音、台灣用語改寫），**182 個**過濾後為空就不顯示。
+2. `WordNote` 必須**先過濾再判斷空**：第一版在過濾前 `if (!note) return null`，
+   結果 34 張卡全部長出一個空的「ℹ️ 家長參考」（點開什麼都沒有）。改成
+   `lines.length === 0 → return null` 後只剩 7 張該有的（動物主題）。
+
+**量測**：390×844 下主題圖 36×36 px（`text-4xl` × `1em`）、16/16 載入、0 破圖；
+whale 展開註記後卡高 324 px、`scrollWidth == clientWidth`（無溢出）；bear 無註記時
+不渲染 details。

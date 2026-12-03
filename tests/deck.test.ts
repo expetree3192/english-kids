@@ -13,12 +13,16 @@ function word(id: string, topic: string, level = 1): Word {
     image: { type: 'emoji', value: '🐶' },
     example: null,
     ipa: null,
+    note: null,
     audio: { normal: `audio/words/${id}.mp3`, slow: `audio/words/${id}.slow.mp3` },
   };
 }
 
 function topic(id: string, order: number): Topic {
-  return { id, name_en: id, name_zh: id, emoji: '🐾', order, word_count: 0 };
+  return {
+    id, name_en: id, name_zh: id, emoji: '🐾',
+    image: { type: 'emoji', value: '🐾' }, order, word_count: 0,
+  };
 }
 
 const WORDS: Word[] = [

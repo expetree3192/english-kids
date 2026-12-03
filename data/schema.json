@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://expetree3192.github.io/english-kids/data/schema.json",
   "title": "Kids English content contract",
-  "description": "words.csv / topics.csv 的欄位契約（唯一真相）。build_data.py 用 jsonschema 套件直接載入本檔驗證每一列，避免「文件寫一套、程式檢查另一套」的漂移。跨列規則（id 唯一、topic 必須存在、資產存在）由 build_data.py 另外實作。",
-  "schemaVersion": 1,
+  "description": "words / topics（csv 或 xlsx） 的欄位契約（唯一真相）。build_data.py 用 jsonschema 套件直接載入本檔驗證每一列，避免「文件寫一套、程式檢查另一套」的漂移。跨列規則（id 唯一、topic 必須存在、資產存在）由 build_data.py 另外實作。 v2：topics 新增可選 image 欄；words 的 payload 帶 note。",
+  "schemaVersion": 2,
   "$defs": {
     "id": {
       "type": "string",
@@ -22,13 +22,41 @@
     "topicRow": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name_en", "name_zh", "emoji", "order"],
+      "required": [
+        "id",
+        "name_en",
+        "name_zh",
+        "emoji",
+        "order"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name_en": { "type": "string", "minLength": 2, "maxLength": 40 },
-        "name_zh": { "type": "string", "minLength": 1, "maxLength": 20 },
-        "emoji": { "$ref": "#/$defs/emoji" },
-        "order": { "type": "integer", "minimum": 1, "maximum": 99 }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name_en": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "name_zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "emoji": {
+          "$ref": "#/$defs/emoji"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^(images/[a-z0-9_-]+\\.(webp|png|svg))?$",
+          "description": "主題卡圖檔的相對路徑（Twemoji SVG）。空字串代表退回用 emoji 顯示。"
+        }
       }
     },
     "wordRow": {
@@ -45,7 +73,9 @@
         "image_value"
       ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
         "word": {
           "type": "string",
           "minLength": 1,
@@ -55,7 +85,16 @@
         },
         "pos": {
           "type": "string",
-          "enum": ["noun", "verb", "adj", "adv", "pron", "prep", "num", "phrase"]
+          "enum": [
+            "noun",
+            "verb",
+            "adj",
+            "adv",
+            "pron",
+            "prep",
+            "num",
+            "phrase"
+          ]
         },
         "zh": {
           "type": "string",
@@ -64,14 +103,22 @@
           "pattern": "^\\S(?:.*\\S)?$",
           "description": "繁體中文釋義，前後不得有空白。給小孩看的，必須人工校對。"
         },
-        "topic": { "$ref": "#/$defs/id" },
+        "topic": {
+          "$ref": "#/$defs/id"
+        },
         "level": {
           "type": "integer",
           "minimum": 1,
           "maximum": 3,
           "description": "1=中年級入門、2=中年級進階、3=高年級。"
         },
-        "image_type": { "type": "string", "enum": ["emoji", "file"] },
+        "image_type": {
+          "type": "string",
+          "enum": [
+            "emoji",
+            "file"
+          ]
+        },
         "image_value": {
           "type": "string",
           "minLength": 1,
@@ -83,18 +130,30 @@
           "maxLength": 120,
           "pattern": "^[A-Za-z0-9][A-Za-z0-9 ,.'?!\\-]*$"
         },
-        "example_zh": { "type": "string", "maxLength": 120 },
+        "example_zh": {
+          "type": "string",
+          "maxLength": 120
+        },
         "ipa": {
           "type": "string",
           "maxLength": 60,
           "pattern": "^\\/.*\\/$",
           "description": "含斜線的 IPA，如 /dɔɡ/。給家長參考，MVP 前端不顯示。"
         },
-        "note": { "type": "string", "maxLength": 200 }
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "image_type": { "const": "file" } } },
+          "if": {
+            "properties": {
+              "image_type": {
+                "const": "file"
+              }
+            }
+          },
           "then": {
             "properties": {
               "image_value": {
@@ -103,7 +162,11 @@
             }
           },
           "else": {
-            "properties": { "image_value": { "$ref": "#/$defs/emoji" } }
+            "properties": {
+              "image_value": {
+                "$ref": "#/$defs/emoji"
+              }
+            }
           }
         }
       ]
@@ -111,7 +174,11 @@
   },
   "type": "object",
   "properties": {
-    "topicRow": { "$ref": "#/$defs/topicRow" },
-    "wordRow": { "$ref": "#/$defs/wordRow" }
+    "topicRow": {
+      "$ref": "#/$defs/topicRow"
+    },
+    "wordRow": {
+      "$ref": "#/$defs/wordRow"
+    }
   }
 }

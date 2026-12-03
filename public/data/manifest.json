@@ -4,7 +4,7 @@
     "missing": [],
     "present": 592
   },
-  "content_hash": "sha256:cce8eec1f5b8a4d2b3389f25b77d1da2cb77b6cd38c23b50d30b4ea9daf253be",
+  "content_hash": "sha256:3d752379af6bd9e0e297a2f14ca63d46e8e9cf136c2db6ec72885f61335f83b8",
   "counts": {
     "topics": 16,
     "words": 296
@@ -13,5 +13,5 @@
     "emoji": 0,
     "file": 296
   },
-  "schema_version": 1
+  "schema_version": 2
 }

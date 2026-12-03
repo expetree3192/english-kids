@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { Word } from '../core/types';
 import { SpeakButton } from '../ui/SpeakButton';
 import { WordImage } from '../ui/WordImage';
+import { WordNote } from '../ui/WordNote';
 
 interface Props {
   words: readonly Word[];
@@ -84,6 +85,9 @@ export function CardDeckView({ words, index, onNavigate, onSpeak, onExit }: Prop
           </p>
         ) : null}
       </div>
+
+      {/* 收合的註記只佔一行，展開時吃掉的是 group 的彈性高度，不會把控制列推出去 */}
+      <WordNote note={word.note} align="center" />
 
       <div className="grid grid-cols-4 gap-2">
         <SpeakButton
