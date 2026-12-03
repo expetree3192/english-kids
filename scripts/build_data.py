@@ -350,7 +350,31 @@ def check_cross_row(
     word_ids = [str(w["id"]) for w in words]
     duplicated_words = sorted({i for i in word_ids if word_ids.count(i) > 1})
     if duplicated_words:
-        issues.append(f"words.csv: id 重複 {duplicated_words}")
+        issues.append(f"words: id 重複 {duplicated_words}")
+
+    # 同一個英文單字不能有兩個詞條：聽音選圖時發音相同、兩張圖都成立，題目無解。
+    seen_words: dict[str, str] = {}
+    for word in words:
+        text = str(word.get("word", "")).strip().lower()
+        if not text:
+            continue
+        if text in seen_words:
+            issues.append(f"words: 單字 '{text}' 重複（{seen_words[text]} 與 {word.get('id')}）—— 發音相同會讓聽音選圖無解")
+        else:
+            seen_words[text] = str(word.get("id"))
+
+    # 同一主題內 emoji 不得重複：否則題目會出現兩張一樣的圖。
+    emoji_by_topic: dict[tuple[str, str], str] = {}
+    for word in words:
+        if word.get("image_type") != "emoji":
+            continue
+        key = (str(word.get("topic")), str(word.get("image_value")))
+        if key in emoji_by_topic:
+            issues.append(
+                f"words: 主題 {key[0]} 的 emoji {key[1]} 重複（{emoji_by_topic[key]} 與 {word.get('id')}）"
+            )
+        else:
+            emoji_by_topic[key] = str(word.get("id"))
 
     topic_set = set(topic_ids)
     for word in words:
@@ -544,6 +568,13 @@ def run(root: Path) -> dict[str, Any]:
         raise DataError(issues)
 
     cross_issues, warnings = check_cross_row(topics, words, public_dir)
+    counts: dict[str, int] = {}
+    for word in words:
+        topic_id = str(word.get("topic", ""))
+        counts[topic_id] = counts.get(topic_id, 0) + 1
+    topic_order_ids = [str(t["id"]) for t in sorted(topics, key=lambda t: int(t["order"]))]
+    _log(logging.INFO, "TOPICS", "各主題字數", **{k: counts.get(k, 0) for k in topic_order_ids})
+
     for warning in warnings:
         _log(logging.WARNING, "WARN", warning)
     if cross_issues:

@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:1e2f387ebab55ac0f6284ce6394c80176b6c60805207f2b951dea805a5e773e0",
+  "content_hash": "sha256:24289fae6cc61f5fc7579dd8471b3199b07110eea9fe16dfb9c97d2a70eac8aa",
   "schema_version": 1,
   "topics": [
     {
@@ -8,7 +8,7 @@
       "name_en": "Animals",
       "name_zh": "動物",
       "order": 1,
-      "word_count": 15
+      "word_count": 28
     },
     {
       "emoji": "🍎",
@@ -16,7 +16,7 @@
       "name_en": "Food & Drink",
       "name_zh": "食物與飲料",
       "order": 2,
-      "word_count": 15
+      "word_count": 28
     },
     {
       "emoji": "🎨",
@@ -24,7 +24,7 @@
       "name_en": "Colors & Shapes",
       "name_zh": "顏色與形狀",
       "order": 3,
-      "word_count": 10
+      "word_count": 16
     },
     {
       "emoji": "👨‍👩‍👧",
@@ -32,7 +32,7 @@
       "name_en": "Family",
       "name_zh": "家人",
       "order": 4,
-      "word_count": 10
+      "word_count": 12
     },
     {
       "emoji": "🖐️",
@@ -40,7 +40,7 @@
       "name_en": "My Body",
       "name_zh": "身體",
       "order": 5,
-      "word_count": 12
+      "word_count": 16
     },
     {
       "emoji": "✏️",
@@ -48,7 +48,7 @@
       "name_en": "School Things",
       "name_zh": "文具與學校",
       "order": 6,
-      "word_count": 14
+      "word_count": 24
     },
     {
       "emoji": "🏃",
@@ -56,7 +56,7 @@
       "name_en": "Actions",
       "name_zh": "動作",
       "order": 7,
-      "word_count": 12
+      "word_count": 30
     },
     {
       "emoji": "🔢",
@@ -64,6 +64,54 @@
       "name_en": "Numbers",
       "name_zh": "數字",
       "order": 8,
+      "word_count": 16
+    },
+    {
+      "emoji": "👕",
+      "id": "clothes",
+      "name_en": "Clothes",
+      "name_zh": "衣服",
+      "order": 9,
+      "word_count": 16
+    },
+    {
+      "emoji": "🌦️",
+      "id": "weather",
+      "name_en": "Weather",
+      "name_zh": "天氣",
+      "order": 10,
+      "word_count": 12
+    },
+    {
+      "emoji": "🚌",
+      "id": "transport",
+      "name_en": "Transport",
+      "name_zh": "交通工具",
+      "order": 11,
+      "word_count": 16
+    },
+    {
+      "emoji": "😊",
+      "id": "feelings",
+      "name_en": "Feelings",
+      "name_zh": "感覺",
+      "order": 12,
+      "word_count": 12
+    },
+    {
+      "emoji": "⏰",
+      "id": "time",
+      "name_en": "Time & Days",
+      "name_zh": "時間與日子",
+      "order": 13,
+      "word_count": 12
+    },
+    {
+      "emoji": "👩‍⚕️",
+      "id": "jobs",
+      "name_en": "Jobs",
+      "name_zh": "職業",
+      "order": 14,
       "word_count": 12
     }
   ]

@@ -184,6 +184,26 @@ def test_duplicate_id_is_rejected(tmp_path: Path) -> None:
     assert "dog" in issues_of(exc)
 
 
+def test_duplicate_word_text_is_rejected(tmp_path: Path) -> None:
+    """同一個英文單字兩個詞條（例如 orange 橘子／橘色）→ 聽音選圖發音相同，題目無解。"""
+    broken = WORDS_CSV + "orange2,apple,noun,蘋果,food,1,emoji,🍊,I eat one.,我吃一顆。,/ˈæpəl/,\n"
+    root = make_project(tmp_path, words=broken)
+    with pytest.raises(build_data.DataError) as exc:
+        build_data.run(root)
+    assert "重複" in issues_of(exc)
+    assert "apple" in issues_of(exc)
+
+
+def test_duplicate_emoji_in_same_topic_is_rejected(tmp_path: Path) -> None:
+    """同主題兩張一樣的圖 → 題目出現兩個相同選項。"""
+    # 兩列都放在 animals、用同一個 emoji（同主題才算重複）
+    broken = WORDS_CSV.replace("apple,apple,noun,蘋果,food,1,emoji,🍎", "apple,apple,noun,蘋果,animals,1,emoji,🐶")
+    root = make_project(tmp_path, words=broken)
+    with pytest.raises(build_data.DataError) as exc:
+        build_data.run(root)
+    assert "emoji" in issues_of(exc)
+
+
 def test_unknown_topic_is_rejected(tmp_path: Path) -> None:
     broken = WORDS_CSV.replace("apples", "x").replace("apple,apple,noun,蘋果,food", "apple,apple,noun,蘋果,space")
     root = make_project(tmp_path, words=broken)
