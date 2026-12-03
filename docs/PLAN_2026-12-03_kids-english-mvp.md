@@ -1,6 +1,6 @@
 # 兒童英文單字圖卡網站（Kids English Flashcards）— MVP 實作計畫
 
-> 狀態：**MVP 功能全部完成並上線 https://expetree3192.github.io/english-kids/（Task 0–10 完成）；剩 Task 11（進度保存）與 Task 12（補到 100 字）**
+> 狀態：**MVP 全部完成並上線 https://expetree3192.github.io/english-kids/（Task 0–11 完成）；剩 Task 12（補到 100 字，中譯來源已定為 ECDICT + 人工校對）**
 > 版本：v5（2026-12-03 — v5 加入 Task 7 出題核心與 QuizView 上線；v4＝Pages 部署；v3＝Task 1 與自我開發循環；v2＝決策與 Task 0；v1＝初稿）
 > 目標讀者：實作者（含未來的 AI agent）＋ 家長（維護者）
 
@@ -453,10 +453,42 @@ D:\APP\Web\english-kids\
 - 主題字不足 4 個時自動退回全部單字出題，並記 `[UI][QUIZ-POOL-FALLBACK]`（實測：動物只有 2 個字 → poolSize 9）。
 - 實測（production build）：6 題答案不重複、計分正確、走完結果頁、再玩一次回到 1/6 ⭐0、ERROR 0。
 
-### Task 11：`core/progress.ts` + localStorage
-驗收：重整頁面後星星數保留；`localStorage` 內容符合 `schema_version`。
+### Task 11：`core/progress.ts` + localStorage — ✅ **已完成（2026-12-03 18:20）**
 
-### Task 12：資料補到 60 字 + 中文校對 + 驗收
+產出 `src/core/progress.ts` + `tests/progress.test.ts`（**13 個測試**）。
+- `record / isLearned(答對 3 次) / learnedIds / learnedCount / reset / subscribe`，storage 以介面注入 → 測試在 node 就能跑，不需要瀏覽器。
+- 壞資料（JSON 壞、`schemaVersion` 不符、欄位型別錯、負數）→ **重置並記 WARN**，不讓 App 掛掉；寫入失敗（無痕模式／配額）→ 只記 WARN，作答流程照常。
+- UI：測驗作答寫入進度；首頁顯示「已學會 N / 9」；學會的字卡改 ⭐ 並加深綠框。
+
+**實測（線上正式網址）**：
+| 檢查 | 結果 |
+|---|---|
+| 清空後首頁 | 已學會 0 / 9 |
+| 一輪 6 題全對 | localStorage 6 筆 `correct=1` |
+| 重新載入 | 6 筆完整保留（`{three:1, mother:1, dog:1, pencil:1, apple:1, cat:1}`） |
+| 把 dog/cat 設為 `correct=3` 後重載 | 首頁 **2 / 9**、兩張卡出現 ⭐ |
+| 邊界 | `correct=2` 不算學會（實測 dog=2 時仍顯示 🔊 與琥珀框） |
+| ERROR | 0 |
+
+### Task 12：資料補到 100 字 + 中文校對 + 驗收
+
+**中文釋義的來源決策（2026-12-03 實測）**
+
+| 來源 | 有中譯 | 授權 | 實測結論 |
+|---|---|---|---|
+| 108 課綱附錄五字彙表 | ❌ **沒有** | 政府文件 | 純字母排序、只有英文，不能當中譯來源 |
+| LTTC GEPT Kids 參考字表（685 字） | ✅ | **著作權屬 LTTC** | 有主題分類與中譯，但**不能抄** |
+| **ECDICT**（skywind3000） | ✅ | **MIT** | 27/27 命中率；可用但需前處理 |
+| 埃森美語整理版 | ✅ | 自撰，有著作權 | 不能抄 |
+
+ECDICT 實測（本機 63 MB CSV）得到四個必須處理的問題：
+
+1. **譯文用字面 `\n` 分隔語意**（不是真換行）→ `translation.replace('\\n', '\n')` 才能切行。
+2. **首義項常不是兒童需要的義項**：`ruler` → 「統治者」（文具主題要的是「尺」）、`dog` → 「狗, 壞蛋」、`red` → 4 個義項。14 個抽樣字裡 **12 個需要人看一眼**。
+3. **音標不是 IPA**：`'æpl`（缺重音符號）、`bә'nɑ:nә`（用西里爾字母 ә）→ **不能填進 `ipa` 欄位**；新字先留空（schema 允許），或用 CMUdict 轉。
+4. **混雜領域標記**：`[网络]`、`[医]`、`[计]` 行要先濾掉。
+
+**結論**：字典能省「打字」，省不了「挑義項」。作法＝`scripts/draft_words.py` 產出 `data/words.draft.csv`（英文／首義／主題／`⚠請確認` 標記），由家長校對中文後存回 `words.csv`。91 字估計 5–10 分鐘。
 `python scripts/check_assets.py` → 0 缺圖、0 缺音、0 簡體字。
 人工檢查：中文釋義全部由人看過（**不接受未校對的機翻**）。
 
@@ -615,3 +647,7 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 35 | Task 10b 實測 | 把 `info()` 寫在 `useMemo` 裡 → StrictMode 下每輪記兩筆 `QUIZ-START`（副作用放在 memo 是 anti-pattern） | 移到 `useEffect`；用 production build 驗證 `MOUNT=1, QUIZ-START=1` |
 | 36 | Task 7 測試 | `preferTopic` 語意模糊（只影響干擾項，不限制答案）→ 測試紅了才發現 | 改名 `distractorTopic` 並在 docstring 寫清楚 |
 | 37 | 部署 skill | GitHub Pages 把 mp3 的 content-type 回成 `audio/mp3`，本機 preview 是 `audio/mpeg` | 驗收只斷言 `startswith('audio/')`；已寫回 skill `github-pages-deploy` |
+| 38 | Task 11 測試 | `execute_code` 的直譯器沒有 `opencc`（只有專案 venv 有），在裡面跑含 OpenCC 的探針會 ModuleNotFoundError | 探針一律用 `./.venv/Scripts/python.exe` 執行 |
+| 39 | Task 12 研究 | 108 課綱字表**沒有中譯**；LTTC GEPT Kids 有中譯但著作權屬 LTTC | 中譯改用 MIT 授權的 ECDICT，並保留人工校對關卡 |
+| 40 | Task 12 研究 | ECDICT 的 `translation` 用字面 `\n` 分隔語意（不是真換行），直接 split('\n') 切不開 | 先 `replace('\\n','\n')` 再切行 |
+| 41 | Task 12 研究 | ECDICT 首義項常不是兒童要的義項（`ruler`→統治者）、音標非標準 IPA（西里爾 `ә`） | 產出 draft 並標記待確認；`ipa` 對新字暫留空 |
