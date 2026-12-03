@@ -1,0 +1,77 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # 內容 JSON 與音檔都 commit 在 repo 裡，所以 CI 不需要 edge-tts。
+      # 但 build_data.py 需要 jsonschema + opencc 才能重跑，用來抓
+      # 「改了 data/*.csv 卻忘記重跑 npm run data」這種不一致。
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install data pipeline deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install jsonschema opencc-python-reimplemented
+
+      - name: Verify generated data is up to date
+        run: |
+          python scripts/build_data.py
+          if ! git diff --exit-code -- public/data; then
+            echo "::error::public/data 與 data/*.csv 不同步：請在本機執行 npm run data 後再 commit"
+            exit 1
+          fi
+
+      - name: Unit tests (js core)
+        run: npm test
+
+      - name: Unit tests (data pipeline)
+        run: |
+          pip install pytest
+          python -m pytest -q tests/test_build_data.py
+
+      - name: Build
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
