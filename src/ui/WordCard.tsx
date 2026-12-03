@@ -5,15 +5,21 @@ import { WordImage } from './WordImage';
 interface Props {
   word: Word;
   onSpeak: (word: Word, slow: boolean) => void;
+  /** 答對 3 次以上（進度存 localStorage） */
+  learned?: boolean;
 }
 
 /**
  * 單字卡：整張卡（圖 + 英文）就是發音按鈕 —— 小孩會直覺地去摸圖片。
  * 慢速是獨立按鈕，避免「點兩下」這種需要教學的互動。
  */
-export function WordCard({ word, onSpeak }: Props): React.JSX.Element {
+export function WordCard({ word, onSpeak, learned = false }: Props): React.JSX.Element {
   return (
-    <article className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-amber-200">
+    <article
+      className={`rounded-3xl bg-white p-4 shadow-sm ring-1 ${
+        learned ? 'ring-2 ring-emerald-300' : 'ring-amber-200'
+      }`}
+    >
       <button
         type="button"
         onClick={() => onSpeak(word, false)}
@@ -29,7 +35,7 @@ export function WordCard({ word, onSpeak }: Props): React.JSX.Element {
           {word.ipa ? <span className="block font-mono text-xs text-slate-400">{word.ipa}</span> : null}
         </span>
         <span aria-hidden="true" className="text-3xl">
-          🔊
+          {learned ? '⭐' : '🔊'}
         </span>
       </button>
 

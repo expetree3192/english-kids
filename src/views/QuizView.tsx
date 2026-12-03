@@ -15,6 +15,8 @@ interface Props {
   seed: number;
   onSpeak: (word: Word, slow: boolean) => void;
   onExit: () => void;
+  /** 作答結果寫入學習進度（答對 3 次 → 學會） */
+  onRecord: (wordId: string, correct: boolean) => void;
 }
 
 const ROUND_SIZE = 6;
@@ -25,7 +27,7 @@ const ROUND_SIZE = 6;
  * 兒童回饋原則：答錯**不扣分、不變紅**，只把正確答案標出來並唸一次
  * （負向回饋會讓小孩關掉網頁，而我們要的是他願意再玩一輪）。
  */
-export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit }: Props): React.JSX.Element {
+export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit, onRecord }: Props): React.JSX.Element {
   // 重玩要在「同一個畫面」內換一輪題目；用 location.reload() 會把整個 App 重置回首頁（實測）。
   const [roundSeed, setRoundSeed] = useState(seed);
   const [index, setIndex] = useState(0);
@@ -118,6 +120,7 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit }: Props
     setPicked(choiceId);
     const right = isCorrect(question as Question, choiceId);
     if (right) setCorrectCount((value) => value + 1);
+    onRecord((question as Question).answer.id, right);
     info('UI', 'QUIZ-ANSWER', right ? '答對' : '答錯', {
       question: index + 1,
       answerId: question?.answer.id,
@@ -170,6 +173,8 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit }: Props
               type="button"
               onClick={() => choose(choice.id)}
               disabled={answered}
+              // 供自動化測試精準點到「正確答案」；不影響使用者（畫面上不顯示）
+              data-word-id={choice.id}
               // 讀屏不能唸出單字（那就直接給答案了），所以用序號
               aria-label={`選項 ${position + 1}`}
               className={`flex min-h-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ${ring} active:bg-amber-50`}

@@ -5,9 +5,10 @@ interface Props {
   topics: readonly Topic[];
   onSelect: (topicId: string) => void;
   wordCount: number;
+  learnedCount: number;
 }
 
-export function HomeView({ topics, onSelect, wordCount }: Props): React.JSX.Element {
+export function HomeView({ topics, onSelect, wordCount, learnedCount }: Props): React.JSX.Element {
   return (
     <section className="space-y-5">
       <header className="space-y-1">
@@ -15,7 +16,9 @@ export function HomeView({ topics, onSelect, wordCount }: Props): React.JSX.Elem
         <p className="text-sm text-slate-500">選一個主題，點圖片就會唸給你聽</p>
       </header>
       <TopicGrid topics={topics} onSelect={onSelect} />
-      <p className="text-center text-xs text-slate-400">目前共 {wordCount} 個單字</p>
+      <p className="text-center text-sm text-slate-500">
+        已學會 <span className="font-bold text-amber-700">{learnedCount}</span> / {wordCount} 個單字
+      </p>
     </section>
   );
 }

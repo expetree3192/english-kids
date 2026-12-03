@@ -5,6 +5,7 @@ import { info, warn } from './obs/logger';
 import type { AudioPlayer } from './services/audio';
 import { createAudioPlayer, missingAudioSet } from './services/audio';
 import { loadContent, logLoadFailure } from './services/dataSource';
+import { createProgressStore } from './core/progress';
 import { MIN_CHOICES } from './core/quiz';
 import { CardDeckView } from './views/CardDeckView';
 import { HomeView } from './views/HomeView';
@@ -27,6 +28,21 @@ export default function App(): React.JSX.Element {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [view, setView] = useState<View>({ name: 'home' });
   const playerRef = useRef<AudioPlayer | null>(null);
+
+  // lazy init：createProgressStore 只跑一次（不是每次 render 都讀 localStorage）
+  const [progress] = useState(() => createProgressStore(window.localStorage));
+  const [progressVersion, setProgressVersion] = useState(0);
+
+  useEffect(() => {
+    const unsubscribe = progress.subscribe(() => setProgressVersion((value) => value + 1));
+    return unsubscribe;
+  }, [progress]);
+
+  const learnedIds = useMemo(() => {
+    // progressVersion 是「換一輪」的觸發器：store 是 mutable 的，React 需要一個新值才知道要重算
+    void progressVersion;
+    return progress.learnedIds();
+  }, [progress, progressVersion]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -112,6 +128,7 @@ export default function App(): React.JSX.Element {
           <HomeView
             topics={topics}
             wordCount={content.words.length}
+            learnedCount={learnedIds.size}
             onSelect={(topicId) => setView({ name: 'topic', topicId })}
           />
         ) : null}
@@ -123,6 +140,7 @@ export default function App(): React.JSX.Element {
             onSpeak={speak}
             onExit={() => setView({ name: 'home' })}
             onEnterCards={() => setView({ name: 'cards', topicId: view.topicId, index: 0 })}
+            learnedIds={learnedIds}
             canQuiz={quizPool.length >= MIN_CHOICES}
             onStartQuiz={() => {
               if (quizPool.length < MIN_CHOICES) {
@@ -147,6 +165,15 @@ export default function App(): React.JSX.Element {
             distractorTopic={distractorTopic}
             seed={view.seed}
             onSpeak={speak}
+            onRecord={(wordId, correct) => {
+              progress.record(wordId, correct);
+              info('Core', 'PROGRESS', '已記錄作答', {
+                wordId,
+                correct,
+                correctTotal: progress.get(wordId)?.correct,
+                learned: progress.isLearned(wordId),
+              });
+            }}
             onExit={() => setView({ name: 'topic', topicId: view.topicId })}
           />
         ) : null}

@@ -11,6 +11,8 @@ interface Props {
   onStartQuiz: () => void;
   /** 題庫是否湊得出 4 個選項（不足時按鈕顯示為準備中） */
   canQuiz: boolean;
+  /** 已學會的單字 id */
+  learnedIds: ReadonlySet<string>;
 }
 
 export function TopicView({
@@ -21,6 +23,7 @@ export function TopicView({
   onEnterCards,
   onStartQuiz,
   canQuiz,
+  learnedIds,
 }: Props): React.JSX.Element {
   if (!topic) {
     return (
@@ -72,7 +75,7 @@ export function TopicView({
 
       <div className="space-y-3">
         {words.map((word) => (
-          <WordCard key={word.id} word={word} onSpeak={onSpeak} />
+          <WordCard key={word.id} word={word} onSpeak={onSpeak} learned={learnedIds.has(word.id)} />
         ))}
       </div>
 
