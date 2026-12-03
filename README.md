@@ -5,8 +5,11 @@
 
 ## 線上網址
 
-部署在 GitHub Pages：`https://<帳號>.github.io/<repo名>/`
-（`vite.config.ts` 的 `base` 必須是 `/<repo名>/`，改 repo 名就要同步改。）
+**https://expetree3192.github.io/english-kids/** — 已部署，手機可直接開（HTTPS、不需同網段）。
+
+- repo：`expetree3192/english-kids`（public），push 到 `main` 由 GitHub Actions 自動部署。
+- `vite.config.ts` 的 `base` 必須等於 `/<repo名>/`；改 repo 名就要同步改這裡並重驗。
+- 驗證紀錄：HTML 634B、JS 235129B、CSS 14089B、`words.json` 4175B、`cat.mp3` 5228B 全部 200；缺檔正確回 404（本機 `vite preview` 會用 index.html 回 200，別被騙）。
 
 ## 本機開發
 

@@ -1,7 +1,7 @@
 # 兒童英文單字圖卡網站（Kids English Flashcards）— MVP 實作計畫
 
-> 狀態：**Task 0（可行性）與 Task 1（專案骨架）已完成並實測通過；Task 2 待核准**
-> 版本：v3（2026-12-03 — v3 加入 Task 1 實測結果與「自我開發循環」章節；v2＝決策與 Task 0；v1＝初稿）
+> 狀態：**已上線 https://expetree3192.github.io/english-kids/（Task 0–6、8、9、10a 完成）；剩 Task 7 + QuizView**
+> 版本：v4（2026-12-03 — v4 加入 GitHub Pages 部署完成與線上驗證；v3＝Task 1 與自我開發循環；v2＝決策與 Task 0；v1＝初稿）
 > 目標讀者：實作者（含未來的 AI agent）＋ 家長（維護者）
 
 **Goal:** 做一個給國小中年級（四年級程度）小孩用的靜態網頁：主題分類 → 圖片＋英文單字 → 點擊即發音，並附一個聽音選圖小測驗；資料由 CSV 驅動，新增單字不需要改程式。
@@ -92,7 +92,18 @@ GitHub Pages 把網站掛在 `/english-kids/` 子路徑下，任何以 `/` 開�
 - Pages CDN 會快取 JSON 約 10 分鐘。資料更新後要能看到新字，fetch 需帶 build id：`data/words.json?v=__BUILD_ID__`。
 - 路由：MVP 只有 4 個畫面，用 `useReducer` 管 `view` 狀態，**不引入 react-router**（Pages 對 SPA 的 404 fallback 不友善，狀態式路由同時解決這個問題）。
 
-**手機實機測試（還沒上 Pages 時）**
+### 部署現況（v4 已完成）
+
+| 項目 | 結果 |
+|---|---|
+| repo | `expetree3192/english-kids`（public） |
+| Pages | `build_type=workflow`，push `main` 自動部署 |
+| 網址 | **https://expetree3192.github.io/english-kids/** |
+| CI | Install → Typecheck → **產物與 CSV 同步檢查** → vitest → pytest → build → deploy 全綠 |
+| 線上實測 | `[Data][LOAD] topics:8 words:9 audioPresent:18/18 ms:239`；真實點擊 → `[Audio][EVENT-PLAY]` **63ms**；ERROR 0 |
+| 缺檔行為 | Pages 回 **404**（正確）；本機 `vite preview` 會用 index.html 回 200（驗證時要自己注意） |
+
+**手機實機測試（還沒上 Pages 時用，現已不需要）**
 ```bash
 npm run dev -- --host          # 監聽 0.0.0.0
 # 手機連同一個 Wi-Fi，開 http://<PC-LAN-IP>:5173/english-kids/
