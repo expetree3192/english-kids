@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:601c79e2394d8cb9a5ed6d4976a665de5a0409e53b4356a03964b214608ae3b2",
+  "content_hash": "sha256:cce8eec1f5b8a4d2b3389f25b77d1da2cb77b6cd38c23b50d30b4ea9daf253be",
   "schema_version": 1,
   "words": [
     {
@@ -17,7 +17,7 @@
         "src": "images/bear.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bɛr/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -39,7 +39,7 @@
         "src": "images/bee.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/biː/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -61,7 +61,7 @@
         "src": "images/bird.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bɝːd/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -105,7 +105,7 @@
         "src": "images/chicken.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈtʃɪkən/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -127,7 +127,7 @@
         "src": "images/cow.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kaʊ/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -149,7 +149,7 @@
         "src": "images/dog.svg",
         "type": "file"
       },
-      "ipa": "/dɔɡ/",
+      "ipa": "/dɔːɡ/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -171,7 +171,7 @@
         "src": "images/duck.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/dʌk/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -193,7 +193,7 @@
         "src": "images/fish.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/fɪʃ/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -215,7 +215,7 @@
         "src": "images/frog.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/frɑːɡ/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -237,7 +237,7 @@
         "src": "images/horse.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/hɔːrs/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -259,7 +259,7 @@
         "src": "images/mouse.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/maʊs/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -281,7 +281,7 @@
         "src": "images/panda.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpændə/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -303,7 +303,7 @@
         "src": "images/pig.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pɪɡ/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -325,7 +325,7 @@
         "src": "images/rabbit.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈræbət/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -347,7 +347,7 @@
         "src": "images/snake.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sneɪk/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -369,7 +369,7 @@
         "src": "images/turtle.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈtɝːtəl/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -391,7 +391,7 @@
         "src": "images/whale.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/weɪl/",
       "level": 1,
       "pos": "noun",
       "topic": "animals",
@@ -413,7 +413,7 @@
         "src": "images/butterfly.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈbʌtɚˌflaɪ/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -435,7 +435,7 @@
         "src": "images/crocodile.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈkrɑːkəˌdaɪl/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -457,7 +457,7 @@
         "src": "images/deer.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/dɪr/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -479,7 +479,7 @@
         "src": "images/dolphin.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈdɑːlfən/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -501,7 +501,7 @@
         "src": "images/elephant.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɛləfənt/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -523,7 +523,7 @@
         "src": "images/goat.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡoʊt/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -545,7 +545,7 @@
         "src": "images/lion.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈlaɪən/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -567,7 +567,7 @@
         "src": "images/monkey.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈmʌŋkiː/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -589,7 +589,7 @@
         "src": "images/owl.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/aʊl/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -611,7 +611,7 @@
         "src": "images/penguin.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpɛŋɡwən/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -633,7 +633,7 @@
         "src": "images/rooster.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈruːstɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -655,7 +655,7 @@
         "src": "images/sheep.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ʃiːp/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -677,7 +677,7 @@
         "src": "images/squirrel.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈskwɝːəl/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -699,7 +699,7 @@
         "src": "images/tiger.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈtaɪɡɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -721,7 +721,7 @@
         "src": "images/wolf.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/wʊlf/",
       "level": 2,
       "pos": "noun",
       "topic": "animals",
@@ -743,7 +743,7 @@
         "src": "images/kangaroo.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˌkæŋɡɚˈuː/",
       "level": 3,
       "pos": "noun",
       "topic": "animals",
@@ -787,7 +787,7 @@
         "src": "images/banana.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bəˈnænə/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -809,7 +809,7 @@
         "src": "images/bread.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/brɛd/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -831,7 +831,7 @@
         "src": "images/cake.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/keɪk/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -853,7 +853,7 @@
         "src": "images/candy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈkændiː/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -875,7 +875,7 @@
         "src": "images/carrot.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈkærət/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -897,7 +897,7 @@
         "src": "images/cheese.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tʃiːz/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -919,7 +919,7 @@
         "src": "images/cookie.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈkʊkiː/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -941,7 +941,7 @@
         "src": "images/corn.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kɔːrn/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -963,7 +963,7 @@
         "src": "images/egg.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɛɡ/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -985,7 +985,7 @@
         "src": "images/grape.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡreɪp/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1007,7 +1007,7 @@
         "src": "images/ice_cream.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/aɪs kriːm/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1029,7 +1029,7 @@
         "src": "images/juice.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/dʒuːs/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1051,7 +1051,7 @@
         "src": "images/lemon.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈlɛmən/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1073,7 +1073,7 @@
         "src": "images/milk.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/mɪlk/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1095,7 +1095,7 @@
         "src": "images/noodle.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈnuːdəl/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1117,7 +1117,7 @@
         "src": "images/onion.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈʌnjən/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1139,7 +1139,7 @@
         "src": "images/orange.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɔːrəndʒ/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1161,7 +1161,7 @@
         "src": "images/pizza.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpiːtsə/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1183,7 +1183,7 @@
         "src": "images/potato.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pəˈteɪˌtoʊ/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1205,7 +1205,7 @@
         "src": "images/rice.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/raɪs/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1227,7 +1227,7 @@
         "src": "images/soup.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/suːp/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1249,7 +1249,7 @@
         "src": "images/tea.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tiː/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1271,7 +1271,7 @@
         "src": "images/tomato.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/təˈmeɪˌtoʊ/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1293,7 +1293,7 @@
         "src": "images/water.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈwɔːtɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "food",
@@ -1315,7 +1315,7 @@
         "src": "images/avocado.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˌævəˈkɑːdoʊ/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1337,7 +1337,7 @@
         "src": "images/donut.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈdoʊˌnʌt/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1359,7 +1359,7 @@
         "src": "images/hamburger.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈhæmbɚɡɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1381,7 +1381,7 @@
         "src": "images/mushroom.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈmʌʃruːm/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1403,7 +1403,7 @@
         "src": "images/peach.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/piːtʃ/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1425,7 +1425,7 @@
         "src": "images/sandwich.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsændwɪtʃ/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1447,7 +1447,7 @@
         "src": "images/strawberry.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈstrɔːˌbɛriː/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1469,7 +1469,7 @@
         "src": "images/watermelon.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈwɔːtɚˌmɛlən/",
       "level": 2,
       "pos": "noun",
       "topic": "food",
@@ -1491,7 +1491,7 @@
         "src": "images/black.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/blæk/",
       "level": 1,
       "pos": "adj",
       "topic": "colors",
@@ -1513,7 +1513,7 @@
         "src": "images/blue.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bluː/",
       "level": 1,
       "pos": "adj",
       "topic": "colors",
@@ -1535,7 +1535,7 @@
         "src": "images/brown.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/braʊn/",
       "level": 1,
       "pos": "adj",
       "topic": "colors",
@@ -1557,7 +1557,7 @@
         "src": "images/circle.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsɝːkəl/",
       "level": 1,
       "pos": "noun",
       "topic": "colors",
@@ -1579,7 +1579,7 @@
         "src": "images/cross.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/krɔːs/",
       "level": 1,
       "pos": "noun",
       "topic": "colors",
@@ -1601,7 +1601,7 @@
         "src": "images/green.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡriːn/",
       "level": 1,
       "pos": "adj",
       "topic": "colors",
@@ -1623,7 +1623,7 @@
         "src": "images/heart.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/hɑːrt/",
       "level": 1,
       "pos": "noun",
       "topic": "colors",
@@ -1645,7 +1645,7 @@
         "src": "images/red.svg",
         "type": "file"
       },
-      "ipa": "/red/",
+      "ipa": "/rɛd/",
       "level": 1,
       "pos": "adj",
       "topic": "colors",
@@ -1667,7 +1667,7 @@
         "src": "images/square.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/skwɛr/",
       "level": 1,
       "pos": "noun",
       "topic": "colors",
@@ -1689,7 +1689,7 @@
         "src": "images/star.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/stɑːr/",
       "level": 1,
       "pos": "noun",
       "topic": "colors",
@@ -1711,7 +1711,7 @@
         "src": "images/white.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/waɪt/",
       "level": 1,
       "pos": "adj",
       "topic": "colors",
@@ -1733,7 +1733,7 @@
         "src": "images/yellow.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈjɛloʊ/",
       "level": 1,
       "pos": "adj",
       "topic": "colors",
@@ -1755,7 +1755,7 @@
         "src": "images/arrow.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈæroʊ/",
       "level": 2,
       "pos": "noun",
       "topic": "colors",
@@ -1777,7 +1777,7 @@
         "src": "images/diamond.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈdaɪmənd/",
       "level": 2,
       "pos": "noun",
       "topic": "colors",
@@ -1799,7 +1799,7 @@
         "src": "images/purple.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpɝːpəl/",
       "level": 2,
       "pos": "adj",
       "topic": "colors",
@@ -1821,7 +1821,7 @@
         "src": "images/triangle.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈtraɪˌæŋɡəl/",
       "level": 2,
       "pos": "noun",
       "topic": "colors",
@@ -1843,7 +1843,7 @@
         "src": "images/baby.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈbeɪbiː/",
       "level": 1,
       "pos": "noun",
       "topic": "family",
@@ -1865,7 +1865,7 @@
         "src": "images/brother.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈbrʌðɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "family",
@@ -1887,7 +1887,7 @@
         "src": "images/family.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈfæməliː/",
       "level": 1,
       "pos": "noun",
       "topic": "family",
@@ -1909,7 +1909,7 @@
         "src": "images/father.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈfɑːðɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "family",
@@ -1931,7 +1931,7 @@
         "src": "images/mother.svg",
         "type": "file"
       },
-      "ipa": "/ˈmʌðər/",
+      "ipa": "/ˈmʌðɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "family",
@@ -1953,7 +1953,7 @@
         "src": "images/sister.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsɪstɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "family",
@@ -1975,7 +1975,7 @@
         "src": "images/aunt.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ænt/",
       "level": 2,
       "pos": "noun",
       "topic": "family",
@@ -1997,7 +1997,7 @@
         "src": "images/cousin.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈkʌzən/",
       "level": 2,
       "pos": "noun",
       "topic": "family",
@@ -2019,7 +2019,7 @@
         "src": "images/grandfather.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɡrændˌfɑːðɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "family",
@@ -2041,7 +2041,7 @@
         "src": "images/grandmother.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɡrændˌmʌðɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "family",
@@ -2063,7 +2063,7 @@
         "src": "images/parents.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpɛrənts/",
       "level": 2,
       "pos": "noun",
       "topic": "family",
@@ -2085,7 +2085,7 @@
         "src": "images/uncle.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈʌŋkəl/",
       "level": 2,
       "pos": "noun",
       "topic": "family",
@@ -2107,7 +2107,7 @@
         "src": "images/arm.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɑːrm/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2129,7 +2129,7 @@
         "src": "images/bone.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/boʊn/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2151,7 +2151,7 @@
         "src": "images/ear.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/iːr/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2173,7 +2173,7 @@
         "src": "images/eye.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/aɪ/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2195,7 +2195,7 @@
         "src": "images/face.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/feɪs/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2217,7 +2217,7 @@
         "src": "images/finger.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈfɪŋɡɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2239,7 +2239,7 @@
         "src": "images/foot.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/fʊt/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2261,7 +2261,7 @@
         "src": "images/hair.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/hɛr/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2305,7 +2305,7 @@
         "src": "images/leg.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/lɛɡ/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2327,7 +2327,7 @@
         "src": "images/mouth.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/maʊθ/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2349,7 +2349,7 @@
         "src": "images/nose.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/noʊz/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2371,7 +2371,7 @@
         "src": "images/tooth.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tuːθ/",
       "level": 1,
       "pos": "noun",
       "topic": "body",
@@ -2393,7 +2393,7 @@
         "src": "images/blood.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/blʌd/",
       "level": 2,
       "pos": "noun",
       "topic": "body",
@@ -2415,7 +2415,7 @@
         "src": "images/brain.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/breɪn/",
       "level": 2,
       "pos": "noun",
       "topic": "body",
@@ -2437,7 +2437,7 @@
         "src": "images/tongue.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tʌŋ/",
       "level": 2,
       "pos": "noun",
       "topic": "body",
@@ -2459,7 +2459,7 @@
         "src": "images/bag.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bæɡ/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2481,7 +2481,7 @@
         "src": "images/book.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bʊk/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2503,7 +2503,7 @@
         "src": "images/chair.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tʃɛr/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2525,7 +2525,7 @@
         "src": "images/clock.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/klɑːk/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2547,7 +2547,7 @@
         "src": "images/crayon.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈkreɪˌɑːn/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2569,7 +2569,7 @@
         "src": "images/map.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/mæp/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2591,7 +2591,7 @@
         "src": "images/paper.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpeɪpɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2613,7 +2613,7 @@
         "src": "images/pen.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pɛn/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2635,7 +2635,7 @@
         "src": "images/pencil.svg",
         "type": "file"
       },
-      "ipa": "/ˈpensəl/",
+      "ipa": "/ˈpɛnsəl/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2657,7 +2657,7 @@
         "src": "images/ruler.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈruːlɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2679,7 +2679,7 @@
         "src": "images/school.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/skuːl/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2701,7 +2701,7 @@
         "src": "images/scissors.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsɪzɚz/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2723,7 +2723,7 @@
         "src": "images/student.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈstuːdənt/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2745,7 +2745,7 @@
         "src": "images/teacher.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈtiːtʃɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2767,7 +2767,7 @@
         "src": "images/trash.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/træʃ/",
       "level": 1,
       "pos": "noun",
       "topic": "school",
@@ -2789,7 +2789,7 @@
         "src": "images/calculator.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈkælkjəˌleɪtɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2811,7 +2811,7 @@
         "src": "images/clipboard.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈklɪpˌbɔːrd/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2833,7 +2833,7 @@
         "src": "images/computer.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kəmˈpjuːtɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2855,7 +2855,7 @@
         "src": "images/envelope.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɛnvəˌloʊp/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2877,7 +2877,7 @@
         "src": "images/globe.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡloʊb/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2899,7 +2899,7 @@
         "src": "images/glue.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡluː/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2921,7 +2921,7 @@
         "src": "images/notebook.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈnoʊtˌbʊk/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2943,7 +2943,7 @@
         "src": "images/paint.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/peɪnt/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2965,7 +2965,7 @@
         "src": "images/paintbrush.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpeɪntˌbrʌʃ/",
       "level": 2,
       "pos": "noun",
       "topic": "school",
@@ -2987,7 +2987,7 @@
         "src": "images/brush.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/brʌʃ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3009,7 +3009,7 @@
         "src": "images/catch.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kætʃ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3031,7 +3031,7 @@
         "src": "images/climb.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/klaɪm/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3053,7 +3053,7 @@
         "src": "images/close.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kloʊs/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3075,7 +3075,7 @@
         "src": "images/cook.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kʊk/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3097,7 +3097,7 @@
         "src": "images/cry.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kraɪ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3119,7 +3119,7 @@
         "src": "images/dance.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/dæns/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3141,7 +3141,7 @@
         "src": "images/drink.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/drɪŋk/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3163,7 +3163,7 @@
         "src": "images/eat.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/iːt/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3185,7 +3185,7 @@
         "src": "images/help.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/hɛlp/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3207,7 +3207,7 @@
         "src": "images/jump.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/dʒʌmp/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3229,7 +3229,7 @@
         "src": "images/laugh.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/læf/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3251,7 +3251,7 @@
         "src": "images/listen.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈlɪsən/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3273,7 +3273,7 @@
         "src": "images/look.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/lʊk/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3295,7 +3295,7 @@
         "src": "images/open.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈoʊpən/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3317,7 +3317,7 @@
         "src": "images/play.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pleɪ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3339,7 +3339,7 @@
         "src": "images/pull.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pʊl/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3361,7 +3361,7 @@
         "src": "images/push.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pʊʃ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3383,7 +3383,7 @@
         "src": "images/read.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/rɛd/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3405,7 +3405,7 @@
         "src": "images/ride.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/raɪd/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3449,7 +3449,7 @@
         "src": "images/sing.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sɪŋ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3471,7 +3471,7 @@
         "src": "images/sit.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sɪt/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3493,7 +3493,7 @@
         "src": "images/sleep.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sliːp/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3515,7 +3515,7 @@
         "src": "images/stand.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/stænd/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3537,7 +3537,7 @@
         "src": "images/swim.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/swɪm/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3559,7 +3559,7 @@
         "src": "images/touch.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tʌtʃ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3581,7 +3581,7 @@
         "src": "images/walk.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/wɔːk/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3603,7 +3603,7 @@
         "src": "images/wash.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/wɑːʃ/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3625,7 +3625,7 @@
         "src": "images/write.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/raɪt/",
       "level": 1,
       "pos": "verb",
       "topic": "actions",
@@ -3647,7 +3647,7 @@
         "src": "images/eight.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/eɪt/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3669,7 +3669,7 @@
         "src": "images/first.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/fɝːst/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3691,7 +3691,7 @@
         "src": "images/five.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/faɪv/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3713,7 +3713,7 @@
         "src": "images/four.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/fɔːr/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3735,7 +3735,7 @@
         "src": "images/nine.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/naɪn/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3757,7 +3757,7 @@
         "src": "images/one.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/wʌn/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3779,7 +3779,7 @@
         "src": "images/second.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsɛkənd/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3801,7 +3801,7 @@
         "src": "images/seven.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsɛvən/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3823,7 +3823,7 @@
         "src": "images/six.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sɪks/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3845,7 +3845,7 @@
         "src": "images/ten.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tɛn/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3867,7 +3867,7 @@
         "src": "images/third.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/θɝːd/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3911,7 +3911,7 @@
         "src": "images/two.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/tuː/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3933,7 +3933,7 @@
         "src": "images/zero.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈzɪroʊ/",
       "level": 1,
       "pos": "num",
       "topic": "numbers",
@@ -3955,7 +3955,7 @@
         "src": "images/eleven.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɪˈlɛvən/",
       "level": 2,
       "pos": "num",
       "topic": "numbers",
@@ -3977,7 +3977,7 @@
         "src": "images/hundred.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈhʌndrəd/",
       "level": 2,
       "pos": "num",
       "topic": "numbers",
@@ -3999,7 +3999,7 @@
         "src": "images/coat.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/koʊt/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4021,7 +4021,7 @@
         "src": "images/glasses.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɡlæsəz/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4043,7 +4043,7 @@
         "src": "images/hat.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/hæt/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4065,7 +4065,7 @@
         "src": "images/pants.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pænts/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4087,7 +4087,7 @@
         "src": "images/shirt.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ʃɝːt/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4109,7 +4109,7 @@
         "src": "images/shoes.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ʃuːz/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4131,7 +4131,7 @@
         "src": "images/shorts.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ʃɔːrts/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4153,7 +4153,7 @@
         "src": "images/socks.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sɑːks/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4175,7 +4175,7 @@
         "src": "images/watch.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/wɑːtʃ/",
       "level": 1,
       "pos": "noun",
       "topic": "clothes",
@@ -4197,7 +4197,7 @@
         "src": "images/boots.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/buːts/",
       "level": 2,
       "pos": "noun",
       "topic": "clothes",
@@ -4219,7 +4219,7 @@
         "src": "images/dress.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/drɛs/",
       "level": 2,
       "pos": "noun",
       "topic": "clothes",
@@ -4241,7 +4241,7 @@
         "src": "images/gloves.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡlʌvz/",
       "level": 2,
       "pos": "noun",
       "topic": "clothes",
@@ -4263,7 +4263,7 @@
         "src": "images/ring.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/rɪŋ/",
       "level": 2,
       "pos": "noun",
       "topic": "clothes",
@@ -4285,7 +4285,7 @@
         "src": "images/scarf.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/skɑːrf/",
       "level": 2,
       "pos": "noun",
       "topic": "clothes",
@@ -4307,7 +4307,7 @@
         "src": "images/tie.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/taɪ/",
       "level": 2,
       "pos": "noun",
       "topic": "clothes",
@@ -4329,7 +4329,7 @@
         "src": "images/umbrella.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/əmˈbrɛlə/",
       "level": 2,
       "pos": "noun",
       "topic": "clothes",
@@ -4351,7 +4351,7 @@
         "src": "images/cloudy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈklaʊdiː/",
       "level": 1,
       "pos": "adj",
       "topic": "weather",
@@ -4373,7 +4373,7 @@
         "src": "images/cold.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/koʊld/",
       "level": 1,
       "pos": "adj",
       "topic": "weather",
@@ -4395,7 +4395,7 @@
         "src": "images/hot.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/hɑːt/",
       "level": 1,
       "pos": "adj",
       "topic": "weather",
@@ -4417,7 +4417,7 @@
         "src": "images/rainy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈreɪniː/",
       "level": 1,
       "pos": "adj",
       "topic": "weather",
@@ -4439,7 +4439,7 @@
         "src": "images/sunny.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsʌniː/",
       "level": 1,
       "pos": "adj",
       "topic": "weather",
@@ -4461,7 +4461,7 @@
         "src": "images/weather.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈwɛðɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "weather",
@@ -4483,7 +4483,7 @@
         "src": "images/windy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈwɪndiː/",
       "level": 1,
       "pos": "adj",
       "topic": "weather",
@@ -4505,7 +4505,7 @@
         "src": "images/foggy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈfɑːɡiː/",
       "level": 2,
       "pos": "adj",
       "topic": "weather",
@@ -4527,7 +4527,7 @@
         "src": "images/rainbow.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈreɪnˌboʊ/",
       "level": 2,
       "pos": "noun",
       "topic": "weather",
@@ -4549,7 +4549,7 @@
         "src": "images/snowy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsnoʊiː/",
       "level": 2,
       "pos": "adj",
       "topic": "weather",
@@ -4571,7 +4571,7 @@
         "src": "images/storm.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/stɔːrm/",
       "level": 2,
       "pos": "noun",
       "topic": "weather",
@@ -4593,7 +4593,7 @@
         "src": "images/thunder.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈθʌndɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "weather",
@@ -4615,7 +4615,7 @@
         "src": "images/bike.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/baɪk/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4637,7 +4637,7 @@
         "src": "images/boat.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/boʊt/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4659,7 +4659,7 @@
         "src": "images/bus.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bʌs/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4681,7 +4681,7 @@
         "src": "images/car.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kɑːr/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4703,7 +4703,7 @@
         "src": "images/plane.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pleɪn/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4725,7 +4725,7 @@
         "src": "images/ship.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ʃɪp/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4747,7 +4747,7 @@
         "src": "images/train.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/treɪn/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4769,7 +4769,7 @@
         "src": "images/truck.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/trʌk/",
       "level": 1,
       "pos": "noun",
       "topic": "transport",
@@ -4791,7 +4791,7 @@
         "src": "images/ambulance.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈæmbjələns/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4813,7 +4813,7 @@
         "src": "images/fire_truck.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈfaɪɚ trʌk/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4835,7 +4835,7 @@
         "src": "images/helicopter.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈhɛlɪˌkɑːptɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4857,7 +4857,7 @@
         "src": "images/motorcycle.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈmoʊtɚˌsaɪkəl/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4879,7 +4879,7 @@
         "src": "images/police_car.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pəˈliːs kɑːr/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4901,7 +4901,7 @@
         "src": "images/rocket.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈrɑːkət/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4923,7 +4923,7 @@
         "src": "images/subway.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsʌbˌweɪ/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4945,7 +4945,7 @@
         "src": "images/taxi.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈtæksiː/",
       "level": 2,
       "pos": "noun",
       "topic": "transport",
@@ -4967,7 +4967,7 @@
         "src": "images/angry.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈæŋɡriː/",
       "level": 1,
       "pos": "adj",
       "topic": "feelings",
@@ -4989,7 +4989,7 @@
         "src": "images/happy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈhæpiː/",
       "level": 1,
       "pos": "adj",
       "topic": "feelings",
@@ -5011,7 +5011,7 @@
         "src": "images/hungry.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈhʌŋɡriː/",
       "level": 1,
       "pos": "adj",
       "topic": "feelings",
@@ -5033,7 +5033,7 @@
         "src": "images/sad.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sæd/",
       "level": 1,
       "pos": "adj",
       "topic": "feelings",
@@ -5055,7 +5055,7 @@
         "src": "images/scared.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/skɛrd/",
       "level": 1,
       "pos": "adj",
       "topic": "feelings",
@@ -5077,7 +5077,7 @@
         "src": "images/tired.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈtaɪɚd/",
       "level": 1,
       "pos": "adj",
       "topic": "feelings",
@@ -5099,7 +5099,7 @@
         "src": "images/bored.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/bɔːrd/",
       "level": 2,
       "pos": "adj",
       "topic": "feelings",
@@ -5121,7 +5121,7 @@
         "src": "images/excited.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɪkˈsaɪtəd/",
       "level": 2,
       "pos": "adj",
       "topic": "feelings",
@@ -5143,7 +5143,7 @@
         "src": "images/lonely.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈloʊnliː/",
       "level": 2,
       "pos": "adj",
       "topic": "feelings",
@@ -5165,7 +5165,7 @@
         "src": "images/proud.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/praʊd/",
       "level": 2,
       "pos": "adj",
       "topic": "feelings",
@@ -5187,7 +5187,7 @@
         "src": "images/shy.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ʃaɪ/",
       "level": 2,
       "pos": "adj",
       "topic": "feelings",
@@ -5209,7 +5209,7 @@
         "src": "images/surprised.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sɚˈpraɪzd/",
       "level": 2,
       "pos": "adj",
       "topic": "feelings",
@@ -5231,7 +5231,7 @@
         "src": "images/month.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/mʌnθ/",
       "level": 1,
       "pos": "noun",
       "topic": "time",
@@ -5253,7 +5253,7 @@
         "src": "images/morning.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈmɔːrnɪŋ/",
       "level": 1,
       "pos": "noun",
       "topic": "time",
@@ -5275,7 +5275,7 @@
         "src": "images/night.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/naɪt/",
       "level": 1,
       "pos": "noun",
       "topic": "time",
@@ -5297,7 +5297,7 @@
         "src": "images/time.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/taɪm/",
       "level": 1,
       "pos": "noun",
       "topic": "time",
@@ -5319,7 +5319,7 @@
         "src": "images/today.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/təˈdeɪ/",
       "level": 1,
       "pos": "adv",
       "topic": "time",
@@ -5341,7 +5341,7 @@
         "src": "images/tomorrow.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/təˈmɑːˌroʊ/",
       "level": 1,
       "pos": "adv",
       "topic": "time",
@@ -5363,7 +5363,7 @@
         "src": "images/week.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/wiːk/",
       "level": 1,
       "pos": "noun",
       "topic": "time",
@@ -5385,7 +5385,7 @@
         "src": "images/afternoon.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˌæftɚˈnuːn/",
       "level": 2,
       "pos": "noun",
       "topic": "time",
@@ -5407,7 +5407,7 @@
         "src": "images/birthday.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈbɝːθˌdeɪ/",
       "level": 2,
       "pos": "noun",
       "topic": "time",
@@ -5429,7 +5429,7 @@
         "src": "images/evening.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈiːvnɪŋ/",
       "level": 2,
       "pos": "noun",
       "topic": "time",
@@ -5451,7 +5451,7 @@
         "src": "images/hour.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈaʊɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "time",
@@ -5473,7 +5473,7 @@
         "src": "images/yesterday.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈjɛstɚˌdeɪ/",
       "level": 2,
       "pos": "adv",
       "topic": "time",
@@ -5495,7 +5495,7 @@
         "src": "images/doctor.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈdɑːktɚ/",
       "level": 1,
       "pos": "noun",
       "topic": "jobs",
@@ -5517,7 +5517,7 @@
         "src": "images/nurse.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/nɝːs/",
       "level": 1,
       "pos": "noun",
       "topic": "jobs",
@@ -5539,7 +5539,7 @@
         "src": "images/police.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pəˈliːs/",
       "level": 1,
       "pos": "noun",
       "topic": "jobs",
@@ -5561,7 +5561,7 @@
         "src": "images/artist.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɑːrtəst/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5583,7 +5583,7 @@
         "src": "images/chef.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ʃɛf/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5605,7 +5605,7 @@
         "src": "images/dentist.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈdɛntəst/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5627,7 +5627,7 @@
         "src": "images/engineer.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɛndʒəˌnɪr/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5649,7 +5649,7 @@
         "src": "images/farmer.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈfɑːrmɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5671,7 +5671,7 @@
         "src": "images/firefighter.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈfaɪrˌfaɪtɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5693,7 +5693,7 @@
         "src": "images/pilot.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈpaɪlət/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5715,7 +5715,7 @@
         "src": "images/singer.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsɪŋɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5737,7 +5737,7 @@
         "src": "images/writer.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈraɪtɚ/",
       "level": 2,
       "pos": "noun",
       "topic": "jobs",
@@ -5759,7 +5759,7 @@
         "src": "images/excuse_me.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɪksˈkjuːs miː/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5781,7 +5781,7 @@
         "src": "images/good_afternoon.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡʊd ˌæftɚˈnuːn/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5803,7 +5803,7 @@
         "src": "images/good_evening.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡʊd ˈiːvnɪŋ/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5825,7 +5825,7 @@
         "src": "images/good_morning.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡʊd ˈmɔːrnɪŋ/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5847,7 +5847,7 @@
         "src": "images/good_night.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡʊd naɪt/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5869,7 +5869,7 @@
         "src": "images/goodbye.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˌɡʊdˈbaɪ/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5891,7 +5891,7 @@
         "src": "images/happy_birthday.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈhæpiː ˈbɝːθˌdeɪ/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5913,7 +5913,7 @@
         "src": "images/hello.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/həˈloʊ/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5935,7 +5935,7 @@
         "src": "images/hi.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/haɪ/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5957,7 +5957,7 @@
         "src": "images/how_are_you.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/haʊ ɑːr juː/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -5979,7 +5979,7 @@
         "src": "images/i_am_fine.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/aɪ æm faɪn/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -6001,7 +6001,7 @@
         "src": "images/nice_to_meet_you.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/naɪs tuː miːt juː/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -6023,7 +6023,7 @@
         "src": "images/please.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pliːz/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -6045,7 +6045,7 @@
         "src": "images/see_you_later.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/siː juː ˈleɪtɚ/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -6067,7 +6067,7 @@
         "src": "images/sorry.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈsɑːriː/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -6089,7 +6089,7 @@
         "src": "images/thank_you.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/θæŋk juː/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -6111,7 +6111,7 @@
         "src": "images/welcome.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈwɛlkəm/",
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
@@ -6133,7 +6133,7 @@
         "src": "images/any_questions.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈɛniː ˈkwɛstʃənz/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6155,7 +6155,7 @@
         "src": "images/be_quiet.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/biː ˈkwaɪət/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6177,7 +6177,7 @@
         "src": "images/close_your_book.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kloʊs jɔːr bʊk/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6199,7 +6199,7 @@
         "src": "images/come_here.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/kʌm hiːr/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6221,7 +6221,7 @@
         "src": "images/good_job.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ɡʊd dʒɑːb/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6243,7 +6243,7 @@
         "src": "images/i_dont_know.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/aɪ doʊnt noʊ/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6265,7 +6265,7 @@
         "src": "images/line_up.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/laɪn ʌp/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6287,7 +6287,7 @@
         "src": "images/listen_carefully.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈlɪsən ˈkɛrfəliː/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6309,7 +6309,7 @@
         "src": "images/look_at_the_board.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/lʊk æt ðə bɔːrd/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6331,7 +6331,7 @@
         "src": "images/may_i_go_to_the_toilet.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/meɪ aɪ ɡoʊ tuː ðə ˈtɔɪlət/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6353,7 +6353,7 @@
         "src": "images/open_your_book.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/ˈoʊpən jɔːr bʊk/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6375,7 +6375,7 @@
         "src": "images/put_away.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/pʊt əˈweɪ/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6397,7 +6397,7 @@
         "src": "images/raise_your_hand.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/reɪz jɔːr hænd/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6419,7 +6419,7 @@
         "src": "images/repeat_after_me.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/rɪˈpiːt ˈæftɚ miː/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6441,7 +6441,7 @@
         "src": "images/sit_down.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/sɪt daʊn/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6463,7 +6463,7 @@
         "src": "images/stand_up.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/stænd ʌp/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6485,7 +6485,7 @@
         "src": "images/take_out_your_book.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/teɪk aʊt jɔːr bʊk/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
@@ -6507,7 +6507,7 @@
         "src": "images/time_is_up.svg",
         "type": "file"
       },
-      "ipa": null,
+      "ipa": "/taɪm ɪz ʌp/",
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",

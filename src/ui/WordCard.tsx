@@ -31,8 +31,16 @@ export function WordCard({ word, onSpeak, learned = false }: Props): React.JSX.E
           <span className="block truncate text-3xl font-extrabold tracking-tight text-slate-800">
             {word.word}
           </span>
-          <span className="block text-lg text-slate-500">{word.zh}</span>
-          {word.ipa ? <span className="block font-mono text-xs text-slate-400">{word.ipa}</span> : null}
+          <span className="block text-xl text-slate-600">{word.zh}</span>
+          {/*
+            音標與說明放大：原本 text-xs / text-slate-400 對小孩和家長都太小吃力。
+            break-words 是必要的 —— 片語音標（/meɪ aɪ ɡoʊ tuː ðə ˈtɔɪlət/）比單字長一倍。
+          */}
+          {word.ipa ? (
+            <span className="mt-0.5 block break-words font-mono text-lg leading-snug text-slate-600">
+              {word.ipa}
+            </span>
+          ) : null}
         </span>
         <span aria-hidden="true" className="text-3xl">
           {learned ? '⭐' : '🔊'}
@@ -40,9 +48,9 @@ export function WordCard({ word, onSpeak, learned = false }: Props): React.JSX.E
       </button>
 
       {word.example ? (
-        <p className="mt-2 border-t border-amber-100 pt-2 text-base text-slate-600">
+        <p className="mt-2 border-t border-amber-100 pt-2 text-lg leading-snug text-slate-700">
           {word.example.en}
-          <span className="ml-2 text-sm text-slate-400">{word.example.zh}</span>
+          <span className="ml-2 text-base text-slate-500">{word.example.zh}</span>
         </p>
       ) : null}
 

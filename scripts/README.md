@@ -61,6 +61,7 @@ npm run add -- --topic greetings --manual-file data/inbox/greetings.tsv --update
 | `npm run check-audio` | `verify_audio.py` (94) | 音檔長度／峰值／慢速比／缺檔抽驗 |
 | `npm run images` | `fetch_images.py` | emoji → **Twemoji SVG** 下載並改寫 xlsx（`image_type=file`） |
 | `npm run check-images` | `fetch_images.py --check` | 驗證 SVG 內容與引用（孤兒檔、0 byte、非 SVG） |
+| `npm run ipa` | `fetch_ipa.py` | CMUdict → IPA 音標（含輕重音），寫進 `ipa` 欄 |
 
 ## `add_words.py` 的規則（也是它的極限）
 
@@ -98,6 +99,39 @@ npm run data              # 重建 JSON（build 也會驗檔案大小）
   沒有 width/height，若照原本傳 `text-6xl`（字級類別）給 img，瀏覽器會用預設尺寸把卡片撐破。
 - **授權**：Twemoji 是 CC BY 4.0，頁尾必須標註（`HomeView` 的 footer 已放）。
 - **改回 emoji**：把該列 `image_type` 改 `emoji`、`image_value` 填回 emoji 即可，前端兩種都支援。
+
+## 音標：CMUdict → IPA（含重音）
+
+```bash
+npm run ipa                 # 只填空的
+npm run ipa -- --force      # 全部重算（換慣例時用）
+npm run ipa -- --ids dog,computer --dry-run
+```
+
+**為什麼不用 ECDICT 的 `phonetic`**：實測它拿西里爾 `ә` 冒充 `ə`、`owl` 寫成 `aul`（不是 `aʊl`），
+那是錯的資料 —— 寧可空著也不要教錯。CMUdict（BSD-2，126k 字）是唯一「可散布 + 有重音 + 覆蓋足夠」的來源，
+代價是要自己做 ARPAbet→IPA。
+
+**慣例（與 Cambridge／Oxford 美式一致）**
+
+| 規則 | 例子 |
+|---|---|
+| 長音標 `ː` | `iː / uː / ɑː / ɔː / ɝː` → `three /θriː/`、`school /skuːl/` |
+| `AH0` → `ə`、`AH1` → `ʌ` | `banana /bəˈnænə/` |
+| `ER0` → `ɚ`、`ER1` → `ɝː` | `mother /ˈmʌðɚ/`、`bird /bɝːd/` |
+| **單音節不標重音** | `dog /dɔːɡ/`（不是 `/ˈdɔːɡ/`） |
+| 重音標在**音節開頭的子音前** | `computer /kəmˈpjuːtɚ/`（不是 `kəmpˈjuːtɚ`） |
+| 複合字第二個 1 級降成次重音 | `watermelon /ˈwɔːtɚˌmɛlən/` |
+| 片語逐字轉、以空白相接 | `fire truck /ˈfaɪɚ trʌk/` |
+
+**坑（都實測踩過）**
+
+- **重音位置不能只看母音索引**：第一版把重音標在「母音」前面，`banana` 變 `/bənænə/`（重音整個消失）。
+  要記「音節起點」與「該音節母音」兩個索引，標在起點。
+- 音節首要用合法子音群表判斷（`computer` 的 `M P Y` → `M` 屬前音節、`PY` 才是後音節開頭）。
+- CMUdict 是**美式**、無詞性、無釋義；`AH0`/`AH1` 必須分開對應，否則所有非重音音節都變 `ʌ`。
+- 一個字多種讀音（`hello×2`）只取第一種，並寫進 `note` 留痕。
+- `ipa` 欄有 schema 的 `maxLength: 60`，長片語會撞到 → 腳本先驗長度，超長就報錯不寫。
 
 ## 已知的坑（都實測過）
 

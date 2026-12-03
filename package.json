@@ -19,7 +19,8 @@
     "test:py": ".venv\\Scripts\\python.exe -m pytest -q",
     "verify": "npm run typecheck && npm test && npm run test:py",
     "images": ".venv\\Scripts\\python.exe scripts/fetch_images.py",
-    "check-images": ".venv\\Scripts\\python.exe scripts/fetch_images.py --check"
+    "check-images": ".venv\\Scripts\\python.exe scripts/fetch_images.py --check",
+    "ipa": ".venv\\Scripts\\python.exe scripts/fetch_ipa.py"
   },
   "dependencies": {
     "react": "^19.3.1",

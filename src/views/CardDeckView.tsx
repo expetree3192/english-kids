@@ -68,14 +68,19 @@ export function CardDeckView({ words, index, onNavigate, onSpeak, onExit }: Prop
             {word.word}
           </span>
         </button>
-        <p className="text-xl text-slate-500 sm:text-2xl">{word.zh}</p>
-        {word.ipa ? <p className="font-mono text-xs text-slate-400">{word.ipa}</p> : null}
+        <p className="text-xl text-slate-600 sm:text-2xl">{word.zh}</p>
+        {/* 音標放大到 text-lg：原本 text-xs 在手機上幾乎看不見（片語音標還會換行） */}
+        {word.ipa ? (
+          <p className="break-words px-2 text-center font-mono text-lg leading-snug text-slate-600">
+            {word.ipa}
+          </p>
+        ) : null}
         {word.example ? (
           // 矮視窗（<640px 高）隱藏例句：卡片模式的目標是「字 + 圖」，
           // 例句在列表頁看得到，不需要擠掉下方按鈕。
-          <p className="mt-1 hidden text-center text-sm text-slate-600 [@media(min-height:640px)]:block">
+          <p className="mt-1 hidden text-center text-base leading-snug text-slate-700 [@media(min-height:640px)]:block">
             {word.example.en}
-            <span className="block text-xs text-slate-400">{word.example.zh}</span>
+            <span className="block text-sm text-slate-500">{word.example.zh}</span>
           </p>
         ) : null}
       </div>

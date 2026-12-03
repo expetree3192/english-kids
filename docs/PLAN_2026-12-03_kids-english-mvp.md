@@ -801,3 +801,41 @@ GitHub Pages 官方限制（實抓文件）：站台 ≤ 1 GB、頻寬 100 GB/�
 | `<img>` 尺寸 | 呼叫端傳 `text-6xl` 是**字級**，對 img 無效；Twemoji SVG 無 width/height → 會用預設尺寸撐破卡片。改 `1em` 後與 emoji 完全等價 |
 | 契約限制路徑 | `image_value` 必須符合 `^images/[a-z0-9_-]+\.(webp|png|svg)$` → 不能放子目錄，檔名用 `{id}.svg` |
 | 測試 fixture 太小 | 我寫的假 SVG 只有 ~90 B，被新的 150 B 門檻擋下 —— 測試紅燈是**對的**，改 fixture 而不是改門檻 |
+
+---
+
+## Task 16：IPA 音標 + 字級放大
+
+**IPA 來源決策**：ECDICT 的 `phonetic` 實測不可用（西里爾 `ә`、`owl=aul`）→ 改用 **CMUdict**（BSD-2, 126,052 字型）
+自建 ARPAbet→IPA。覆蓋率：296 列（含 32 個片語）**零缺字**。
+
+**交付**：`scripts/fetch_ipa.py`（`npm run ipa`，支援 `--force/--ids/--dry-run`）、`tests/test_fetch_ipa.py`（36 個測試）。
+
+**log 抓到的真 bug（第一版寫錯）**
+
+```
+[Ipa][PLAN] {"id": "banana", "ipa": "/bənænə/"}          ← 重音不見了
+[Ipa][PLAN] {"id": "computer", "ipa": "/kəmpjutɚ/"}      ← 重音不見、且位置算錯
+```
+
+原因：`syllable_starts()` 只回傳母音索引，程式在「音節起點 == 母音」時才標重音，
+所以**所有以子音開頭的音節都漏標**。修成回傳 `(音節起點, 母音索引)` 兩者後：
+
+```
+banana → /bəˈnænə/    computer → /kəmˈpjuːtɚ/    watermelon → /ˈwɔtɚˌmɛlən/ → /ˈwɔːtɚˌmɛlən/
+```
+
+**第二輪修正**：單音節不標重音（`school /skuːl/` 而非 `/ˈskuːl/`）、長音補 `ː`、複合字第二個 1 級降次重音。
+
+**字級放大（使用者要求）**
+
+| 位置 | 原 | 後 | 量測 |
+|---|---|---|---|
+| 列表卡 IPA | `text-xs` (12px) `slate-400` | `text-lg` (18px) `slate-600` | 實測 `ipaFont: 18px` |
+| 列表卡中文釋義 | `text-lg` | `text-xl` | — |
+| 例句英文／中文 | `text-base` / `text-sm` | `text-lg` / `text-base` | — |
+| 卡片模式 IPA | `text-xs` | `text-lg` + `break-words` | 長片語 `/meɪ aɪ ɡoʊ tuː ðə ˈtɔɪlət/` 換 2 行不溢出 |
+| 主題卡中文／英文 | `text-lg` / `text-sm` | `text-xl` / `text-base` | 卡高 156 px |
+
+**版面驗證（CDP 模擬 + 量測，不是目視）**：390×844、390×640、1440×700 三種視窗，
+卡片模式逐張掃 30 張：`clipY = 0`、`clipX = 0`、`offscreen = 0`（按鈕沒有一顆掉出視窗）。

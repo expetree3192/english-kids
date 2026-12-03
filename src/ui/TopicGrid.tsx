@@ -24,8 +24,8 @@ export function TopicGrid({ topics, onSelect }: Props): React.JSX.Element {
             <span aria-hidden="true" className="text-4xl">
               {topic.emoji}
             </span>
-            <span className="text-lg font-bold text-slate-800">{topic.name_zh}</span>
-            <span className="text-sm text-slate-500">{topic.name_en}</span>
+            <span className="text-xl font-bold text-slate-800">{topic.name_zh}</span>
+            <span className="text-base text-slate-600">{topic.name_en}</span>
             <span className="text-sm font-semibold text-amber-700">
               {empty ? '準備中' : `${topic.word_count} 個字`}
             </span>
