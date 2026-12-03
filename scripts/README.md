@@ -1,0 +1,68 @@
+# 生產工具（全部離線，不呼叫任何 LLM）
+
+加字不再需要花 token。流程固定三步，工具會做掉查字典、挑義項、選圖、產例句、驗證、出音檔。
+
+## 最常用：加一批新字
+
+```bash
+# 1. 先看它打算怎麼寫（不寫檔）
+npm run add -- --topic animals --words kangaroo,crocodile,owl,whale,rooster --dry-run
+
+# 2. 確定後寫入 + 產生音檔 + 重建 JSON（一次到位）
+npm run add -- --topic animals --words kangaroo,crocodile,owl,whale,rooster --audio
+
+# 3. 看結果
+npm run verify          # tsc + vitest + pytest
+npm run build && git add -A && git commit -m "feat(data): add 5 animals" && git push
+```
+
+字多時用檔案（一行一個，`#` 後面是註解）：
+
+```bash
+npm run add -- --topic food --file new_words.txt --audio
+```
+
+## 工具清單
+
+| 指令 | 腳本 | 做什麼 |
+|---|---|---|
+| `npm run add` | `add_words.py` | 英文 → 完整一列（id/詞性/釋義/難度/emoji/例句），寫進 `data/words.xlsx` |
+| `npm run dict` | `ecdict.py` | 查 ECDICT：音標、詞頻、所有義項（判斷義項時用） |
+| `npm run data` | `build_data.py` | xlsx → `public/data/*.json`（含契約與跨列驗證） |
+| `npm run audio` | `gen_audio.py` | 產生 MP3（正常 + 慢速）；`--ids` 只處理指定字 |
+| `npm run review` | `review_senses.py` | 產出「字典首義 vs 目前釋義」複查 xlsx 給家長 |
+| `npm run check-audio` | `verify_audio.py` | 抽驗音檔長度／峰值／慢速比／缺檔 |
+
+## `add_words.py` 的規則（也是它的極限）
+
+1. **只支援已存在的主題**。要開新主題先手動加一列到 `data/topics.xlsx`。
+2. **義項**：先用詞性過濾，再用主題關鍵字（`TOPIC_HINTS`）挑，同分取詞典順序前面。
+   - 只有一個義項 → 直接採用（信心 high）
+   - 有主題關鍵字命中且唯一 → high
+   - 其餘 → medium，會列在「⚠ 需要人看一眼」
+   - 出現「俚語／比喻／領域標記」的義項會被排除
+3. **emoji**：查 `scripts/emoji_map.json`（現有 368 筆）。查不到就**跳過該字**，不會亂塞。
+   要加新字就先補這張表，或用 `--emoji 🦊` 指定。
+4. **例句**：依主題樣板產生（≤ 8 字）。冠詞 a/an 用 ECDICT 音標判定，所以 `an owl`、`a pizza`、`an hour` 都對。
+5. **難度**：ECDICT 中考標籤／牛津三千／詞頻 + 字長 → level 1–3。
+6. **衝突**：id 重複、單字已存在、同主題 emoji 重複、簡體字、例句過長 → 直接拒寫。
+7. 每一列 `note` 欄都寫「自動草稿：…」，人改過就把 note 改掉，方便日後分辨。
+
+## 已知的坑（都實測過）
+
+- **ECDICT 的 `translation` 用字面 `\n` 分隔**，不是真換行；直接 splitlines 會拿到一整行。
+- **音標格式不統一**：`owl = aul`（不是 `aʊl`）、`pizza = 'pi:tsə`（前面有重音符）。
+  所以 a/an 判定要「跳到第一個字母」再比對子音音素，列母音清單一定漏。
+- **字典首義對小學生常常不能用**：`ruler` 統治者、`bag` 袋子、`drink` 飲料。
+  這就是 `npm run review` 存在的理由，別跳過。
+- **`gen_audio.py` 預設只檢查檔案大小**（快了 500 倍）。要修壞檔得 `--verify-existing`；
+  新加字請用 `--ids`，只處理那幾個字（20 個 job，約 1 分鐘）。
+- **同字不得兩義**：`orange` 只能出現在一個主題（發音相同會讓聽音選圖無解）。build 會擋。
+
+## 加新主題
+
+```bash
+# 1. 手動加一列到 data/topics.xlsx：id, name_en, name_zh, emoji, order
+# 2. 在 add_words.py 的 TOPIC_HINTS / TEMPLATES 各加一項（沒有也能跑，會用預設樣板）
+# 3. 照上面的「加一批新字」流程
+```

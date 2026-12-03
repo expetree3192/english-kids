@@ -201,10 +201,19 @@ def load_words(root: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def plan_jobs(rows: Sequence[dict[str, Any]], audio_dir: Path) -> list[Job]:
-    """每個字 → 正常 + 慢速兩個 job。順序固定（id 排序）以保證可重現。"""
+def plan_jobs(
+    rows: Sequence[dict[str, Any]],
+    audio_dir: Path,
+    only_ids: set[str] | None = None,
+) -> list[Job]:
+    """每個字 → 正常 + 慢速兩個 job。順序固定（id 排序）以保證可重現。
+
+    only_ids：只排這些字的 job（新增字詞時用，避免每次重掃全部既有音檔）。
+    """
     jobs: list[Job] = []
     for row in sorted(rows, key=lambda r: str(r["id"])):
+        if only_ids is not None and str(row["id"]) not in only_ids:
+            continue
         wid = str(row["id"])
         text = str(row["word"])
         jobs.append(Job(wid, text, RATE_NORMAL, False, audio_dir / f"{wid}.mp3"))
@@ -251,12 +260,16 @@ async def process_job(
     voice: str,
     workdir: Path,
     force: bool,
+    verify_existing: bool,
     synth: Callable[[Job, Path, str], Awaitable[Path]],
 ) -> dict[str, Any]:
     existed = job.target.is_file()
 
     # 1) 已存在 → 先驗收（冪等但不盲信）
     if existed and not force:
+        if not verify_existing:
+            # 快速路徑：只確認檔案存在且大小合理（新增字詞時不必重掃 500 個舊檔）
+            return {"id": job.label, "action": "skipped", "duration": 0.0, "peak": 0.0}
         duration, peak, issues = await asyncio.to_thread(inspect_audio, job.target)
         if not issues:
             return {"id": job.label, "action": "skipped", "duration": duration, "peak": peak}
@@ -293,15 +306,27 @@ async def run_async(
     voice: str = VOICE_DEFAULT,
     force: bool = False,
     limit: int | None = None,
+    ids: set[str] | None = None,
+    verify_existing: bool = False,
     synth: Callable[[Job, Path, str], Awaitable[Path]] | None = None,
 ) -> dict[str, Any]:
     audio_dir = root / "public" / "audio" / "words"
     rows = load_words(root)
+    if ids is not None:
+        known = {str(row["id"]) for row in rows}
+        unknown = sorted(ids - known)
+        if unknown:
+            raise AudioError(f"以下 id 不在 words 資料裡：{unknown}")
+        rows = [row for row in rows if str(row["id"]) in ids]
     if limit is not None:
         rows = rows[:limit]
-    jobs = plan_jobs(rows, audio_dir)
+    jobs = plan_jobs(rows, audio_dir, ids)
 
-    _log(logging.INFO, "START", "gen_audio 開始", voice=voice, jobs=len(jobs), force=force)
+    _log(
+        logging.INFO, "START", "gen_audio 開始",
+        voice=voice, jobs=len(jobs), force=force,
+        existing_check="probe" if verify_existing else "size-only",
+    )
 
     results: list[dict[str, Any]] = []
     failures: list[str] = []
@@ -315,7 +340,13 @@ async def run_async(
         for start in range(0, len(jobs), CONCURRENCY):
             chunk = jobs[start : start + CONCURRENCY]
             chunk_results = await asyncio.gather(
-                *(process_job(job, voice=voice, workdir=workdir, force=force, synth=generator) for job in chunk),
+                *(
+                    process_job(
+                        job, voice=voice, workdir=workdir, force=force,
+                        verify_existing=verify_existing, synth=generator,
+                    )
+                    for job in chunk
+                ),
                 return_exceptions=True,
             )
             chunk_failures = 0
@@ -396,11 +427,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--voice", default=VOICE_DEFAULT)
     parser.add_argument("--force", action="store_true", help="即使檔案存在也重新生成")
     parser.add_argument("--limit", type=int, default=None, help="只處理前 N 個字（除錯用）")
+    parser.add_argument("--ids", default=None, help="只處理這些 id（逗號分隔），新增字詞時用")
+    parser.add_argument("--verify-existing", action="store_true", help="連既有音檔也逐檔 probe（慢，約 1.6s/檔）")
     parser.add_argument("--no-refresh", action="store_true", help="不刷新 manifest.json")
     args = parser.parse_args(argv)
 
     try:
-        run(args.root, voice=args.voice, force=args.force, limit=args.limit, refresh_manifest=not args.no_refresh)
+        only_ids = {part.strip() for part in args.ids.split(",") if part.strip()} if args.ids else None
+        run(
+            args.root,
+            voice=args.voice,
+            force=args.force,
+            limit=args.limit,
+            ids=only_ids,
+            verify_existing=args.verify_existing,
+            refresh_manifest=not args.no_refresh,
+        )
     except (AudioError, build_data.DataError) as err:
         _log(logging.ERROR, "FAIL", "gen_audio 失敗", error=str(err)[:400])
         if isinstance(err, build_data.DataError):

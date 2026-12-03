@@ -697,3 +697,35 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 49 | Task 12 擴充 | README 的兩條「軟規則」其實會讓題目無解：同字兩義（發音相同）、同主題重複 emoji（兩個一樣的選項） | 升級為**硬驗證**＋各一個紅測試；build_data 另記 `[Data][TOPICS]` 各主題字數 |
 | 50 | Task 12 擴充 | 首頁 14 個主題超過一屏，自動化點擊前沒捲動 → 點空（0 張卡） | 沿用 §7.5：一律先 `scrollIntoView({block:'center'})` 再取座標 |
 | 51 | Task 12 抽驗 | 500 檔音檔隨機抽 12 檔：長度 0.44–1.14 s、峰值 −1.8～−4.4 dB、慢速比 1.18–1.28 | 全數合格；跨主題有 3 組 emoji 共用（🦷/🪑/✍️），因題目只在同主題內出題，可接受 |
+| 52 | Task 13 實測 | `donut` 在 ECDICT 是「有這個字但 `translation` 空」→ 整列被跳過 | 加 `SPELLING_ALIASES`（donut→doughnut、yogurt→yoghurt…），只有主詞條沒義項時才啟用 |
+| 53 | Task 13 實測 | 音標開頭有重音符：`pizza = 'pi:tsә`、`robot = 'rәubәt`；且 `owl = aul` 不是標準 IPA `aʊl` | a/an 判定改「先跳過非字母，再比對**子音**音素集合」（列母音清單必漏）；`an owl / a pizza / an hour` 全對 |
+| 54 | Task 13 實測 | `mushroom` 詞典首義是「蘑菇形物」，不是「蘑菇」 | 描述性義項規則：義項以「形物/狀物/之物」結尾且存在更短前綴義項時丟棄 |
+| 55 | Task 13 實測 | 不指定詞性時 `whale` 同時拿到名詞「鯨」與動詞「捕鯨」→「只有一個候選」永遠不成立，每個字都被標待確認 | 加 `TOPIC_DEFAULT_POS`（animals→noun、actions→verb、feelings→adj…）當過濾條件 |
+| 56 | Task 13 實測 | 詞典釋義是大陸／書面用語：鱷梨、玉蜀黍、油炸圈餅、鯨 | 加 `TW_TERMS` 台灣用語對照表（只收不會誤用的），改寫原因寫進 `note` |
+| 57 | Task 13 實測 | 食物樣板 `I like {word}.` 對可數名詞文法錯（`I like donut.`） | 可數→`This is {article} {word}.`、不可數（`MASS_NOUNS` 表）→`I like {word}.` |
+| 58 | Task 13 實測 | `finalize_zh` 回傳 bool，呼叫端只能寫出「以符合顏色形容詞用法」這種牛頭不對馬嘴的說明 | 改回傳「調整原因」字串，note 直接引用 |
+| 59 | Task 13 效能 | `gen_audio` 每個既有檔都 probe 一次（1.6 s/檔）→ 500 檔要 13 分鐘，加 5 個字也得等 13 分鐘 | 預設只檢查檔案大小；`--verify-existing` 才全掃；新增 `--ids` 只處理指定字（10 個 job = 15 秒） |
+| 60 | Task 13 實測 | `review_senses` 直接拿簡體字典字比繁體釋義 → `鸟`≠`鳥`，88 列假警報 | 先 `s2twp` 轉繁再比，回到 119 差異 / 38 需複查 |
+
+---
+
+## Task 13：生產流程腳本化（零 token 加字）
+
+**動機**：使用者未來還會持續加字詞／片語，每次都要 AI 重做「查字典、挑義項、選圖、寫例句」會一直燒 token。
+
+**交付**（全部離線，不呼叫任何 LLM）：
+
+| 指令 | 腳本 | 行數 | 職責 |
+|---|---|---|---|
+| `npm run add` | `scripts/add_words.py` | ~400 | 英文 → 完整一列（id/詞性/釋義/難度/emoji/例句），含 6 條衝突檢查 |
+| `npm run dict` | `scripts/ecdict.py` | ~200 | ECDICT 查詢層（自動下載 63 MB 快取、義項解析、詞頻） |
+| `npm run review` | `scripts/review_senses.py` | ~230 | 產出「字典首義 vs 目前釋義」複查 xlsx |
+| `npm run check-audio` | `scripts/verify_audio.py` | ~110 | 音檔抽驗／指定字驗證 |
+| — | `scripts/emoji_map.json` | 368 筆 | 單字 → emoji 對照表（未來加字先查這張） |
+| — | `scripts/README.md` | — | 操作手冊＋已知坑 |
+
+**驗證（實跑，不是宣稱）**：用工具真的加了 10 個字（動物 5 + 食物 5），
+`260 字 / 14 主題 / 520 音檔`，10/10 音檔合格，pytest **95 passed**、vitest **44 passed**、typecheck 0、build 1.2 s。
+
+**極限（誠實記錄）**：義項「對不對」rule 判斷不了，只能標出來讓人看（`note` 欄＋終端 ⚠ 清單）；
+emoji 沒在表裡就跳過不亂塞；新主題要先手動加 `topics.xlsx` 一列。

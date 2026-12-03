@@ -12,6 +12,8 @@ data/*.csv
 
 # Python 環境（音檔生成用）
 .venv/
+# ECDICT 字典快取（63 MB，scripts/ecdict.py 會自動下載）
+scripts/.cache/
 __pycache__/
 *.pyc
 

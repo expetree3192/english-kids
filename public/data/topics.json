@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:24289fae6cc61f5fc7579dd8471b3199b07110eea9fe16dfb9c97d2a70eac8aa",
+  "content_hash": "sha256:d9107caf2403b46052e9c5793ff4b529e2c50828e4023d1a753cd76c43a16ec1",
   "schema_version": 1,
   "topics": [
     {
@@ -8,7 +8,7 @@
       "name_en": "Animals",
       "name_zh": "動物",
       "order": 1,
-      "word_count": 28
+      "word_count": 33
     },
     {
       "emoji": "🍎",
@@ -16,7 +16,7 @@
       "name_en": "Food & Drink",
       "name_zh": "食物與飲料",
       "order": 2,
-      "word_count": 28
+      "word_count": 33
     },
     {
       "emoji": "🎨",

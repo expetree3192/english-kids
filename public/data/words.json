@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:24289fae6cc61f5fc7579dd8471b3199b07110eea9fe16dfb9c97d2a70eac8aa",
+  "content_hash": "sha256:d9107caf2403b46052e9c5793ff4b529e2c50828e4023d1a753cd76c43a16ec1",
   "schema_version": 1,
   "words": [
     {
@@ -361,6 +361,27 @@
     },
     {
       "audio": {
+        "normal": "audio/words/whale.mp3",
+        "slow": "audio/words/whale.slow.mp3"
+      },
+      "example": {
+        "en": "I see a whale.",
+        "zh": "我看見一隻鯨魚。"
+      },
+      "id": "whale",
+      "image": {
+        "type": "emoji",
+        "value": "🐳"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "whale",
+      "zh": "鯨魚"
+    },
+    {
+      "audio": {
         "normal": "audio/words/butterfly.mp3",
         "slow": "audio/words/butterfly.slow.mp3"
       },
@@ -379,6 +400,27 @@
       "topic": "animals",
       "word": "butterfly",
       "zh": "蝴蝶"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/crocodile.mp3",
+        "slow": "audio/words/crocodile.slow.mp3"
+      },
+      "example": {
+        "en": "I see a crocodile.",
+        "zh": "我看見一隻鱷魚。"
+      },
+      "id": "crocodile",
+      "image": {
+        "type": "emoji",
+        "value": "🐊"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "crocodile",
+      "zh": "鱷魚"
     },
     {
       "audio": {
@@ -508,6 +550,27 @@
     },
     {
       "audio": {
+        "normal": "audio/words/owl.mp3",
+        "slow": "audio/words/owl.slow.mp3"
+      },
+      "example": {
+        "en": "I see an owl.",
+        "zh": "我看見一隻貓頭鷹。"
+      },
+      "id": "owl",
+      "image": {
+        "type": "emoji",
+        "value": "🦉"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "owl",
+      "zh": "貓頭鷹"
+    },
+    {
+      "audio": {
         "normal": "audio/words/penguin.mp3",
         "slow": "audio/words/penguin.slow.mp3"
       },
@@ -526,6 +589,27 @@
       "topic": "animals",
       "word": "penguin",
       "zh": "企鵝"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/rooster.mp3",
+        "slow": "audio/words/rooster.slow.mp3"
+      },
+      "example": {
+        "en": "I see a rooster.",
+        "zh": "我看見一隻公雞。"
+      },
+      "id": "rooster",
+      "image": {
+        "type": "emoji",
+        "value": "🐓"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "rooster",
+      "zh": "公雞"
     },
     {
       "audio": {
@@ -589,6 +673,27 @@
       "topic": "animals",
       "word": "wolf",
       "zh": "狼"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/kangaroo.mp3",
+        "slow": "audio/words/kangaroo.slow.mp3"
+      },
+      "example": {
+        "en": "I see a kangaroo.",
+        "zh": "我看見一隻袋鼠。"
+      },
+      "id": "kangaroo",
+      "image": {
+        "type": "emoji",
+        "value": "🦘"
+      },
+      "ipa": null,
+      "level": 3,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "kangaroo",
+      "zh": "袋鼠"
     },
     {
       "audio": {
@@ -760,6 +865,27 @@
     },
     {
       "audio": {
+        "normal": "audio/words/corn.mp3",
+        "slow": "audio/words/corn.slow.mp3"
+      },
+      "example": {
+        "en": "I like corn.",
+        "zh": "我喜歡玉米。"
+      },
+      "id": "corn",
+      "image": {
+        "type": "emoji",
+        "value": "🌽"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "corn",
+      "zh": "玉米"
+    },
+    {
+      "audio": {
         "normal": "audio/words/egg.mp3",
         "slow": "audio/words/egg.slow.mp3"
       },
@@ -904,6 +1030,27 @@
       "topic": "food",
       "word": "noodle",
       "zh": "麵"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/onion.mp3",
+        "slow": "audio/words/onion.slow.mp3"
+      },
+      "example": {
+        "en": "This is an onion.",
+        "zh": "這是洋蔥。"
+      },
+      "id": "onion",
+      "image": {
+        "type": "emoji",
+        "value": "🧅"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "onion",
+      "zh": "洋蔥"
     },
     {
       "audio": {
@@ -1075,6 +1222,48 @@
     },
     {
       "audio": {
+        "normal": "audio/words/avocado.mp3",
+        "slow": "audio/words/avocado.slow.mp3"
+      },
+      "example": {
+        "en": "This is an avocado.",
+        "zh": "這是酪梨。"
+      },
+      "id": "avocado",
+      "image": {
+        "type": "emoji",
+        "value": "🥑"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "food",
+      "word": "avocado",
+      "zh": "酪梨"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/donut.mp3",
+        "slow": "audio/words/donut.slow.mp3"
+      },
+      "example": {
+        "en": "This is a donut.",
+        "zh": "這是甜甜圈。"
+      },
+      "id": "donut",
+      "image": {
+        "type": "emoji",
+        "value": "🍩"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "food",
+      "word": "donut",
+      "zh": "甜甜圈"
+    },
+    {
+      "audio": {
         "normal": "audio/words/hamburger.mp3",
         "slow": "audio/words/hamburger.slow.mp3"
       },
@@ -1093,6 +1282,27 @@
       "topic": "food",
       "word": "hamburger",
       "zh": "漢堡"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/mushroom.mp3",
+        "slow": "audio/words/mushroom.slow.mp3"
+      },
+      "example": {
+        "en": "This is a mushroom.",
+        "zh": "這是蘑菇。"
+      },
+      "id": "mushroom",
+      "image": {
+        "type": "emoji",
+        "value": "🍄"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "food",
+      "word": "mushroom",
+      "zh": "蘑菇"
     },
     {
       "audio": {

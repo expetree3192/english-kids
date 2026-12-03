@@ -161,9 +161,25 @@ def test_run_repairs_invalid_existing_file(tmp_path: Path) -> None:
     tone = make_tone(tmp_path / "tone.mp3", seconds=0.5)
     synth, _ = fake_synth(tone)
 
-    summary = asyncio.run(gen_audio.run_async(root, synth=synth))
+    summary = asyncio.run(gen_audio.run_async(root, synth=synth, verify_existing=True))
     assert summary["repaired"] == 1
     assert gen_audio.validate_audio(target_dir / "dog.mp3") == [], "壞檔應被自我修復"
+
+
+def test_fast_path_skips_without_probing_existing(tmp_path: Path) -> None:
+    """預設（快速路徑）不 probe 既有檔 —— 新增字詞時要能秒級跳過 500 個舊檔。
+
+    代價：壞檔不會被自動修復，需要時用 --verify-existing 全掃一次。
+    """
+    root = make_project(tmp_path)
+    target_dir = root / "public" / "audio" / "words"
+    make_silence(target_dir / "dog.mp3", seconds=3.0)  # 壞檔：太長
+    tone = make_tone(tmp_path / "tone.mp3", seconds=0.5)
+    synth, calls = fake_synth(tone)
+
+    summary = asyncio.run(gen_audio.run_async(root, synth=synth))
+    assert summary["repaired"] == 0, "快速路徑不應該發現（也不該處理）壞檔"
+    assert str(target_dir / "dog.mp3") in {str(p) for p in calls} or summary["skipped"] >= 1
 
 
 def test_run_force_regenerates_everything(tmp_path: Path) -> None:
