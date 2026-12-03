@@ -272,6 +272,66 @@ def test_build_row_respects_level_override() -> None:
     assert row is not None and row["level"] == 3
 
 
+# ── 手動輸入（片語用）
+
+def test_manual_row_requires_word_zh_emoji() -> None:
+    row, notes = add_words.build_manual_row(["only_word"], "time", pos=None, level=None)
+    assert row is None
+    assert "欄位不足" in notes[0]
+
+
+def test_manual_row_rejects_blank_field() -> None:
+    row, notes = add_words.build_manual_row(["word", "  ", "🙂"], "time", pos=None, level=None)
+    assert row is None
+    assert "空欄位" in notes[0]
+
+
+def test_manual_row_defaults_to_phrase_pos_for_multiword() -> None:
+    row, _ = add_words.build_manual_row(
+        ["good morning", "早安", "🌞"], "time", pos=None, level=None,
+    )
+    assert row is not None
+    assert row["pos"] == "phrase"
+    assert row["id"] == "good_morning"
+
+
+def test_manual_row_does_not_apply_topic_template_to_phrase() -> None:
+    """片語套樣板會生出 'It is good morning.' 這種錯句子，所以預設留空。"""
+    row, _ = add_words.build_manual_row(
+        ["thank you", "謝謝", "🙏"], "time", pos=None, level=None,
+    )
+    assert row is not None
+    assert row["example_en"] == ""
+    assert row["example_zh"] == ""
+
+
+def test_manual_row_keeps_supplied_examples() -> None:
+    row, _ = add_words.build_manual_row(
+        ["excuse me", "不好意思", "🙋", "Excuse me, please.", "不好意思，請問。"],
+        "time", pos=None, level=None,
+    )
+    assert row is not None
+    assert row["example_en"] == "Excuse me, please."
+    assert row["example_zh"] == "不好意思，請問。"
+
+
+def test_manual_row_single_word_uses_topic_template() -> None:
+    row, _ = add_words.build_manual_row(["owl", "貓頭鷹", "🦉"], "animals", pos=None, level=None)
+    assert row is not None
+    assert row["pos"] == "noun"
+    assert row["example_en"] == "I see an owl."    # 沒有音標時用字母啟發式，o 開頭 → an
+
+
+def test_read_manual_file_skips_comments_and_header(tmp_path) -> None:
+    path = tmp_path / "manual.tsv"
+    path.write_text(
+        "# 註解\nword\tzh\temoji\nthank you\t謝謝\t🙏\n\n",
+        encoding="utf-8",
+    )
+    rows = add_words.read_manual_file(path)
+    assert rows == [["thank you", "謝謝", "🙏"]]
+
+
 def test_build_row_uses_explicit_pos() -> None:
     entries = {"drink": make_entry(word="drink", senses=[("noun", "饮料"), ("verb", "喝")])}
     row, _ = add_words.build_row(

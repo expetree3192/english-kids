@@ -22,6 +22,22 @@ npm run build && git add -A && git commit -m "feat(data): add 5 animals" && git 
 npm run add -- --topic food --file new_words.txt --audio
 ```
 
+## 加片語（字典與規則幫不上忙時）
+
+片語常常沒有對應的 emoji、字典釋義也不對，所以有一條「手動輸入」的路徑：
+
+```bash
+# phrases.tsv（Tab 分隔；# 開頭是註解，第一列可以是表頭）
+# word          zh        emoji  example_en              example_zh
+good morning    早安      🌞     Good morning!           早安！
+thank you       謝謝      🙏     Thank you very much.    非常謝謝你。
+
+npm run add -- --topic time --manual-file phrases.tsv --audio
+```
+
+規則：`pos` 自動設為 `phrase`（含空白時）；**片語不套例句樣板**（否則會生出
+`It is good morning.` 這種錯句子），沒給例句就留空，卡片就不顯示例句。
+
 ## 工具清單
 
 | 指令 | 腳本 | 做什麼 |

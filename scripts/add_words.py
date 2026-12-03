@@ -364,6 +364,55 @@ def check_conflicts(existing: Sequence[dict[str, Any]], new_rows: Sequence[dict[
     return issues
 
 
+def build_manual_row(
+    fields: list[str], topic: str, *, pos: str | None, level: int | None
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """手動檔一行：word <TAB> zh <TAB> emoji [<TAB> example_en <TAB> example_zh]
+
+    片語（good morning / thank you）沒有合適的 emoji、字典釋義也常不對，
+    這條路徑讓人直接指定，不經過任何規則猜測。
+    """
+    if len(fields) < 3:
+        return None, [f"欄位不足（需要至少 word/zh/emoji）：{fields}"]
+    word, zh, emoji = (field.strip() for field in fields[:3])
+    if not word or not zh or not emoji:
+        return None, [f"有空欄位：{fields}"]
+    example_en = fields[3].strip() if len(fields) > 3 else ""
+    example_zh = fields[4].strip() if len(fields) > 4 else ""
+    # 片語（含空白）預設 phrase；片語不套例句樣板 —— "It is good morning." 是錯的
+    is_phrase = " " in word
+    resolved_pos = pos or ("phrase" if is_phrase else TOPIC_DEFAULT_POS.get(topic) or "phrase")
+    if not example_en and resolved_pos != "phrase":
+        example_en, example_zh = make_example(topic, word, zh)
+    row = {
+        "id": slugify(word),
+        "word": word,
+        "pos": resolved_pos,
+        "zh": zh,
+        "topic": topic,
+        "level": level if level is not None else 1,
+        "image_type": "emoji",
+        "image_value": emoji,
+        "example_en": example_en,
+        "example_zh": example_zh,
+        "ipa": "",
+        "note": "手動輸入（未經字典規則）",
+    }
+    return row, []
+
+
+def read_manual_file(path: Path) -> list[list[str]]:
+    rows: list[list[str]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        fields = [field.strip() for field in line.split("\t")]
+        if fields[0].lower() == "word":       # 允許有表頭
+            continue
+        rows.append(fields)
+    return rows
+
+
 def collect_words(args: argparse.Namespace) -> list[str]:
     words: list[str] = []
     if args.words:
@@ -387,13 +436,20 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--pos", help="強制詞性：noun/verb/adj/adv/num/pron/prep/phrase")
     parser.add_argument("--level", type=int, help="強制難度 1–3（預設依詞頻自動判斷）")
     parser.add_argument("--emoji", help="強制 emoji（覆蓋 emoji_map）")
+    parser.add_argument("--manual-file", help="手動 TSV：word<TAB>zh<TAB>emoji[<TAB>例句英[<TAB>例句中]]（片語用）")
     parser.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔")
     parser.add_argument("--audio", action="store_true", help="寫入後立即產生音檔並重建 JSON")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     words = collect_words(args)
-    if not words:
-        parser.error("請用 --words 或 --file 指定要新增的英文")
+    manual_rows: list[list[str]] = []
+    if args.manual_file:
+        manual_path = Path(args.manual_file)
+        if not manual_path.is_absolute():
+            manual_path = ROOT / manual_path
+        manual_rows = read_manual_file(manual_path)
+    if not words and not manual_rows:
+        parser.error("請用 --words / --file（自動）或 --manual-file（手動）指定內容")
 
     topics = {str(row["id"]) for row in read_topics()}
     if args.topic not in topics:
@@ -402,7 +458,7 @@ def main(argv: Iterable[str] | None = None) -> int:
 
     entries = ecdict.load()
     emoji_map = json.loads(EMOJI_MAP.read_text(encoding="utf-8"))
-    log("START", "開始組資料", topic=args.topic, words=len(words), dry_run=args.dry_run)
+    log("START", "開始組資料", topic=args.topic, words=len(words) + len(manual_rows), dry_run=args.dry_run)
 
     rows: list[dict[str, Any]] = []
     skipped: list[str] = []
@@ -419,6 +475,14 @@ def main(argv: Iterable[str] | None = None) -> int:
         rows.append(row)
         if notes:
             need_review.append(f"{word}（{row['zh']}）：{'；'.join(notes)}")
+
+    for fields in manual_rows:
+        row, notes = build_manual_row(fields, args.topic, pos=args.pos, level=args.level)
+        if row is None:
+            skipped.append(f"{' / '.join(fields)}：{notes[0]}")
+            log("SKIP", "手動列跳過", reason=notes[0])
+            continue
+        rows.append(row)
 
     existing = read_existing()
     issues = check_conflicts(existing, rows)
