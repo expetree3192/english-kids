@@ -8,9 +8,20 @@ interface Props {
   onSpeak: (word: Word, slow: boolean) => void;
   onExit: () => void;
   onEnterCards: () => void;
+  onStartQuiz: () => void;
+  /** 題庫是否湊得出 4 個選項（不足時按鈕顯示為準備中） */
+  canQuiz: boolean;
 }
 
-export function TopicView({ topic, words, onSpeak, onExit, onEnterCards }: Props): React.JSX.Element {
+export function TopicView({
+  topic,
+  words,
+  onSpeak,
+  onExit,
+  onEnterCards,
+  onStartQuiz,
+  canQuiz,
+}: Props): React.JSX.Element {
   if (!topic) {
     return (
       <section className="p-6 text-center text-slate-500">
@@ -41,13 +52,23 @@ export function TopicView({ topic, words, onSpeak, onExit, onEnterCards }: Props
         </div>
       </header>
 
-      <SpeakButton
-        emoji="🃏"
-        label="一張一張看（卡片模式）"
-        onClick={onEnterCards}
-        className="w-full"
-        ariaLabel="進入卡片模式"
-      />
+      <div className="grid grid-cols-2 gap-3">
+        <SpeakButton
+          emoji="🃏"
+          label="卡片模式"
+          onClick={onEnterCards}
+          className="w-full text-base"
+          ariaLabel="進入卡片模式"
+        />
+        <SpeakButton
+          variant="ghost"
+          emoji="🎧"
+          label={canQuiz ? '聽力測驗' : '測驗準備中'}
+          onClick={onStartQuiz}
+          className="w-full text-base"
+          ariaLabel="進入聽力測驗"
+        />
+      </div>
 
       <div className="space-y-3">
         {words.map((word) => (

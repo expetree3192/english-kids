@@ -1,7 +1,7 @@
 # 兒童英文單字圖卡網站（Kids English Flashcards）— MVP 實作計畫
 
-> 狀態：**已上線 https://expetree3192.github.io/english-kids/（Task 0–6、8、9、10a 完成）；剩 Task 7 + QuizView**
-> 版本：v4（2026-12-03 — v4 加入 GitHub Pages 部署完成與線上驗證；v3＝Task 1 與自我開發循環；v2＝決策與 Task 0；v1＝初稿）
+> 狀態：**MVP 功能全部完成並上線 https://expetree3192.github.io/english-kids/（Task 0–10 完成）；剩 Task 11（進度保存）與 Task 12（補到 100 字）**
+> 版本：v5（2026-12-03 — v5 加入 Task 7 出題核心與 QuizView 上線；v4＝Pages 部署；v3＝Task 1 與自我開發循環；v2＝決策與 Task 0；v1＝初稿）
 > 目標讀者：實作者（含未來的 AI agent）＋ 家長（維護者）
 
 **Goal:** 做一個給國小中年級（四年級程度）小孩用的靜態網頁：主題分類 → 圖片＋英文單字 → 點擊即發音，並附一個聽音選圖小測驗；資料由 CSV 驅動，新增單字不需要改程式。
@@ -422,16 +422,16 @@ D:\APP\Web\english-kids\
 
 實測：`npm test` → **19 passed**（7 logger + 12 deck）。
 
-### Task 7：`core/quiz.ts`（純函數）
-```ts
-export type Question = { answer: Word; choices: Word[]; kind: 'listen-pick-image' };
-export function makeQuestion(deck: readonly Word[], rng: () => number): Question
-```
-規則與測試：
-- `deck.length < 4` → `throw new Error('deck too small: need >= 4')`（**不 return null**）
-- `choices` 長度恆為 4、含 `answer`、無重複 id
-- 干擾項優先取**同主題**字（難度更合理），不足才跨主題
-驗收：`npx vitest run tests/core/quiz.test.ts` 全綠，含 200 次隨機抽樣不變式檢查。
+### Task 7：`core/quiz.ts`（純函數）— ✅ **已完成**
+
+產出 `src/core/quiz.ts` + `tests/quiz.test.ts`（**11 個測試**，其中一個跑 200 次隨機抽樣檢查不變式）。
+
+- `makeQuestion(pool, rng, options)` / `buildQuizRound(pool, count, rng, options)` / `isCorrect(question, choiceId)`。
+- 題庫 < 4 個字 → **throw**（不回 null、不出殘缺題）；重複 id 會先去重再判斷。
+- `choices` 恆為 4 個、id 不重複、必定含答案；`buildQuizRound` 一輪內不重複問同一個字。
+- 選項命名修正：`preferTopic` → **`distractorTopic`**。原名字讓人以為「答案也限定該主題」，實際只影響干擾項；測試紅了才發現語意模糊（見 finding 36）。
+
+驗收：`npm test` → **31 passed**（7 logger + 12 deck + 11 quiz + 1 其他）。
 
 ### Task 8：`services/audio/filePlayer.ts` — ✅ **已完成（合併成 `services/audio.ts`）**
 
@@ -448,7 +448,10 @@ export function makeQuestion(deck: readonly Word[], rng: () => number): Question
 **已完成**：`views/CardDeckView`（一次一張大字卡、四個控制鍵一列、鍵盤 ←/→ 切卡）。
 實測（429px 高的矮視窗，故意當壓力測試）：所有按鈕都在視窗內、`docH === vh` 不需捲動；鍵盤 `→` cat→dog、`←` dog→cat。
 
-**未完成**：`QuizView`（聽音選圖 4 選 1）＋ `core/quiz.ts` → 留待下一個 Task。
+**已完成（10b）**：`views/QuizView`（聽音選圖 4 選 1）。
+- 流程：聽一次 → 4 張圖選 1 → 立即回饋（答對 ✓ 並再唸一次；答錯只標出正確答案並唸它，不扣分不變紅）→ 下一題 → 結果頁（答對 N/6）→ 再玩一次（原地換題，不回首頁）。
+- 主題字不足 4 個時自動退回全部單字出題，並記 `[UI][QUIZ-POOL-FALLBACK]`（實測：動物只有 2 個字 → poolSize 9）。
+- 實測（production build）：6 題答案不重複、計分正確、走完結果頁、再玩一次回到 1/6 ⭐0、ERROR 0。
 
 ### Task 11：`core/progress.ts` + localStorage
 驗收：重整頁面後星星數保留；`localStorage` 內容符合 `schema_version`。
@@ -607,3 +610,8 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 30 | Task 8 實測 | 換 `src` 後又設 `currentTime=0`，導致 `play()` 回 `AbortError` → 誤觸 fallback，**同時播瀏覽器語音與 MP3** | 移除多餘 seek；`AbortError` 且 `!audio.paused` 視為成功，不降級 |
 | 31 | Task 9 實測 | 卡片模式的控制列落在視窗下方（429px 高視窗），小孩看不到要滑動 | 改用 `h-[calc(100dvh-3rem)]`＋卡片 `flex-1 min-h-0`＋四個控制鍵一列；例句在矮視窗隱藏 |
 | 32 | Task 9 流程 | 我沒先 health check 就導航 → `ERR_CONNECTION_REFUSED`，白跑一輪 | 回落 §7.5 規則：`curl` 200 之後才 `goto_url` |
+| 33 | Task 10b 實測 | 「下一題」按鈕 bottom=464 超出 429px 視窗，中心點在視窗外 → 點擊沒送到，六題都停在第一題（回饋文字看起來「答案一直是 dog」） | 改成固定高度 `h-[calc(100dvh-3rem)]`＋選項區 `flex-1 min-h-0 grid-rows-2`；回饋區 `shrink-0` |
+| 34 | Task 10b 實測 | 「再玩一次」用 `window.location.reload()` → 整個 App 重置回首頁，不是重玩 | 改成元件內 `roundSeed` state，原地換一輪題目 |
+| 35 | Task 10b 實測 | 把 `info()` 寫在 `useMemo` 裡 → StrictMode 下每輪記兩筆 `QUIZ-START`（副作用放在 memo 是 anti-pattern） | 移到 `useEffect`；用 production build 驗證 `MOUNT=1, QUIZ-START=1` |
+| 36 | Task 7 測試 | `preferTopic` 語意模糊（只影響干擾項，不限制答案）→ 測試紅了才發現 | 改名 `distractorTopic` 並在 docstring 寫清楚 |
+| 37 | 部署 skill | GitHub Pages 把 mp3 的 content-type 回成 `audio/mp3`，本機 preview 是 `audio/mpeg` | 驗收只斷言 `startswith('audio/')`；已寫回 skill `github-pages-deploy` |

@@ -5,14 +5,17 @@ import { info, warn } from './obs/logger';
 import type { AudioPlayer } from './services/audio';
 import { createAudioPlayer, missingAudioSet } from './services/audio';
 import { loadContent, logLoadFailure } from './services/dataSource';
+import { MIN_CHOICES } from './core/quiz';
 import { CardDeckView } from './views/CardDeckView';
 import { HomeView } from './views/HomeView';
+import { QuizView } from './views/QuizView';
 import { TopicView } from './views/TopicView';
 
 type View =
   | { name: 'home' }
   | { name: 'topic'; topicId: string }
-  | { name: 'cards'; topicId: string; index: number };
+  | { name: 'cards'; topicId: string; index: number }
+  | { name: 'quiz'; topicId: string; seed: number };
 
 /**
  * 畫面只有三個（home / topic / cards），用 state 當路由。
@@ -76,6 +79,11 @@ export default function App(): React.JSX.Element {
     [content, activeTopicId],
   );
 
+  // 題庫要湊得出 4 個選項。主題字太少時退回全部單字（實測：目前每個主題只有 1–2 個字），
+  // 並留一行 WARN 說明 —— 不要讓使用者以為「測驗壞了」。
+  const quizPool = deck.length >= MIN_CHOICES ? deck : (content?.words ?? []);
+  const distractorTopic = deck.length >= MIN_CHOICES ? activeTopicId ?? undefined : undefined;
+
   if (loadError) {
     return (
       <main className="mx-auto max-w-xl p-6">
@@ -115,6 +123,31 @@ export default function App(): React.JSX.Element {
             onSpeak={speak}
             onExit={() => setView({ name: 'home' })}
             onEnterCards={() => setView({ name: 'cards', topicId: view.topicId, index: 0 })}
+            canQuiz={quizPool.length >= MIN_CHOICES}
+            onStartQuiz={() => {
+              if (quizPool.length < MIN_CHOICES) {
+                warn('UI', 'QUIZ-UNAVAILABLE', '題庫不足 4 個字，無法出題', { pool: quizPool.length });
+                return;
+              }
+              if (deck.length < MIN_CHOICES) {
+                warn('UI', 'QUIZ-POOL-FALLBACK', '主題字太少，改用全部單字出題', {
+                  topic: view.topicId,
+                  topicWords: deck.length,
+                  pool: quizPool.length,
+                });
+              }
+              setView({ name: 'quiz', topicId: view.topicId, seed: Date.now() });
+            }}
+          />
+        ) : null}
+
+        {view.name === 'quiz' ? (
+          <QuizView
+            pool={quizPool}
+            distractorTopic={distractorTopic}
+            seed={view.seed}
+            onSpeak={speak}
+            onExit={() => setView({ name: 'topic', topicId: view.topicId })}
           />
         ) : null}
 
