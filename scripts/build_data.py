@@ -66,13 +66,20 @@ class DataError(RuntimeError):
 # ---------------------------------------------------------------- logging ---
 
 class ThemedFormatter(logging.Formatter):
-    """與前端同一套主題格式：[HH:MM:SS.mmm][Data][TAG] message {fields}"""
+    """與前端同一套主題格式：[HH:MM:SS.mmm][Area][TAG] message {fields}
+
+    area 預設 Data；`gen_audio.py` 傳 Audio，讓 grep 能按層過濾。
+    """
+
+    def __init__(self, area: str = "Data") -> None:
+        super().__init__()
+        self.area = area
 
     def format(self, record: logging.LogRecord) -> str:
         local = time.localtime(record.created)
         stamp = f"{time.strftime('%H:%M:%S', local)}.{int(record.msecs):03d}"
         tag = getattr(record, "tag", "GENERIC")
-        line = f"[{stamp}][Data][{tag}] {record.getMessage()}"
+        line = f"[{stamp}][{self.area}][{tag}] {record.getMessage()}"
         fields = getattr(record, "fields", None)
         if fields:
             line += " " + json.dumps(fields, ensure_ascii=False, sort_keys=True)

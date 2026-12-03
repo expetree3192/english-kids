@@ -1,0 +1,1 @@
+"""資料管線腳本套件（讓 `from scripts import build_data` 在型別檢查器也解析得到）。"""
