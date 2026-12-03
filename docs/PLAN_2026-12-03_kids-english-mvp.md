@@ -169,7 +169,7 @@ swim,verb,游泳,actions,2,emoji,🏊,I can swim.,我會游泳。,/swɪm/,動詞
 | `level` | int | ✅ | 1–3（1=中年級入門） |
 | `image_type` | enum | ✅ | `emoji\|file` |
 | `image_value` | string | ✅ | emoji 或 `/images/xxx.webp`；為 `file` 時檔案必須存在 |
-| `example_en` | string | ⭕ | ≤ 8 個單字，只用該 level 已收錄的字 |
+| `example_en` | string | ⭕ | ≤ 8 個單字（**硬檢查**）；「只用該 level 已收錄的字」是**軟規則**，字庫到 100 字才適用（見 `data/README.md`） |
 | `example_zh` | string | ⭕ | 對應中文 |
 | `ipa` | string | ⭕ | 給家長看，前端 MVP 不顯示 |
 
@@ -323,9 +323,23 @@ D:\APP\Web\english-kids\
 
 版本組合：React 19.3.1 / Vite 8.4.1 / TypeScript 7.0.2 / Vitest 5.1.2 / Tailwind 4.3.5 / Node 22.23.2。
 
-### Task 2：資料契約與空殼資料
-建 `data/schema.json`、`topics.csv`（6 主題）、`words.csv`（先 6 個字做樣板）。
-驗收：檔案存在、欄位齊全。
+### Task 2：資料契約與樣板資料 — ✅ **已完成（2026-12-03 16:2x）**
+
+產出：`data/schema.json`（JSON Schema 2020-12）、`data/topics.csv`（8 主題）、`data/words.csv`（**9 個樣板字，8 主題各至少 1 字**）、`data/README.md`（給家長看的編輯說明）。
+
+> 偏離計畫：原訂 6 個樣板字，改為 9 個並讓 8 個主題全部有字 —— 否則 Task 3 無法測「每個主題的列表路徑」。
+
+驗收（用一次性探針跑，非交付物；Task 3 會把同一組規則寫成 `build_data.py`）：
+
+| 檢查 | 結果 |
+|---|---|
+| 8 主題 / 9 單字通過 `schema.json` 驗證 | PASS |
+| 檔案無 UTF-8 BOM、欄位順序與契約一致 | PASS |
+| id 唯一、topic FK 存在、order 連續 1..8 | PASS |
+| **負向測試（紅綠自證）** | 故意塞 6 種壞資料 → **FAIL(6)，全部指名到行號與 id**；還原後 PASS |
+| 原檔 md5 未受污染 | `494e59995980e0a85ad0ba368a60afce` 前後一致 |
+
+負向測試涵蓋的 6 個陷阱：`level=9` 超界、`topic=nosuch` 不存在、重複 `id`、`zh` 含簡體「会」、例句 10 個單字、`word` 含非法字元。
 
 ### Task 3：`build_data.py`（TDD + fail-fast）
 測試目標（pytest 或純 assert 腳本）：
@@ -521,3 +535,7 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 12 | Task 1 實測 | dev server 的 PID ≠ npm 外殼 PID，殺錯對象會留下活著的 vite | §7.5 坑 2：殺 netstat 的 LISTENING pid ＋ curl 期望 000 |
 | 13 | Task 1 實測 | 瀏覽器 harness 會注入 `🐴` 到 `document.title` | §7.5 坑 3：以 `curl` 的伺服器原文為準 |
 | 14 | Task 1 決策 | `npm create vite` 在非空目錄會卡互動詢問 | 改為手寫骨架（可控、可重跑） |
+| 15 | Task 2 實測 | CSV 每格都是字串，JSON Schema 的 `integer` 直接驗必失敗（第一次跑 17 筆假錯） | 顯式 `COLUMN_TYPES` 轉型後再驗；非數字 raise，禁止靜默變 0 |
+| 16 | Task 2 實測 | `write_file` 產的 CSV 沒有結尾換行，append 會把最後一列與新列黏成一行 | 補結尾換行；Task 3 檢查檔尾是否為 `\n` |
+| 17 | Task 2 實測 | 手打簡體黑名單 67 字就漏掉「会」，且無法人工核對 | 改 OpenCC `t2s`→`s2twp` round-trip 檢測 ＋ 台灣異體白名單（台/裡/著/麵/線）；需要 `opencc-python-reimplemented` |
+| 18 | Task 2 實測 | 全域 `core.autocrlf=true` 造成 13 個檔案 CRLF 警告 | 加 `.gitattributes`（`* text=auto eol=lf`、二進位檔標記），跨機同步不會整檔 diff |

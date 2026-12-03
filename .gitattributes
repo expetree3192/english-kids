@@ -1,0 +1,12 @@
+# 統一換行，避免 Windows/macOS 兩台機器同步時整檔 diff
+* text=auto eol=lf
+
+# 二進位（不可做換行轉換）
+*.mp3 binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.ico binary
+
+# 這些不需要在 GitHub 上摺疊 diff
+package-lock.json -diff
