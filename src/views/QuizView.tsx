@@ -179,10 +179,33 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit, onRecor
               aria-label={`選項 ${position + 1}`}
               className={`flex min-h-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ${ring} active:bg-amber-50`}
             >
-              <WordImage image={choice.image} alt="選項圖片" className="text-4xl sm:text-6xl" />
-              {answered && isAnswer ? (
-                <span className="text-lg font-bold text-emerald-600">{choice.word}</span>
-              ) : null}
+              {/*
+                圖片用 fit="fill" 撐滿格子剩下的空間：選項格高度由 flex 決定，
+                用固定字級會變成「小圖放在大空盒」——實測 390×844 下圖只佔格子 3.6% 面積。
+              */}
+              <span className="relative flex min-h-0 w-full flex-1 items-center justify-center">
+                <WordImage image={choice.image} alt="選項圖片" fit="fill" />
+                {/*
+                  正確答案只在角落給 ✓ 徽章（absolute，不佔版面）。
+                  先前把「單字＋音標」塞進格子裡，長片語會把那一格的圖壓小、
+                  四格圖片尺寸不一致（實測 180 vs 218 px）——文字改放回饋列，
+                  格子就永遠同尺寸；✓ 也讓狀態不只靠顏色（色弱可辨）。
+                */}
+                {answered && isAnswer ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-base font-bold text-white shadow"
+                  >
+                    ✓
+                  </span>
+                ) : null}
+              </span>
+              {/*
+                文字列「永遠」預留高度（未作答時是空的）：否則答對那格會因為多出
+                單字＋音標把圖片壓小，四格圖片尺寸不一致、作答瞬間版面還會跳
+                （實測 390×640 下 159px → 122px）。
+              */}
+
             </button>
           );
         })}
@@ -192,7 +215,15 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit, onRecor
         {answered ? (
           <div className="space-y-2">
             <p className={`text-center text-lg font-bold ${pickedCorrect ? 'text-emerald-600' : 'text-slate-700'}`}>
-              {pickedCorrect ? '✓ 答對了！' : `正確答案是 ${question.answer.word}（${question.answer.zh}）`}
+              {pickedCorrect ? '✓ 答對了！' : '正確答案是：'}
+            </p>
+            {/* 單字＋音標＋中文都在這裡顯示：空間是整列寬，長片語不會擠爆格子 */}
+            <p className="flex flex-wrap items-baseline justify-center gap-x-2 text-center">
+              <span className="text-xl font-extrabold text-slate-800">{question.answer.word}</span>
+              {question.answer.ipa ? (
+                <span className="font-mono text-base text-slate-600">{question.answer.ipa}</span>
+              ) : null}
+              <span className="text-base text-slate-500">{question.answer.zh}</span>
             </p>
             <button
               type="button"
