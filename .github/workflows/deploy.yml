@@ -41,7 +41,7 @@ jobs:
       - name: Install data pipeline deps
         run: |
           python -m pip install --upgrade pip
-          pip install jsonschema opencc-python-reimplemented
+          pip install jsonschema opencc-python-reimplemented openpyxl
 
       - name: Verify generated data is up to date
         run: |

@@ -1,7 +1,28 @@
 {
-  "content_hash": "sha256:c28ab809db0ce42b03dddc4b15b81cedbf9aca378b34fe52fd0e29f7f88539b0",
+  "content_hash": "sha256:1e2f387ebab55ac0f6284ce6394c80176b6c60805207f2b951dea805a5e773e0",
   "schema_version": 1,
   "words": [
+    {
+      "audio": {
+        "normal": "audio/words/bird.mp3",
+        "slow": "audio/words/bird.slow.mp3"
+      },
+      "example": {
+        "en": "A bird can fly.",
+        "zh": "鳥會飛。"
+      },
+      "id": "bird",
+      "image": {
+        "type": "emoji",
+        "value": "🐦"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "bird",
+      "zh": "鳥"
+    },
     {
       "audio": {
         "normal": "audio/words/cat.mp3",
@@ -22,6 +43,27 @@
       "topic": "animals",
       "word": "cat",
       "zh": "貓"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/cow.mp3",
+        "slow": "audio/words/cow.slow.mp3"
+      },
+      "example": {
+        "en": "The cow gives milk.",
+        "zh": "乳牛給我們牛奶。"
+      },
+      "id": "cow",
+      "image": {
+        "type": "emoji",
+        "value": "🐮"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "cow",
+      "zh": "乳牛"
     },
     {
       "audio": {
@@ -46,6 +88,237 @@
     },
     {
       "audio": {
+        "normal": "audio/words/duck.mp3",
+        "slow": "audio/words/duck.slow.mp3"
+      },
+      "example": {
+        "en": "The duck can swim.",
+        "zh": "鴨子會游泳。"
+      },
+      "id": "duck",
+      "image": {
+        "type": "emoji",
+        "value": "🦆"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "duck",
+      "zh": "鴨子"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/fish.mp3",
+        "slow": "audio/words/fish.slow.mp3"
+      },
+      "example": {
+        "en": "The fish is in the water.",
+        "zh": "魚在水裡。"
+      },
+      "id": "fish",
+      "image": {
+        "type": "emoji",
+        "value": "🐟"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "fish",
+      "zh": "魚"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/horse.mp3",
+        "slow": "audio/words/horse.slow.mp3"
+      },
+      "example": {
+        "en": "I can see a horse.",
+        "zh": "我看見一匹馬。"
+      },
+      "id": "horse",
+      "image": {
+        "type": "emoji",
+        "value": "🐴"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "horse",
+      "zh": "馬"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/mouse.mp3",
+        "slow": "audio/words/mouse.slow.mp3"
+      },
+      "example": {
+        "en": "The mouse is small.",
+        "zh": "老鼠很小。"
+      },
+      "id": "mouse",
+      "image": {
+        "type": "emoji",
+        "value": "🐭"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "mouse",
+      "zh": "老鼠"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/pig.mp3",
+        "slow": "audio/words/pig.slow.mp3"
+      },
+      "example": {
+        "en": "The pig is pink.",
+        "zh": "豬是粉紅色的。"
+      },
+      "id": "pig",
+      "image": {
+        "type": "emoji",
+        "value": "🐷"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "pig",
+      "zh": "豬"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/rabbit.mp3",
+        "slow": "audio/words/rabbit.slow.mp3"
+      },
+      "example": {
+        "en": "The rabbit is white.",
+        "zh": "兔子是白色的。"
+      },
+      "id": "rabbit",
+      "image": {
+        "type": "emoji",
+        "value": "🐰"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "rabbit",
+      "zh": "兔子"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/elephant.mp3",
+        "slow": "audio/words/elephant.slow.mp3"
+      },
+      "example": {
+        "en": "The elephant is big.",
+        "zh": "大象很大。"
+      },
+      "id": "elephant",
+      "image": {
+        "type": "emoji",
+        "value": "🐘"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "elephant",
+      "zh": "大象"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/lion.mp3",
+        "slow": "audio/words/lion.slow.mp3"
+      },
+      "example": {
+        "en": "The lion is strong.",
+        "zh": "獅子很強壯。"
+      },
+      "id": "lion",
+      "image": {
+        "type": "emoji",
+        "value": "🦁"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "lion",
+      "zh": "獅子"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/monkey.mp3",
+        "slow": "audio/words/monkey.slow.mp3"
+      },
+      "example": {
+        "en": "The monkey likes bananas.",
+        "zh": "猴子喜歡香蕉。"
+      },
+      "id": "monkey",
+      "image": {
+        "type": "emoji",
+        "value": "🐵"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "monkey",
+      "zh": "猴子"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/sheep.mp3",
+        "slow": "audio/words/sheep.slow.mp3"
+      },
+      "example": {
+        "en": "The sheep is white.",
+        "zh": "綿羊是白色的。"
+      },
+      "id": "sheep",
+      "image": {
+        "type": "emoji",
+        "value": "🐑"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "sheep",
+      "zh": "綿羊"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/tiger.mp3",
+        "slow": "audio/words/tiger.slow.mp3"
+      },
+      "example": {
+        "en": "A tiger is big.",
+        "zh": "老虎很大。"
+      },
+      "id": "tiger",
+      "image": {
+        "type": "emoji",
+        "value": "🐯"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "tiger",
+      "zh": "老虎"
+    },
+    {
+      "audio": {
         "normal": "audio/words/apple.mp3",
         "slow": "audio/words/apple.slow.mp3"
       },
@@ -64,6 +337,405 @@
       "topic": "food",
       "word": "apple",
       "zh": "蘋果"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/banana.mp3",
+        "slow": "audio/words/banana.slow.mp3"
+      },
+      "example": {
+        "en": "I like bananas.",
+        "zh": "我喜歡香蕉。"
+      },
+      "id": "banana",
+      "image": {
+        "type": "emoji",
+        "value": "🍌"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "banana",
+      "zh": "香蕉"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/bread.mp3",
+        "slow": "audio/words/bread.slow.mp3"
+      },
+      "example": {
+        "en": "I eat bread.",
+        "zh": "我吃麵包。"
+      },
+      "id": "bread",
+      "image": {
+        "type": "emoji",
+        "value": "🍞"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "bread",
+      "zh": "麵包"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/cake.mp3",
+        "slow": "audio/words/cake.slow.mp3"
+      },
+      "example": {
+        "en": "The cake is good.",
+        "zh": "蛋糕很好吃。"
+      },
+      "id": "cake",
+      "image": {
+        "type": "emoji",
+        "value": "🍰"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "cake",
+      "zh": "蛋糕"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/candy.mp3",
+        "slow": "audio/words/candy.slow.mp3"
+      },
+      "example": {
+        "en": "The candy is sweet.",
+        "zh": "糖果很甜。"
+      },
+      "id": "candy",
+      "image": {
+        "type": "emoji",
+        "value": "🍬"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "candy",
+      "zh": "糖果"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/cookie.mp3",
+        "slow": "audio/words/cookie.slow.mp3"
+      },
+      "example": {
+        "en": "This cookie is sweet.",
+        "zh": "這塊餅乾很甜。"
+      },
+      "id": "cookie",
+      "image": {
+        "type": "emoji",
+        "value": "🍪"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "cookie",
+      "zh": "餅乾"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/egg.mp3",
+        "slow": "audio/words/egg.slow.mp3"
+      },
+      "example": {
+        "en": "I have an egg.",
+        "zh": "我有一顆蛋。"
+      },
+      "id": "egg",
+      "image": {
+        "type": "emoji",
+        "value": "🥚"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "egg",
+      "zh": "蛋"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/ice_cream.mp3",
+        "slow": "audio/words/ice_cream.slow.mp3"
+      },
+      "example": {
+        "en": "I like ice cream.",
+        "zh": "我喜歡冰淇淋。"
+      },
+      "id": "ice_cream",
+      "image": {
+        "type": "emoji",
+        "value": "🍦"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "ice cream",
+      "zh": "冰淇淋"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/juice.mp3",
+        "slow": "audio/words/juice.slow.mp3"
+      },
+      "example": {
+        "en": "I like orange juice.",
+        "zh": "我喜歡柳橙汁。"
+      },
+      "id": "juice",
+      "image": {
+        "type": "emoji",
+        "value": "🧃"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "juice",
+      "zh": "果汁"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/milk.mp3",
+        "slow": "audio/words/milk.slow.mp3"
+      },
+      "example": {
+        "en": "I drink milk.",
+        "zh": "我喝牛奶。"
+      },
+      "id": "milk",
+      "image": {
+        "type": "emoji",
+        "value": "🥛"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "milk",
+      "zh": "牛奶"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/orange.mp3",
+        "slow": "audio/words/orange.slow.mp3"
+      },
+      "example": {
+        "en": "The orange is sweet.",
+        "zh": "橘子很甜。"
+      },
+      "id": "orange",
+      "image": {
+        "type": "emoji",
+        "value": "🍊"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "orange",
+      "zh": "橘子"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/rice.mp3",
+        "slow": "audio/words/rice.slow.mp3"
+      },
+      "example": {
+        "en": "I eat rice.",
+        "zh": "我吃米飯。"
+      },
+      "id": "rice",
+      "image": {
+        "type": "emoji",
+        "value": "🍚"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "rice",
+      "zh": "米飯"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/soup.mp3",
+        "slow": "audio/words/soup.slow.mp3"
+      },
+      "example": {
+        "en": "The soup is hot.",
+        "zh": "湯很燙。"
+      },
+      "id": "soup",
+      "image": {
+        "type": "emoji",
+        "value": "🍲"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "soup",
+      "zh": "湯"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/water.mp3",
+        "slow": "audio/words/water.slow.mp3"
+      },
+      "example": {
+        "en": "Please give me water.",
+        "zh": "請給我水。"
+      },
+      "id": "water",
+      "image": {
+        "type": "emoji",
+        "value": "💧"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "water",
+      "zh": "水"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/hamburger.mp3",
+        "slow": "audio/words/hamburger.slow.mp3"
+      },
+      "example": {
+        "en": "I want a hamburger.",
+        "zh": "我想要一個漢堡。"
+      },
+      "id": "hamburger",
+      "image": {
+        "type": "emoji",
+        "value": "🍔"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "food",
+      "word": "hamburger",
+      "zh": "漢堡"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/black.mp3",
+        "slow": "audio/words/black.slow.mp3"
+      },
+      "example": {
+        "en": "The cat is black.",
+        "zh": "貓是黑色的。"
+      },
+      "id": "black",
+      "image": {
+        "type": "emoji",
+        "value": "⬛"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "black",
+      "zh": "黑色的"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/blue.mp3",
+        "slow": "audio/words/blue.slow.mp3"
+      },
+      "example": {
+        "en": "The sky is blue.",
+        "zh": "天空是藍色的。"
+      },
+      "id": "blue",
+      "image": {
+        "type": "emoji",
+        "value": "🟦"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "blue",
+      "zh": "藍色的"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/brown.mp3",
+        "slow": "audio/words/brown.slow.mp3"
+      },
+      "example": {
+        "en": "The dog is brown.",
+        "zh": "狗是棕色的。"
+      },
+      "id": "brown",
+      "image": {
+        "type": "emoji",
+        "value": "🟫"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "brown",
+      "zh": "棕色的"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/circle.mp3",
+        "slow": "audio/words/circle.slow.mp3"
+      },
+      "example": {
+        "en": "Draw a circle.",
+        "zh": "畫一個圓形。"
+      },
+      "id": "circle",
+      "image": {
+        "type": "emoji",
+        "value": "⭕"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "colors",
+      "word": "circle",
+      "zh": "圓形"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/green.mp3",
+        "slow": "audio/words/green.slow.mp3"
+      },
+      "example": {
+        "en": "The grass is green.",
+        "zh": "草是綠色的。"
+      },
+      "id": "green",
+      "image": {
+        "type": "emoji",
+        "value": "🟩"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "green",
+      "zh": "綠色的"
     },
     {
       "audio": {
@@ -88,6 +760,174 @@
     },
     {
       "audio": {
+        "normal": "audio/words/star.mp3",
+        "slow": "audio/words/star.slow.mp3"
+      },
+      "example": {
+        "en": "I see a star.",
+        "zh": "我看見一顆星星。"
+      },
+      "id": "star",
+      "image": {
+        "type": "emoji",
+        "value": "⭐"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "colors",
+      "word": "star",
+      "zh": "星星"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/white.mp3",
+        "slow": "audio/words/white.slow.mp3"
+      },
+      "example": {
+        "en": "Milk is white.",
+        "zh": "牛奶是白色的。"
+      },
+      "id": "white",
+      "image": {
+        "type": "emoji",
+        "value": "⬜"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "white",
+      "zh": "白色的"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/yellow.mp3",
+        "slow": "audio/words/yellow.slow.mp3"
+      },
+      "example": {
+        "en": "The banana is yellow.",
+        "zh": "香蕉是黃色的。"
+      },
+      "id": "yellow",
+      "image": {
+        "type": "emoji",
+        "value": "🟨"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "yellow",
+      "zh": "黃色的"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/purple.mp3",
+        "slow": "audio/words/purple.slow.mp3"
+      },
+      "example": {
+        "en": "She likes purple.",
+        "zh": "她喜歡紫色。"
+      },
+      "id": "purple",
+      "image": {
+        "type": "emoji",
+        "value": "🟪"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "purple",
+      "zh": "紫色的"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/baby.mp3",
+        "slow": "audio/words/baby.slow.mp3"
+      },
+      "example": {
+        "en": "The baby is sleeping.",
+        "zh": "嬰兒在睡覺。"
+      },
+      "id": "baby",
+      "image": {
+        "type": "emoji",
+        "value": "👶"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "family",
+      "word": "baby",
+      "zh": "嬰兒"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/brother.mp3",
+        "slow": "audio/words/brother.slow.mp3"
+      },
+      "example": {
+        "en": "My brother is nine.",
+        "zh": "我弟弟九歲。"
+      },
+      "id": "brother",
+      "image": {
+        "type": "emoji",
+        "value": "👦"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "family",
+      "word": "brother",
+      "zh": "兄弟"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/family.mp3",
+        "slow": "audio/words/family.slow.mp3"
+      },
+      "example": {
+        "en": "I love my family.",
+        "zh": "我愛我的家庭。"
+      },
+      "id": "family",
+      "image": {
+        "type": "emoji",
+        "value": "👨‍👩‍👧"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "family",
+      "word": "family",
+      "zh": "家庭"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/father.mp3",
+        "slow": "audio/words/father.slow.mp3"
+      },
+      "example": {
+        "en": "My father is tall.",
+        "zh": "我爸爸很高。"
+      },
+      "id": "father",
+      "image": {
+        "type": "emoji",
+        "value": "👨"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "family",
+      "word": "father",
+      "zh": "爸爸"
+    },
+    {
+      "audio": {
         "normal": "audio/words/mother.mp3",
         "slow": "audio/words/mother.slow.mp3"
       },
@@ -106,6 +946,216 @@
       "topic": "family",
       "word": "mother",
       "zh": "媽媽"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/sister.mp3",
+        "slow": "audio/words/sister.slow.mp3"
+      },
+      "example": {
+        "en": "My sister is six.",
+        "zh": "我妹妹六歲。"
+      },
+      "id": "sister",
+      "image": {
+        "type": "emoji",
+        "value": "👧"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "family",
+      "word": "sister",
+      "zh": "姊妹"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/aunt.mp3",
+        "slow": "audio/words/aunt.slow.mp3"
+      },
+      "example": {
+        "en": "My aunt is nice.",
+        "zh": "我阿姨人很好。"
+      },
+      "id": "aunt",
+      "image": {
+        "type": "emoji",
+        "value": "👩‍🦰"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "family",
+      "word": "aunt",
+      "zh": "阿姨"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/grandfather.mp3",
+        "slow": "audio/words/grandfather.slow.mp3"
+      },
+      "example": {
+        "en": "My grandfather is old.",
+        "zh": "我爺爺年紀大了。"
+      },
+      "id": "grandfather",
+      "image": {
+        "type": "emoji",
+        "value": "👴"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "family",
+      "word": "grandfather",
+      "zh": "爺爺"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/grandmother.mp3",
+        "slow": "audio/words/grandmother.slow.mp3"
+      },
+      "example": {
+        "en": "My grandmother is kind.",
+        "zh": "我奶奶很慈祥。"
+      },
+      "id": "grandmother",
+      "image": {
+        "type": "emoji",
+        "value": "👵"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "family",
+      "word": "grandmother",
+      "zh": "奶奶"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/parents.mp3",
+        "slow": "audio/words/parents.slow.mp3"
+      },
+      "example": {
+        "en": "My parents are here.",
+        "zh": "我的父母在這裡。"
+      },
+      "id": "parents",
+      "image": {
+        "type": "emoji",
+        "value": "👫"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "family",
+      "word": "parents",
+      "zh": "父母"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/arm.mp3",
+        "slow": "audio/words/arm.slow.mp3"
+      },
+      "example": {
+        "en": "Raise your arm.",
+        "zh": "舉起你的手臂。"
+      },
+      "id": "arm",
+      "image": {
+        "type": "emoji",
+        "value": "💪"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "arm",
+      "zh": "手臂"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/ear.mp3",
+        "slow": "audio/words/ear.slow.mp3"
+      },
+      "example": {
+        "en": "I have two ears.",
+        "zh": "我有兩隻耳朵。"
+      },
+      "id": "ear",
+      "image": {
+        "type": "emoji",
+        "value": "👂"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "ear",
+      "zh": "耳朵"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/eye.mp3",
+        "slow": "audio/words/eye.slow.mp3"
+      },
+      "example": {
+        "en": "Close your eyes.",
+        "zh": "閉上你的眼睛。"
+      },
+      "id": "eye",
+      "image": {
+        "type": "emoji",
+        "value": "👁️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "eye",
+      "zh": "眼睛"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/face.mp3",
+        "slow": "audio/words/face.slow.mp3"
+      },
+      "example": {
+        "en": "Wash your face.",
+        "zh": "洗臉。"
+      },
+      "id": "face",
+      "image": {
+        "type": "emoji",
+        "value": "😊"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "face",
+      "zh": "臉"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/foot.mp3",
+        "slow": "audio/words/foot.slow.mp3"
+      },
+      "example": {
+        "en": "My foot is cold.",
+        "zh": "我的腳很冷。"
+      },
+      "id": "foot",
+      "image": {
+        "type": "emoji",
+        "value": "🦶"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "foot",
+      "zh": "腳"
     },
     {
       "audio": {
@@ -130,6 +1180,258 @@
     },
     {
       "audio": {
+        "normal": "audio/words/leg.mp3",
+        "slow": "audio/words/leg.slow.mp3"
+      },
+      "example": {
+        "en": "My leg is long.",
+        "zh": "我的腿很長。"
+      },
+      "id": "leg",
+      "image": {
+        "type": "emoji",
+        "value": "🦵"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "leg",
+      "zh": "腿"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/mouth.mp3",
+        "slow": "audio/words/mouth.slow.mp3"
+      },
+      "example": {
+        "en": "Open your mouth.",
+        "zh": "張開你的嘴巴。"
+      },
+      "id": "mouth",
+      "image": {
+        "type": "emoji",
+        "value": "👄"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "mouth",
+      "zh": "嘴巴"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/nose.mp3",
+        "slow": "audio/words/nose.slow.mp3"
+      },
+      "example": {
+        "en": "My nose is small.",
+        "zh": "我的鼻子很小。"
+      },
+      "id": "nose",
+      "image": {
+        "type": "emoji",
+        "value": "👃"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "nose",
+      "zh": "鼻子"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/tooth.mp3",
+        "slow": "audio/words/tooth.slow.mp3"
+      },
+      "example": {
+        "en": "Brush your teeth.",
+        "zh": "刷牙。"
+      },
+      "id": "tooth",
+      "image": {
+        "type": "emoji",
+        "value": "🦷"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "tooth",
+      "zh": "牙齒"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/brain.mp3",
+        "slow": "audio/words/brain.slow.mp3"
+      },
+      "example": {
+        "en": "Use your brain.",
+        "zh": "動動你的大腦。"
+      },
+      "id": "brain",
+      "image": {
+        "type": "emoji",
+        "value": "🧠"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "body",
+      "word": "brain",
+      "zh": "大腦"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/tongue.mp3",
+        "slow": "audio/words/tongue.slow.mp3"
+      },
+      "example": {
+        "en": "Show me your tongue.",
+        "zh": "給我看你的舌頭。"
+      },
+      "id": "tongue",
+      "image": {
+        "type": "emoji",
+        "value": "👅"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "body",
+      "word": "tongue",
+      "zh": "舌頭"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/bag.mp3",
+        "slow": "audio/words/bag.slow.mp3"
+      },
+      "example": {
+        "en": "My bag is heavy.",
+        "zh": "我的書包很重。"
+      },
+      "id": "bag",
+      "image": {
+        "type": "emoji",
+        "value": "🎒"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "bag",
+      "zh": "書包"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/book.mp3",
+        "slow": "audio/words/book.slow.mp3"
+      },
+      "example": {
+        "en": "This is my book.",
+        "zh": "這是我的書。"
+      },
+      "id": "book",
+      "image": {
+        "type": "emoji",
+        "value": "📚"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "book",
+      "zh": "書"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/chair.mp3",
+        "slow": "audio/words/chair.slow.mp3"
+      },
+      "example": {
+        "en": "Sit on the chair.",
+        "zh": "坐在椅子上。"
+      },
+      "id": "chair",
+      "image": {
+        "type": "emoji",
+        "value": "🪑"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "chair",
+      "zh": "椅子"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/clock.mp3",
+        "slow": "audio/words/clock.slow.mp3"
+      },
+      "example": {
+        "en": "Look at the clock.",
+        "zh": "看時鐘。"
+      },
+      "id": "clock",
+      "image": {
+        "type": "emoji",
+        "value": "🕐"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "clock",
+      "zh": "時鐘"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/crayon.mp3",
+        "slow": "audio/words/crayon.slow.mp3"
+      },
+      "example": {
+        "en": "I have a crayon.",
+        "zh": "我有一枝蠟筆。"
+      },
+      "id": "crayon",
+      "image": {
+        "type": "emoji",
+        "value": "🖍️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "crayon",
+      "zh": "蠟筆"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/pen.mp3",
+        "slow": "audio/words/pen.slow.mp3"
+      },
+      "example": {
+        "en": "This pen is blue.",
+        "zh": "這枝筆是藍色的。"
+      },
+      "id": "pen",
+      "image": {
+        "type": "emoji",
+        "value": "🖊️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "pen",
+      "zh": "原子筆"
+    },
+    {
+      "audio": {
         "normal": "audio/words/pencil.mp3",
         "slow": "audio/words/pencil.slow.mp3"
       },
@@ -148,6 +1450,279 @@
       "topic": "school",
       "word": "pencil",
       "zh": "鉛筆"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/ruler.mp3",
+        "slow": "audio/words/ruler.slow.mp3"
+      },
+      "example": {
+        "en": "I need a ruler.",
+        "zh": "我需要一把尺。"
+      },
+      "id": "ruler",
+      "image": {
+        "type": "emoji",
+        "value": "📏"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "ruler",
+      "zh": "尺"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/school.mp3",
+        "slow": "audio/words/school.slow.mp3"
+      },
+      "example": {
+        "en": "I go to school.",
+        "zh": "我上學去。"
+      },
+      "id": "school",
+      "image": {
+        "type": "emoji",
+        "value": "🏫"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "school",
+      "zh": "學校"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/scissors.mp3",
+        "slow": "audio/words/scissors.slow.mp3"
+      },
+      "example": {
+        "en": "The scissors are sharp.",
+        "zh": "剪刀很利。"
+      },
+      "id": "scissors",
+      "image": {
+        "type": "emoji",
+        "value": "✂️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "scissors",
+      "zh": "剪刀"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/teacher.mp3",
+        "slow": "audio/words/teacher.slow.mp3"
+      },
+      "example": {
+        "en": "My teacher is nice.",
+        "zh": "我的老師人很好。"
+      },
+      "id": "teacher",
+      "image": {
+        "type": "emoji",
+        "value": "👩‍🏫"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "teacher",
+      "zh": "老師"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/computer.mp3",
+        "slow": "audio/words/computer.slow.mp3"
+      },
+      "example": {
+        "en": "I use a computer.",
+        "zh": "我使用電腦。"
+      },
+      "id": "computer",
+      "image": {
+        "type": "emoji",
+        "value": "💻"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "school",
+      "word": "computer",
+      "zh": "電腦"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/glue.mp3",
+        "slow": "audio/words/glue.slow.mp3"
+      },
+      "example": {
+        "en": "I need glue.",
+        "zh": "我需要膠水。"
+      },
+      "id": "glue",
+      "image": {
+        "type": "emoji",
+        "value": "🧴"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "school",
+      "word": "glue",
+      "zh": "膠水"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/notebook.mp3",
+        "slow": "audio/words/notebook.slow.mp3"
+      },
+      "example": {
+        "en": "Open your notebook.",
+        "zh": "打開你的筆記本。"
+      },
+      "id": "notebook",
+      "image": {
+        "type": "emoji",
+        "value": "🗒️"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "school",
+      "word": "notebook",
+      "zh": "筆記本"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/dance.mp3",
+        "slow": "audio/words/dance.slow.mp3"
+      },
+      "example": {
+        "en": "She can dance.",
+        "zh": "她會跳舞。"
+      },
+      "id": "dance",
+      "image": {
+        "type": "emoji",
+        "value": "💃"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "dance",
+      "zh": "跳舞"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/drink.mp3",
+        "slow": "audio/words/drink.slow.mp3"
+      },
+      "example": {
+        "en": "I drink water.",
+        "zh": "我喝水。"
+      },
+      "id": "drink",
+      "image": {
+        "type": "emoji",
+        "value": "🥤"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "drink",
+      "zh": "喝"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/eat.mp3",
+        "slow": "audio/words/eat.slow.mp3"
+      },
+      "example": {
+        "en": "I eat rice.",
+        "zh": "我吃飯。"
+      },
+      "id": "eat",
+      "image": {
+        "type": "emoji",
+        "value": "🍽️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "eat",
+      "zh": "吃"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/jump.mp3",
+        "slow": "audio/words/jump.slow.mp3"
+      },
+      "example": {
+        "en": "I can jump.",
+        "zh": "我會跳。"
+      },
+      "id": "jump",
+      "image": {
+        "type": "emoji",
+        "value": "🤸"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "jump",
+      "zh": "跳"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/play.mp3",
+        "slow": "audio/words/play.slow.mp3"
+      },
+      "example": {
+        "en": "Let us play.",
+        "zh": "我們一起玩。"
+      },
+      "id": "play",
+      "image": {
+        "type": "emoji",
+        "value": "⚽"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "play",
+      "zh": "玩"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/read.mp3",
+        "slow": "audio/words/read.slow.mp3"
+      },
+      "example": {
+        "en": "I read a book.",
+        "zh": "我讀一本書。"
+      },
+      "id": "read",
+      "image": {
+        "type": "emoji",
+        "value": "📖"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "read",
+      "zh": "閱讀"
     },
     {
       "audio": {
@@ -172,6 +1747,279 @@
     },
     {
       "audio": {
+        "normal": "audio/words/sing.mp3",
+        "slow": "audio/words/sing.slow.mp3"
+      },
+      "example": {
+        "en": "I like to sing.",
+        "zh": "我喜歡唱歌。"
+      },
+      "id": "sing",
+      "image": {
+        "type": "emoji",
+        "value": "🎤"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "sing",
+      "zh": "唱歌"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/sleep.mp3",
+        "slow": "audio/words/sleep.slow.mp3"
+      },
+      "example": {
+        "en": "I sleep at night.",
+        "zh": "我晚上睡覺。"
+      },
+      "id": "sleep",
+      "image": {
+        "type": "emoji",
+        "value": "😴"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "sleep",
+      "zh": "睡覺"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/swim.mp3",
+        "slow": "audio/words/swim.slow.mp3"
+      },
+      "example": {
+        "en": "I can swim.",
+        "zh": "我會游泳。"
+      },
+      "id": "swim",
+      "image": {
+        "type": "emoji",
+        "value": "🏊"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "swim",
+      "zh": "游泳"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/walk.mp3",
+        "slow": "audio/words/walk.slow.mp3"
+      },
+      "example": {
+        "en": "I walk to school.",
+        "zh": "我走路去學校。"
+      },
+      "id": "walk",
+      "image": {
+        "type": "emoji",
+        "value": "🚶"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "walk",
+      "zh": "走路"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/write.mp3",
+        "slow": "audio/words/write.slow.mp3"
+      },
+      "example": {
+        "en": "Write your name.",
+        "zh": "寫你的名字。"
+      },
+      "id": "write",
+      "image": {
+        "type": "emoji",
+        "value": "✍️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "write",
+      "zh": "寫"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/eight.mp3",
+        "slow": "audio/words/eight.slow.mp3"
+      },
+      "example": {
+        "en": "I see eight birds.",
+        "zh": "我看見八隻鳥。"
+      },
+      "id": "eight",
+      "image": {
+        "type": "emoji",
+        "value": "8️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "eight",
+      "zh": "八"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/five.mp3",
+        "slow": "audio/words/five.slow.mp3"
+      },
+      "example": {
+        "en": "I have five pens.",
+        "zh": "我有五枝筆。"
+      },
+      "id": "five",
+      "image": {
+        "type": "emoji",
+        "value": "5️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "five",
+      "zh": "五"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/four.mp3",
+        "slow": "audio/words/four.slow.mp3"
+      },
+      "example": {
+        "en": "Four cats are here.",
+        "zh": "這裡有四隻貓。"
+      },
+      "id": "four",
+      "image": {
+        "type": "emoji",
+        "value": "4️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "four",
+      "zh": "四"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/nine.mp3",
+        "slow": "audio/words/nine.slow.mp3"
+      },
+      "example": {
+        "en": "Nine is after eight.",
+        "zh": "九在八之後。"
+      },
+      "id": "nine",
+      "image": {
+        "type": "emoji",
+        "value": "9️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "nine",
+      "zh": "九"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/one.mp3",
+        "slow": "audio/words/one.slow.mp3"
+      },
+      "example": {
+        "en": "I have one book.",
+        "zh": "我有一本書。"
+      },
+      "id": "one",
+      "image": {
+        "type": "emoji",
+        "value": "1️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "one",
+      "zh": "一"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/seven.mp3",
+        "slow": "audio/words/seven.slow.mp3"
+      },
+      "example": {
+        "en": "There are seven days.",
+        "zh": "一個星期有七天。"
+      },
+      "id": "seven",
+      "image": {
+        "type": "emoji",
+        "value": "7️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "seven",
+      "zh": "七"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/six.mp3",
+        "slow": "audio/words/six.slow.mp3"
+      },
+      "example": {
+        "en": "I have six pens.",
+        "zh": "我有六枝筆。"
+      },
+      "id": "six",
+      "image": {
+        "type": "emoji",
+        "value": "6️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "six",
+      "zh": "六"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/ten.mp3",
+        "slow": "audio/words/ten.slow.mp3"
+      },
+      "example": {
+        "en": "I have ten fingers.",
+        "zh": "我有十根手指。"
+      },
+      "id": "ten",
+      "image": {
+        "type": "emoji",
+        "value": "🔟"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "ten",
+      "zh": "十"
+    },
+    {
+      "audio": {
         "normal": "audio/words/three.mp3",
         "slow": "audio/words/three.slow.mp3"
       },
@@ -190,6 +2038,69 @@
       "topic": "numbers",
       "word": "three",
       "zh": "三"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/two.mp3",
+        "slow": "audio/words/two.slow.mp3"
+      },
+      "example": {
+        "en": "I have two eggs.",
+        "zh": "我有兩顆蛋。"
+      },
+      "id": "two",
+      "image": {
+        "type": "emoji",
+        "value": "2️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "two",
+      "zh": "二"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/zero.mp3",
+        "slow": "audio/words/zero.slow.mp3"
+      },
+      "example": {
+        "en": "Zero comes first.",
+        "zh": "零在最前面。"
+      },
+      "id": "zero",
+      "image": {
+        "type": "emoji",
+        "value": "0️⃣"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "zero",
+      "zh": "零"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/eleven.mp3",
+        "slow": "audio/words/eleven.slow.mp3"
+      },
+      "example": {
+        "en": "Eleven is after ten.",
+        "zh": "十一在十之後。"
+      },
+      "id": "eleven",
+      "image": {
+        "type": "emoji",
+        "value": "🔢"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "eleven",
+      "zh": "十一"
     }
   ]
 }

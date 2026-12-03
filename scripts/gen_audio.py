@@ -190,11 +190,14 @@ class Job:
 
 
 def load_words(root: Path) -> list[dict[str, Any]]:
-    rows, issues = build_data.read_csv_rows(root / "data" / "words.csv", build_data.WORD_COLUMNS)
+    """與 build_data 共用同一套來源選擇（xlsx 優先）—— 否則改了 xlsx 卻生成舊 CSV 的音檔。"""
+    path = build_data.locate_table(root / "data", "words")
+    rows, issues = build_data.read_table(path, build_data.WORD_COLUMNS)
     if issues:
         raise build_data.DataError(issues)
     if not rows:
-        raise build_data.DataError(["words.csv: 沒有可生成音檔的單字"])
+        raise build_data.DataError([f"{path.name}: 沒有可生成音檔的單字"])
+    _log(logging.INFO, "SOURCE", "單字來源", file=path.name, words=len(rows))
     return rows
 
 

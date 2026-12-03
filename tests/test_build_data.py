@@ -227,6 +227,15 @@ def test_simplified_chinese_is_rejected(tmp_path: Path) -> None:
     assert "会" in issues_of(exc)
 
 
+def test_s2twp_phrase_conversion_is_not_a_false_positive(tmp_path: Path) -> None:
+    """回歸：OpenCC 的 s2twp 會把「打開」詞彙級改寫成「開啟」，
+    若拿 s2twp 做偵測，合法的繁體句子會被誤判成簡體（實際踩到，擋下了「打開你的筆記本」）。
+    """
+    words = WORDS_CSV.replace("狗會跑。", "打開你的筆記本。")
+    root = make_project(tmp_path, words=words)
+    build_data.run(root)  # 不該丟 DataError
+
+
 def test_traditional_variant_is_not_false_positive(tmp_path: Path) -> None:
     words = WORDS_CSV.replace("蘋果是紅色的", "台灣的蘋果").replace("狗會跑。", "狗在裡面。")
     root = make_project(tmp_path, words=words)

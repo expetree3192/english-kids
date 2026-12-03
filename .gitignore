@@ -7,6 +7,9 @@ dist/
 # 執行期 log（本機證據，不進 repo）
 logs/
 
+# 舊格式：xlsx 是唯一真相（Excel 開 CSV 會亂碼），CSV 只當臨時備份不進版控
+data/*.csv
+
 # Python 環境（音檔生成用）
 .venv/
 __pycache__/

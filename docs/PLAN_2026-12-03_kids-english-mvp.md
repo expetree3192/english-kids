@@ -1,6 +1,6 @@
 # 兒童英文單字圖卡網站（Kids English Flashcards）— MVP 實作計畫
 
-> 狀態：**MVP 全部完成並上線 https://expetree3192.github.io/english-kids/（Task 0–11 完成）；剩 Task 12（補到 100 字，中譯來源已定為 ECDICT + 人工校對）**
+> 狀態：**全部完成：100 字 / 200 音檔 / 已上線 https://expetree3192.github.io/english-kids/（Task 0–12）**
 > 版本：v5（2026-12-03 — v5 加入 Task 7 出題核心與 QuizView 上線；v4＝Pages 部署；v3＝Task 1 與自我開發循環；v2＝決策與 Task 0；v1＝初稿）
 > 目標讀者：實作者（含未來的 AI agent）＋ 家長（維護者）
 
@@ -168,7 +168,13 @@ npm run dev -- --host          # 監聽 0.0.0.0
 
 > 實務建議：先用課本當期單元 + 教育部 143 字交集開第一批 60 字。小孩會立刻有「這個我學過」的成就感，這是留存率的關鍵。
 
-### 3.3 `data/words.csv`（唯一真相，人手編輯）
+### 3.3 `data/words.xlsx`（唯一真相，人手編輯）
+
+> **v6 變更（2026-12-03）**：從 CSV 改為 **xlsx**。原因：Excel 在中文 Windows 上直接開 UTF-8 CSV 會用 Big5 解讀 → 整個中文欄變亂碼（使用者實測貼圖）。xlsx 沒有編碼問題。
+> `build_data.py` 兩種格式都支援，`locate_table()` 在**同名時優先取 xlsx**，並在 log 標明來源。
+> 舊的 `data/*.csv` 已列入 `.gitignore`，避免「改了 A 卻讀 B」。
+
+原始 CSV 範例（僅供理解欄位，實際檔案是 xlsx）：
 ```csv
 id,word,pos,zh,topic,level,image_type,image_value,example_en,example_zh,ipa,note
 dog,noun,狗,animals,1,emoji,🐶,A dog can run.,狗會跑。,/dɔɡ/,
@@ -470,7 +476,25 @@ D:\APP\Web\english-kids\
 | 邊界 | `correct=2` 不算學會（實測 dog=2 時仍顯示 🔊 與琥珀框） |
 | ERROR | 0 |
 
-### Task 12：資料補到 100 字 + 中文校對 + 驗收
+### Task 12：資料補到 100 字 + 中文校對 + 驗收 — ✅ **已完成（2026-12-03 20:0x）**
+
+**產出**：`data/words.xlsx`（100 列）、`data/topics.xlsx`（8 列）、`scripts/build_data.py` 支援 xlsx、`tests/test_xlsx_source.py`（6 個測試）。
+
+**義項選擇由 AI 完成**（使用者要求），並與 ECDICT 首義比對：
+
+| 項目 | 數字 |
+|---|---|
+| 新增單字 | **91**（動物 13／食物 14／顏色 9／家族 9／身體 11／文具 13／動作 11／數字 11） |
+| 總字數 | **100**（8 主題：15/15/10/10/12/14/12/12） |
+| 與 ECDICT 首義不同 | **40 / 91** |
+| 其中真正的義項或詞性修正 | 約 14 個（`ruler` 統治者→尺、`bag` 袋子→書包、`pen` 鋼筆→原子筆、`drink` 飲料→喝、`sleep` 睡眠→睡覺、`play` 遊戲→玩、`circle` 圓周→圓形…） |
+| 其餘差異 | 台灣口語化（`父親`→爸爸、`祖母`→奶奶、`褐色`→棕色的、`教師`→老師、`一(個)`→一） |
+
+每一列的 `note` 欄都寫了「ECDICT首義：X → 已改為Y」，家長只需複查那 40 列。
+
+**同字兩義的坑**：`orange`（橘子）與 `orange`（橘色）發音相同、聽音選圖兩張都成立 → 顏色版改成形狀字（`star`）。已寫進 `data/README.md` 的軟規則。
+
+**新字 `ipa` 一律留空**：ECDICT 的音標不是標準 IPA（`'æpl`、`bә'nɑ:nə` 用西里爾字母），寧可空著。
 
 **中文釋義的來源決策（2026-12-03 實測）**
 
@@ -650,4 +674,11 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 38 | Task 11 測試 | `execute_code` 的直譯器沒有 `opencc`（只有專案 venv 有），在裡面跑含 OpenCC 的探針會 ModuleNotFoundError | 探針一律用 `./.venv/Scripts/python.exe` 執行 |
 | 39 | Task 12 研究 | 108 課綱字表**沒有中譯**；LTTC GEPT Kids 有中譯但著作權屬 LTTC | 中譯改用 MIT 授權的 ECDICT，並保留人工校對關卡 |
 | 40 | Task 12 研究 | ECDICT 的 `translation` 用字面 `\n` 分隔語意（不是真換行），直接 split('\n') 切不開 | 先 `replace('\\n','\n')` 再切行 |
-| 41 | Task 12 研究 | ECDICT 首義項常不是兒童要的義項（`ruler`→統治者）、音標非標準 IPA（西里爾 `ә`） | 產出 draft 並標記待確認；`ipa` 對新字暫留空 |
+| 41 | Task 12 研究 | ECDICT 首義項常不是兒童要的義項（`ruler`→統治者）、音標非標準 IPA（西里爾 `ә`） | 義項由 AI 逐字挑選；`ipa` 對新字留空 |
+| 42 | Task 12 實測 | Excel 開 UTF-8 CSV 用 Big5 解讀 → 中文全變亂碼；且檔案被 Excel 鎖住刪不掉 | 改以 xlsx 為唯一真相（openpyxl）；CSV 列入 .gitignore |
+| 43 | Task 12 實測 | `gen_audio.load_words()` 寫死讀 `words.csv` → 改成 xlsx 後只排了 **18 個 job**（舊 9 字） | 改用 `build_data.locate_table()` 共用來源選擇 |
+| 44 | Task 12 實測 | 簡體偵測假陽性①：用 `s2twp` round-trip 會把「打開」詞彙化成「開啟」 | 只檢查「有簡繁對應」的字（`STCharacters.txt`），打/開 不在集合內 → 不再誤報 |
+| 45 | Task 12 實測 | 假陽性②：改用字元級 `s2t` 會把「吃」轉成異體「喫」 | 同上：吃 不在 ST 集合內 |
+| 46 | Task 12 實測 | 假陽性③：`家`（傢→家）、`面`（麵→面）這類兼用字會被誤判 | 同 44 的集合過濾；`面` 需**整串**轉換才抓得到（面包→麵包） |
+| 47 | Task 12 實測 | `台` 會被判成簡體（OpenCC 轉成 臺） | 白名單 `台`（台灣通用寫法） |
+| 48 | Task 12 驗證 | 上述規則用 26 個案例實測（含 6 個台灣慣用句、4 個簡體、3 個易混淆字）全數符合預期 | 寫成 `simplified_chars()` 的三段式規則＋docstring 說明每個坑 |
