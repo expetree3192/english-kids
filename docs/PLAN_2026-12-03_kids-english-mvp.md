@@ -1,6 +1,6 @@
 # 兒童英文單字圖卡網站（Kids English Flashcards）— MVP 實作計畫
 
-> 狀態：**全部完成：100 字 / 200 音檔 / 已上線 https://expetree3192.github.io/english-kids/（Task 0–12）**
+> 狀態：**全部完成：250 字 / 14 主題 / 500 音檔 / 已上線 https://expetree3192.github.io/english-kids/（Task 0–12）**
 > 版本：v5（2026-12-03 — v5 加入 Task 7 出題核心與 QuizView 上線；v4＝Pages 部署；v3＝Task 1 與自我開發循環；v2＝決策與 Task 0；v1＝初稿）
 > 目標讀者：實作者（含未來的 AI agent）＋ 家長（維護者）
 
@@ -478,7 +478,19 @@ D:\APP\Web\english-kids\
 
 ### Task 12：資料補到 100 字 + 中文校對 + 驗收 — ✅ **已完成（2026-12-03 20:0x）**
 
-**產出**：`data/words.xlsx`（100 列）、`data/topics.xlsx`（8 列）、`scripts/build_data.py` 支援 xlsx、`tests/test_xlsx_source.py`（6 個測試）。
+**最終規模（v6）**：`data/words.xlsx` **250 列**、`data/topics.xlsx` **14 個主題**、音檔 **500 檔（2.97 MB）**。
+
+| 主題 | 字數 | | 主題 | 字數 |
+|---|---|---|---|---|
+| animals 動物 | 28 | | clothes 衣服 | 16 |
+| food 食物 | 28 | | weather 天氣 | 12 |
+| actions 動作 | 30 | | transport 交通工具 | 16 |
+| school 文具學校 | 24 | | feelings 感覺 | 12 |
+| colors 顏色形狀 | 16 | | time 時間 | 12 |
+| body 身體 | 16 | | jobs 職業 | 12 |
+| numbers 數字 | 16 | | family 家人 | 12 |
+
+**產出**：`scripts/build_data.py`（xlsx + 2 條新硬驗證）、`tests/test_xlsx_source.py`（6 測試）。
 
 **義項選擇由 AI 完成**（使用者要求），並與 ECDICT 首義比對：
 
@@ -682,3 +694,6 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 46 | Task 12 實測 | 假陽性③：`家`（傢→家）、`面`（麵→面）這類兼用字會被誤判 | 同 44 的集合過濾；`面` 需**整串**轉換才抓得到（面包→麵包） |
 | 47 | Task 12 實測 | `台` 會被判成簡體（OpenCC 轉成 臺） | 白名單 `台`（台灣通用寫法） |
 | 48 | Task 12 驗證 | 上述規則用 26 個案例實測（含 6 個台灣慣用句、4 個簡體、3 個易混淆字）全數符合預期 | 寫成 `simplified_chars()` 的三段式規則＋docstring 說明每個坑 |
+| 49 | Task 12 擴充 | README 的兩條「軟規則」其實會讓題目無解：同字兩義（發音相同）、同主題重複 emoji（兩個一樣的選項） | 升級為**硬驗證**＋各一個紅測試；build_data 另記 `[Data][TOPICS]` 各主題字數 |
+| 50 | Task 12 擴充 | 首頁 14 個主題超過一屏，自動化點擊前沒捲動 → 點空（0 張卡） | 沿用 §7.5：一律先 `scrollIntoView({block:'center'})` 再取座標 |
+| 51 | Task 12 抽驗 | 500 檔音檔隨機抽 12 檔：長度 0.44–1.14 s、峰值 −1.8～−4.4 dB、慢速比 1.18–1.28 | 全數合格；跨主題有 3 組 emoji 共用（🦷/🪑/✍️），因題目只在同主題內出題，可接受 |
