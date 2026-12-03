@@ -1,0 +1,36 @@
+{
+  "audio": {
+    "expected": 18,
+    "missing": [
+      "cat.mp3",
+      "cat.slow.mp3",
+      "dog.mp3",
+      "dog.slow.mp3",
+      "apple.mp3",
+      "apple.slow.mp3",
+      "red.mp3",
+      "red.slow.mp3",
+      "mother.mp3",
+      "mother.slow.mp3",
+      "hand.mp3",
+      "hand.slow.mp3",
+      "pencil.mp3",
+      "pencil.slow.mp3",
+      "run.mp3",
+      "run.slow.mp3",
+      "three.mp3",
+      "three.slow.mp3"
+    ],
+    "present": 0
+  },
+  "content_hash": "sha256:c28ab809db0ce42b03dddc4b15b81cedbf9aca378b34fe52fd0e29f7f88539b0",
+  "counts": {
+    "topics": 8,
+    "words": 9
+  },
+  "images": {
+    "emoji": 9,
+    "file": 0
+  },
+  "schema_version": 1
+}

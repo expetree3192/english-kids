@@ -1,0 +1,70 @@
+{
+  "content_hash": "sha256:c28ab809db0ce42b03dddc4b15b81cedbf9aca378b34fe52fd0e29f7f88539b0",
+  "schema_version": 1,
+  "topics": [
+    {
+      "emoji": "🐾",
+      "id": "animals",
+      "name_en": "Animals",
+      "name_zh": "動物",
+      "order": 1,
+      "word_count": 2
+    },
+    {
+      "emoji": "🍎",
+      "id": "food",
+      "name_en": "Food & Drink",
+      "name_zh": "食物與飲料",
+      "order": 2,
+      "word_count": 1
+    },
+    {
+      "emoji": "🎨",
+      "id": "colors",
+      "name_en": "Colors & Shapes",
+      "name_zh": "顏色與形狀",
+      "order": 3,
+      "word_count": 1
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "id": "family",
+      "name_en": "Family",
+      "name_zh": "家人",
+      "order": 4,
+      "word_count": 1
+    },
+    {
+      "emoji": "🖐️",
+      "id": "body",
+      "name_en": "My Body",
+      "name_zh": "身體",
+      "order": 5,
+      "word_count": 1
+    },
+    {
+      "emoji": "✏️",
+      "id": "school",
+      "name_en": "School Things",
+      "name_zh": "文具與學校",
+      "order": 6,
+      "word_count": 1
+    },
+    {
+      "emoji": "🏃",
+      "id": "actions",
+      "name_en": "Actions",
+      "name_zh": "動作",
+      "order": 7,
+      "word_count": 1
+    },
+    {
+      "emoji": "🔢",
+      "id": "numbers",
+      "name_en": "Numbers",
+      "name_zh": "數字",
+      "order": 8,
+      "word_count": 1
+    }
+  ]
+}

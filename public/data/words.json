@@ -1,0 +1,195 @@
+{
+  "content_hash": "sha256:c28ab809db0ce42b03dddc4b15b81cedbf9aca378b34fe52fd0e29f7f88539b0",
+  "schema_version": 1,
+  "words": [
+    {
+      "audio": {
+        "normal": "audio/words/cat.mp3",
+        "slow": "audio/words/cat.slow.mp3"
+      },
+      "example": {
+        "en": "The cat is sleeping.",
+        "zh": "貓在睡覺。"
+      },
+      "id": "cat",
+      "image": {
+        "type": "emoji",
+        "value": "🐱"
+      },
+      "ipa": "/kæt/",
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "cat",
+      "zh": "貓"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/dog.mp3",
+        "slow": "audio/words/dog.slow.mp3"
+      },
+      "example": {
+        "en": "A dog can run.",
+        "zh": "狗會跑。"
+      },
+      "id": "dog",
+      "image": {
+        "type": "emoji",
+        "value": "🐶"
+      },
+      "ipa": "/dɔɡ/",
+      "level": 1,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "dog",
+      "zh": "狗"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/apple.mp3",
+        "slow": "audio/words/apple.slow.mp3"
+      },
+      "example": {
+        "en": "I eat an apple.",
+        "zh": "我吃一顆蘋果。"
+      },
+      "id": "apple",
+      "image": {
+        "type": "emoji",
+        "value": "🍎"
+      },
+      "ipa": "/ˈæpəl/",
+      "level": 1,
+      "pos": "noun",
+      "topic": "food",
+      "word": "apple",
+      "zh": "蘋果"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/red.mp3",
+        "slow": "audio/words/red.slow.mp3"
+      },
+      "example": {
+        "en": "The apple is red.",
+        "zh": "蘋果是紅色的。"
+      },
+      "id": "red",
+      "image": {
+        "type": "emoji",
+        "value": "🟥"
+      },
+      "ipa": "/red/",
+      "level": 1,
+      "pos": "adj",
+      "topic": "colors",
+      "word": "red",
+      "zh": "紅色的"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/mother.mp3",
+        "slow": "audio/words/mother.slow.mp3"
+      },
+      "example": {
+        "en": "My mother is kind.",
+        "zh": "我媽媽很溫柔。"
+      },
+      "id": "mother",
+      "image": {
+        "type": "emoji",
+        "value": "👩"
+      },
+      "ipa": "/ˈmʌðər/",
+      "level": 1,
+      "pos": "noun",
+      "topic": "family",
+      "word": "mother",
+      "zh": "媽媽"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/hand.mp3",
+        "slow": "audio/words/hand.slow.mp3"
+      },
+      "example": {
+        "en": "Wash your hands.",
+        "zh": "洗手。"
+      },
+      "id": "hand",
+      "image": {
+        "type": "emoji",
+        "value": "✋"
+      },
+      "ipa": "/hænd/",
+      "level": 1,
+      "pos": "noun",
+      "topic": "body",
+      "word": "hand",
+      "zh": "手"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/pencil.mp3",
+        "slow": "audio/words/pencil.slow.mp3"
+      },
+      "example": {
+        "en": "I have a pencil.",
+        "zh": "我有一枝鉛筆。"
+      },
+      "id": "pencil",
+      "image": {
+        "type": "emoji",
+        "value": "✏️"
+      },
+      "ipa": "/ˈpensəl/",
+      "level": 1,
+      "pos": "noun",
+      "topic": "school",
+      "word": "pencil",
+      "zh": "鉛筆"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/run.mp3",
+        "slow": "audio/words/run.slow.mp3"
+      },
+      "example": {
+        "en": "I can run fast.",
+        "zh": "我跑得很快。"
+      },
+      "id": "run",
+      "image": {
+        "type": "emoji",
+        "value": "🏃"
+      },
+      "ipa": "/rʌn/",
+      "level": 1,
+      "pos": "verb",
+      "topic": "actions",
+      "word": "run",
+      "zh": "跑"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/three.mp3",
+        "slow": "audio/words/three.slow.mp3"
+      },
+      "example": {
+        "en": "I have three books.",
+        "zh": "我有三本書。"
+      },
+      "id": "three",
+      "image": {
+        "type": "emoji",
+        "value": "3️⃣"
+      },
+      "ipa": "/θriː/",
+      "level": 1,
+      "pos": "num",
+      "topic": "numbers",
+      "word": "three",
+      "zh": "三"
+    }
+  ]
+}

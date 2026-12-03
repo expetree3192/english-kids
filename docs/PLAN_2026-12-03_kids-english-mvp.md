@@ -186,7 +186,7 @@ school,School Things,文具與學校,✏️,6
 
 ### 3.5 產出物（編譯後，commit 進 repo）
 - `public/data/words.json`、`public/data/topics.json`
-- `public/data/manifest.json`：記錄 `schema_version`、每個字的音檔是否存在（`has_audio` / `has_slow`）、圖片解析結果、生成時間。前端靠這個決定要不要 fallback 到 Web Speech。
+- `public/data/manifest.json`：記錄 `schema_version`、`content_hash`（**取代時間戳以維持冪等**）、音檔存在統計（`expected/present/missing[]`）、圖片來源統計。前端靠它決定要不要 fallback 到 Web Speech。
 - `public/audio/words/{id}.mp3` 與 `{id}.slow.mp3`（100 字 × 2 × 平均 7 KB ≈ **1.4 MB**，64kbps 單聲道）
 
 ### 3.6 JSON 輸出格式（前端唯一介面）
@@ -341,13 +341,29 @@ D:\APP\Web\english-kids\
 
 負向測試涵蓋的 6 個陷阱：`level=9` 超界、`topic=nosuch` 不存在、重複 `id`、`zh` 含簡體「会」、例句 10 個單字、`word` 含非法字元。
 
-### Task 3：`build_data.py`（TDD + fail-fast）
-測試目標（pytest 或純 assert 腳本）：
-- 缺必填欄 → `raise DataError` 並指出 `id` 與欄名
-- 重複 `id` → raise
-- `topic` 不在 topics.csv → raise
-- 正常輸入 → 產出符合 §3.6 格式的 JSON
-驗收：`python scripts/build_data.py` exit 0；故意留空一格 `zh` → exit 1 且訊息含欄名。
+### Task 3：`build_data.py`（TDD + fail-fast）— ✅ **已完成（2026-12-03 16:37）**
+
+產出：`scripts/build_data.py`（契約驅動編譯器）、`tests/test_build_data.py`（**25 個測試**）、`tests/conftest.py`、`pytest.ini`、`scripts/requirements.txt`。
+
+實測結果：
+
+| 檢查 | 結果 |
+|---|---|
+| `pytest`（.venv） | **25 passed / 1.04s** |
+| 真實資料建置 | 8 主題 / 9 單字 / `content_hash=sha256:c28ab809db0c…` / exit 0 |
+| 冪等（連跑兩次比 md5） | `manifest/topics/words.json` 三個檔 md5 **完全相同** |
+| 無 CRLF、檔尾有 LF | 三檔 `CR=0`、`ends_with_LF=True` |
+| 失敗時不留半套輸出 | `test_no_partial_output_written_on_failure` 綠 |
+| 前端未受影響 | `tsc --noEmit` exit 0、vitest 7 passed |
+
+**紅測試（驗證器有牙）共 13 個**，每個對應一種壞資料：缺必填欄、重複 id、未知 topic、非整數 level、level 超界、例句超 8 字、簡體字、表頭順序錯、BOM、缺結尾換行、order 不連續、圖片檔不存在、`schemaVersion` 不符。
+
+**兩個偏離計畫的設計決定**：
+
+1. `manifest.json` 用 `content_hash`（sha256）取代「生成時間」—— 時間戳會讓每次輸出都不同，直接摧毀冪等性。指紋同時是「內容沒變」的證明。
+2. JSON 拆成 `words.json` / `topics.json` / `manifest.json` 三檔（§3.6 原本畫成單一檔）。前端可以只載入需要的那份，且 manifest 讓「音檔缺幾個」變成可查詢的資料。
+
+**驗證哲學**：契約用**真實的** `data/schema.json` 驗（不用測試專用假 schema）；輸出決定性用兩條獨立證明（連跑兩次比位元組 ⊂ 換列序比 hash）。
 
 ### Task 4：`gen_audio.py`（冪等 + 後處理）
 規則：
@@ -539,3 +555,6 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 16 | Task 2 實測 | `write_file` 產的 CSV 沒有結尾換行，append 會把最後一列與新列黏成一行 | 補結尾換行；Task 3 檢查檔尾是否為 `\n` |
 | 17 | Task 2 實測 | 手打簡體黑名單 67 字就漏掉「会」，且無法人工核對 | 改 OpenCC `t2s`→`s2twp` round-trip 檢測 ＋ 台灣異體白名單（台/裡/著/麵/線）；需要 `opencc-python-reimplemented` |
 | 18 | Task 2 實測 | 全域 `core.autocrlf=true` 造成 13 個檔案 CRLF 警告 | 加 `.gitattributes`（`* text=auto eol=lf`、二進位檔標記），跨機同步不會整檔 diff |
+| 19 | Task 3 實測 | `Path.write_text` 在 Windows 把 `\n` 轉成 `\r\n`（實測 `b'a\r\nb\r\n'`），「輸出位元組相同」只在 Windows 成立 | 改 `write_bytes(text.encode())`；新增 `test_output_uses_lf_not_crlf` 釘住 |
+| 20 | Task 3 實測 | 我寫的 `src.startswith('/')` 檢查永遠到不了（schema 的 pattern 先擋），是死分支 | 刪掉該分支；測試改為驗 schema 層訊息 |
+| 21 | Task 3 驗證工具 | `grep -c $'\r'` 經多層 quoting 被吃掉，數到的是字母 `r`，誤報三檔都是 CRLF | 位元組層級一律用 Python `bytes.count(13)`，別用 shell 轉義 |
