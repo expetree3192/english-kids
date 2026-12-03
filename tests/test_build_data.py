@@ -421,6 +421,18 @@ def test_word_note_is_written_to_payload(tmp_path: Path) -> None:
     assert apple["note"] is None, "沒有 note 的列要給 null，不是空字串"
 
 
+def test_manifest_counts_topic_images_separately(tmp_path: Path) -> None:
+    """manifest.images 要能對上磁碟上的檔數：單字圖 296 + 主題圖 16 = 312。
+
+    v2 之前只數單字圖，跟實際檔案數對不起來（--check 說 312、manifest 說 296）。
+    """
+    root = make_project(tmp_path, topics=TOPICS_WITH_IMAGE)
+    (root / "public" / "images").mkdir(parents=True, exist_ok=True)
+    (root / "public" / "images" / "topic_animals.svg").write_bytes(VALID_SVG)
+    manifest = build_data.run(root)
+    assert manifest["images"] == {"emoji": 2, "file": 0, "topic": 1}
+
+
 def test_schema_version_mismatch_is_rejected(tmp_path: Path) -> None:
     schema = json.loads(REAL_SCHEMA.read_text(encoding="utf-8"))
     schema["schemaVersion"] = 99

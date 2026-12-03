@@ -58,7 +58,8 @@ export interface Manifest {
   content_hash: string;
   counts: { topics: number; words: number };
   audio: { expected: number; present: number; missing: string[] };
-  images: { emoji: number; file: number };
+  /** 單字圖（emoji / file）與主題圖（topic）分開計數 */
+  images: { emoji: number; file: number; topic: number };
 }
 
 export interface Content {

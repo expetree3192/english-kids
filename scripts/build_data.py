@@ -532,9 +532,11 @@ def build_payload(
             "present": expected_audio - len(audio_missing),
             "missing": audio_missing,
         },
+        # 單字圖 + 主題圖分開數：前者 296、後者 16，合計才是磁碟上的實際檔數
         "images": {
             "emoji": sum(1 for w in words_out if w["image"]["type"] == "emoji"),
             "file": sum(1 for w in words_out if w["image"]["type"] == "file"),
+            "topic": sum(1 for t in topics_out if t["image"]["type"] == "file"),
         },
     }
 

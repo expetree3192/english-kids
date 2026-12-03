@@ -871,3 +871,13 @@ banana → /bəˈnænə/    computer → /kəmˈpjuːtɚ/    watermelon → /ˈw
 **量測**：390×844 下主題圖 36×36 px（`text-4xl` × `1em`）、16/16 載入、0 破圖；
 whale 展開註記後卡高 324 px、`scrollWidth == clientWidth`（無溢出）；bear 無註記時
 不渲染 details。
+
+**追修（同日）**
+
+| 問題 | 證據 | 處理 |
+|---|---|---|
+| 2 個主題圖有 Twitter 藍底方塊 | 掃 16 個 SVG，只有 `family`(👨‍👩‍👧)、`numbers`(🔢) 帶 `d="M36 32c0 2.209…"` 全幅底色路徑 | 換成透明底：family → 🏠（935 B）、numbers → 🎲（2,662 B）；`🔟`/`👪`/`🧮` 也都驗過（`🔟` 同樣有底色、`👪` 與原檔同一個藍底設計） |
+| manifest 的 `images` 只數單字圖 | `--check` 說 312 檔、manifest 說 296 | 改成 `{emoji, file, topic}` 分開數：`{emoji:0, file:296, topic:16}`，加測試 `test_manifest_counts_topic_images_separately` |
+
+選 🎲 而不是 🧮/💯 的理由：🧮 已是 school 主題 `calculator` 的圖（同圖不同概念）、
+💯 已是 numbers 主題 `hundred` 的圖（同主題內重複），🎲 全站唯一且點數本身就是數字。
