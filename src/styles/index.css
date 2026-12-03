@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+/* 兒童用：手指觸控目標要夠大，且不要有 iOS 的灰色點擊閃光 */
+@theme {
+  --font-sans: 'Microsoft JhengHei UI', 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif;
+}
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 避免 iOS 雙擊縮放 */
+button {
+  touch-action: manipulation;
+}

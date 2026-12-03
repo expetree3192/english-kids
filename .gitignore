@@ -1,0 +1,19 @@
+# 依賴
+node_modules/
+
+# 建置產物
+dist/
+
+# 執行期 log（本機證據，不進 repo）
+logs/
+
+# Python 環境（音檔生成用）
+.venv/
+__pycache__/
+*.pyc
+
+# 編輯器
+.vscode/
+.idea/
+*.local
+.DS_Store

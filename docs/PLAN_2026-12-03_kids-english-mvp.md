@@ -1,0 +1,523 @@
+# 兒童英文單字圖卡網站（Kids English Flashcards）— MVP 實作計畫
+
+> 狀態：**Task 0（可行性）與 Task 1（專案骨架）已完成並實測通過；Task 2 待核准**
+> 版本：v3（2026-12-03 — v3 加入 Task 1 實測結果與「自我開發循環」章節；v2＝決策與 Task 0；v1＝初稿）
+> 目標讀者：實作者（含未來的 AI agent）＋ 家長（維護者）
+
+**Goal:** 做一個給國小中年級（四年級程度）小孩用的靜態網頁：主題分類 → 圖片＋英文單字 → 點擊即發音，並附一個聽音選圖小測驗；資料由 CSV 驅動，新增單字不需要改程式。
+
+**Architecture:** 純前端靜態 SPA（Vite + React + TypeScript）。資料在 build 前由 Python 腳本從 `data/*.csv` 編譯成 `public/data/*.json`，音檔由腳本一次性預生成為 MP3 放進 `public/audio/`。前端不呼叫任何 TTS API、不需要後端、可離線使用。核心邏輯（出題、洗牌、進度）寫成無副作用純函數，與 React 完全解耦。
+
+**Tech Stack:** Vite 6 / React 19 / TypeScript 5 / Tailwind CSS 4 / Vitest / Python 3.14 + edge-tts（僅離線生成音檔用）
+
+---
+
+## 1. 需求與範圍
+
+### 1.1 使用者與情境
+- 使用者：1 位國小四年級小孩；家長（委託人）負責新增單字。
+- 使用方式：大人陪同下，每天 5–10 分鐘。**主要裝置：PC 與手機**（無平板）。手機以防護最嚴格的 iPhone Safari 為基準設計：所有播放必須綁定使用者手勢、觸控目標 ≥ 56px、不得有 hover-only 互動。
+- 難度基準：108 課綱「國小畢業口語 300 字詞、書寫 180 字詞」；四年級屬中年級，**首批只取最常見的具體名詞**（動物、食物、顏色、家人、身體、文具）。
+
+### 1.2 MVP 一定要有（Phase 1）
+| # | 功能 | 驗收條件 |
+|---|---|---|
+| F1 | 主題首頁 | 顯示 8 個主題卡（emoji + 中英名 + 字數），點擊進入 |
+| F2 | 單字卡列表 | 該主題全部單字，每張卡：圖、英文、中文、喇叭按鈕 |
+| F3 | 發音 | 點卡片或喇叭 → 立即出聲；再點同一張不疊音；支援「慢速」版本 |
+| F4 | 卡片模式 | 一次一張大字卡，左右箭頭切換，適合親子共讀 |
+| F5 | 聽音選圖測驗 | 播放單字音 → 4 張圖選 1 → 立即回饋（✓/✗ + 正確答案發音） |
+| F6 | 學習進度 | 答對 3 次的字標記為「學會」；存在 localStorage；首頁顯示星星數 |
+
+### 1.3 明確不做（Phase 1 YAGNI）
+- 帳號、登入、雲端同步、家長後台
+- 間隔重複演算法（SRS）、拼字題、錄音比對
+- 多語系介面、付費語音、後端 API、資料庫
+- 這些在架構上已預留接口（見 §5），但**第一版不寫**。
+
+### 1.4 Phase 2 候選（等 Phase 1 真的被小孩用一週後再談）
+SRS 複習排程、拼字題、例句填空、家長匯入新字精靈、PWA 離線安裝、注音/中文釋義朗讀。
+
+---
+
+## 2. 三個關鍵技術決策（含 trade-off）
+
+### 2.1 發音：預生成 MP3 為主，Web Speech API 為備援
+
+| 方案 | 品質 | 一致性（iPad/筆電/手機） | 離線 | 成本 | 延遲 | 結論 |
+|---|---|---|---|---|---|---|
+| A. 瀏覽器 `speechSynthesis` | 依裝置差異大 | **差**：iPad 是 Siri 音色、Windows 是另一套 | 視瀏覽器 | 0 | 首次須解鎖手勢 | 只當 fallback |
+| **B. 預生成 MP3（edge-tts）** | 神經網路音色，`en-US-JennyNeural` 適合兒童教材 | **完全一致** | ✅ 本地檔 | 0（無需 API key） | 首播 ~50ms | **主方案** |
+| C. 付費雲端 TTS（Azure / ElevenLabs） | 最好、可商用 | 一致 | ✅（一樣預生成） | 幾十元一次性 | 同上 | 需要商業授權或更高品質時再換 |
+
+**決策：B 為主、A 為 fallback。** 理由：對兒童語言學習，「每次聽到的發音完全一樣」「點下去就出聲」「在阿公家沒網路也能用」比「音色是否最自然」重要得多。`edge-tts` 走的是非官方端點（風險見 §8），但我們**只生成一次並把 MP3 commit 進 repo**，之後執行期完全不依賴它。
+
+**慢速版本**：不要用 `playbackRate = 0.75`（會連帶降 pitch，聽起來像壞掉）。用 `edge-tts --rate=-25%` 另外生成 `apple.slow.mp3`，是真正的慢速發音。
+
+### 2.2 圖片：Phase 1 用 Emoji 大字，缺圖才補 SVG
+
+| 方案 | 覆蓋率（四年級字彙） | 一致性 | 授權 | 工作量 |
+|---|---|---|---|---|
+| **A. Emoji 系統字型（Noto Color Emoji）** | 名詞 ~85%；動詞/形容詞 ~40% | 極佳（同一套風格） | 字型授權，無個別圖檔 | 0 |
+| B. OpenMoji SVG | 高 | 佳 | CC BY-SA 4.0（需標註） | 中 |
+| C. ARASAAC 圖卡 | 極高（專為兒童溝通設計） | 佳 | CC BY-NC-SA（非商業，家用可） | 中 |
+| D. 網路搜圖 | — | **差** | **有法律風險，禁止** | — |
+
+**決策：A 起步，B 補洞。** 資料層把圖片寫成 discriminated union，前端只透過 `<WordImage>` 渲染，未來換成實拍圖或 AI 插圖不必改其他程式：
+
+```ts
+type WordImage =
+  | { type: 'emoji'; value: string }           // { "type":"emoji", "value":"🐶" }
+  | { type: 'file'; src: string; alt: string }; // { "type":"file", "src":"/images/dog.webp", "alt":"a dog" }
+```
+
+> 反直覺但在兒童教材上是對的：**統一風格的 emoji 比混用不同來源的照片更容易辨識**。照片風格不一致會讓小孩分心去猜「這張圖在畫什麼」。
+
+### 2.3 建置與部署：純靜態、資料編譯期固化
+
+- 沒有後端，`npm run build` 產出 `dist/`。**部署定案：GitHub Pages**（實測 `gh auth status` → 已登入 `expetree3192`，token 具 `repo` + `workflow` scope，可直接建 repo 與 Actions workflow）。
+- 站台網址將是 `https://expetree3192.github.io/english-kids/` → **`vite.config.ts` 必須設 `base: '/english-kids/'`**。
+
+**⚠ 子路徑鐵律（v1 的設計缺陷，v2 修正）**
+GitHub Pages 把網站掛在 `/english-kids/` 子路徑下，任何以 `/` 開頭的絕對路徑（`/audio/words/dog.mp3`）都會 404。因此：
+
+1. `words.json` 內的所有路徑**一律寫相對路徑、不帶開頭斜線**：`audio/words/dog.mp3`、`images/dog.webp`。
+2. 前端**只有 `services/` 層可以拼接 `import.meta.env.BASE_URL`**，`ui/` 不得自行組合資產 URL。
+3. `public/data/*.json` 的 fetch 同樣走 `BASE_URL`：`fetch(import.meta.env.BASE_URL + 'data/words.json')`。
+4. 在地開發（`npm run dev`）時 `BASE_URL === '/'`，同一份程式碼兩邊都能跑 —— 這就是「路徑一律相對」的驗證方式。
+
+**部署管線**
+- `public/.nojekyll`（避免 GitHub 的 Jekyll 處理干擾）。
+- `.github/workflows/deploy.yml`：`actions/upload-pages-artifact` + `actions/deploy-pages`，push `main` 即部署。
+- Pages CDN 會快取 JSON 約 10 分鐘。資料更新後要能看到新字，fetch 需帶 build id：`data/words.json?v=__BUILD_ID__`。
+- 路由：MVP 只有 4 個畫面，用 `useReducer` 管 `view` 狀態，**不引入 react-router**（Pages 對 SPA 的 404 fallback 不友善，狀態式路由同時解決這個問題）。
+
+### 2.4 音檔後處理：生成後必須修剪靜音＋正規化響度（Task 0 實測結論）
+
+實測 `en-US-JennyNeural` 生成 `dog`：**總長 1.872 秒，真正語音只有 0.42 秒**（`silencedetect`：0.222s 靜音 → 0.643s 語音結束 → 尾端 1.23 秒全靜音）。原封不動上線，「點一下 → 唸一個字 → 乾等 1.2 秒」體驗很差，連續點下一張卡也會卡頓。
+
+**定案管線（每個音檔都跑，順序固定）**
+
+| 步驟 | 工具 | 參數 | 實測效果 |
+|---|---|---|---|
+| 1. 生成 | `edge_tts` | `--voice en-US-JennyNeural --rate=+0%` | 24 kHz 單聲道，原始 11–13 KB |
+| 2. 去頭尾靜音 | ffmpeg `silenceremove`（尾端用 `areverse` 反轉後再剪一次） | 門檻 -45dB；頭留 60ms、尾留 120ms | `dog` 1.872s → **0.595s** |
+| 3. 響度正規化 | ffmpeg `loudnorm` | `I=-16:TP=-1.5:LRA=11` | 峰值 -7.6dB → **-1.8dB**，每字音量一致 |
+| 4. 重新編碼 | `libmp3lame -b:a 64k` | 語音用 64kbps 足夠 | 每檔 **5–8 KB** |
+
+**實測數據**
+
+| 檔案 | 原始長度 | 處理後 | 大小 |
+|---|---|---|---|
+| `elephant` 正常 | 1.872 s | **0.770 s** | 6,764 B |
+| `elephant` `-25%` | 2.232 s | **0.966 s** | 8,300 B |
+| `dog` 正常 | 1.872 s | **0.595 s** | 5,228 B |
+
+慢速／正常 = 0.966 / 0.770 = **1.254×**，與理論值 1.25 相符 → 證明「慢速」是真的放慢語速，不是 `playbackRate` 造成的變調。
+
+**踩到的坑**：`--rate=0%` 會被 `edge_tts` 參數驗證拒絕（正則 `^[+-]\d+%$`），必須寫 `+0%`（或 `-0%`）。
+
+**試聽檔（已套用上述管線）**：`docs/probe/elephant-{Jenny,Aria,Ana}.mp3`、`elephant-Jenny-slow.mp3`。
+
+---
+
+## 3. 資料設計（初始資料需要什麼）
+
+### 3.1 首批規模
+- **100 字 / 8 主題（定案）**。分配如下，總計 100：
+
+| 主題 id | 中文 | 字數 | 說明 |
+|---|---|---|---|
+| `animals` | 動物 | 15 | 具體、emoji 覆蓋率高，最適合入門 |
+| `food` | 食物與飲料 | 15 | 含 `ice cream` 這類複合詞 |
+| `colors` | 顏色與形狀 | 10 | 基礎形容詞，可跨主題搭配出題 |
+| `family` | 家人 | 10 | `mother / father / sister / brother…` |
+| `body` | 身體 | 12 | 可延伸動作用語 `wash my hands` |
+| `school` | 文具與學校 | 14 | 與課本重疊度最高 |
+| `actions` | 動作 | 12 | emoji 表達最弱，Phase 2 補圖首選 |
+| `numbers` | 數字 | 12 | 1–10 必收，再加 `eleven / twelve` |
+
+- 100 字是**上限不是目標**：一天 8–10 字，兩週一輪。再往上加邊際效益低，而中文釋義與圖片的校對工時是線性成長。
+
+### 3.2 來源依據（不自己編字表）
+| 來源 | 用途 |
+|---|---|
+| 108 課綱英語文附錄五「基本 1,200 字詞」 | 選字範圍的天花板；優先從中挑 |
+| 教育部「國小英語科基本學習內容」（110 年版，143 個基本字詞） | 中年級必會的**下限**，這 143 字一定要收 |
+| GEPT Kids 參考字表（685 字，按主題分類） | 主題分組與難度排序的參考 |
+| 學校課本（康軒/翰林/南一）該學期單字表 | 最終對齊「小孩現在正在學什麼」— **優先於以上全部** |
+
+> 實務建議：先用課本當期單元 + 教育部 143 字交集開第一批 60 字。小孩會立刻有「這個我學過」的成就感，這是留存率的關鍵。
+
+### 3.3 `data/words.csv`（唯一真相，人手編輯）
+```csv
+id,word,pos,zh,topic,level,image_type,image_value,example_en,example_zh,ipa,note
+dog,noun,狗,animals,1,emoji,🐶,A dog can run.,狗會跑。,/dɔɡ/,
+cat,noun,貓,animals,1,emoji,🐱,The cat is sleeping.,貓在睡覺。,/kæt/,
+apple,noun,蘋果,food,1,emoji,🍎,I eat an apple.,我吃一顆蘋果。,/ˈæpəl/,
+swim,verb,游泳,actions,2,emoji,🏊,I can swim.,我會游泳。,/swɪm/,動詞用 emoji 表達較弱，Phase 2 補圖
+```
+欄位契約（`data/schema.json` 同步宣告，build 腳本強制驗證）：
+
+| 欄位 | 型別 | 必填 | 規則（build 時 fail-fast） |
+|---|---|---|---|
+| `id` | string | ✅ | `^[a-z][a-z0-9_-]*$`，全表唯一 |
+| `word` | string | ✅ | 只允許 `^[A-Za-z][A-Za-z \-']*$`（片語如 `ice cream` 允許） |
+| `pos` | enum | ✅ | `noun\|verb\|adj\|adv\|pron\|prep\|num\|phrase` |
+| `zh` | string | ✅ | 非空；繁體中文（禁止簡體殘留，見 §7） |
+| `topic` | string | ✅ | 必須存在於 `topics.csv` |
+| `level` | int | ✅ | 1–3（1=中年級入門） |
+| `image_type` | enum | ✅ | `emoji\|file` |
+| `image_value` | string | ✅ | emoji 或 `/images/xxx.webp`；為 `file` 時檔案必須存在 |
+| `example_en` | string | ⭕ | ≤ 8 個單字，只用該 level 已收錄的字 |
+| `example_zh` | string | ⭕ | 對應中文 |
+| `ipa` | string | ⭕ | 給家長看，前端 MVP 不顯示 |
+
+### 3.4 `data/topics.csv`
+```csv
+id,name_en,name_zh,emoji,order
+animals,Animals,動物,🐾,1
+food,Food & Drink,食物與飲料,🍎,2
+colors,Colors & Shapes,顏色與形狀,🎨,3
+family,Family,家人,👨‍👩‍👧,4
+body,My Body,身體,🖐️,5
+school,School Things,文具與學校,✏️,6
+```
+
+### 3.5 產出物（編譯後，commit 進 repo）
+- `public/data/words.json`、`public/data/topics.json`
+- `public/data/manifest.json`：記錄 `schema_version`、每個字的音檔是否存在（`has_audio` / `has_slow`）、圖片解析結果、生成時間。前端靠這個決定要不要 fallback 到 Web Speech。
+- `public/audio/words/{id}.mp3` 與 `{id}.slow.mp3`（100 字 × 2 × 平均 7 KB ≈ **1.4 MB**，64kbps 單聲道）
+
+### 3.6 JSON 輸出格式（前端唯一介面）
+```json
+{
+  "schema_version": 1,
+  "topics": [{ "id": "animals", "name_en": "Animals", "name_zh": "動物", "emoji": "🐾", "order": 1, "word_count": 10 }],
+  "words": [
+    {
+      "id": "dog", "word": "dog", "pos": "noun", "zh": "狗",
+      "topic": "animals", "level": 1,
+      "image": { "type": "emoji", "value": "🐶" },
+      "example": { "en": "A dog can run.", "zh": "狗會跑。" },
+      "ipa": "/dɔɡ/",
+      "audio": { "normal": "audio/words/dog.mp3", "slow": "audio/words/dog.slow.mp3" }
+    }
+  ]
+}
+```
+
+> **路徑一律相對、不帶開頭 `/`**。由 `services/audio` 以 `import.meta.env.BASE_URL + relPath` 解析，才能在 `https://expetree3192.github.io/english-kids/` 子路徑下正常運作（見 §2.3）。
+
+---
+
+## 4. 目錄結構（模組邊界）
+
+```
+D:\APP\Web\english-kids\
+├─ data\                          # 人手編輯的原始資料（唯一真相）
+│   ├─ words.csv
+│   ├─ topics.csv
+│   └─ schema.json
+├─ scripts\                       # 資料編譯管線（Python，冪等）
+│   ├─ build_data.py              # csv → json + 全欄位驗證（fail-fast）
+│   ├─ gen_audio.py               # 缺的 MP3 才生成（skip if exists & hash match）
+│   ├─ check_assets.py            # 缺圖/缺音/簡體字殘留報告
+│   └─ requirements.txt           # edge-tts
+├─ public\
+│   ├─ audio\words\*.mp3          # 生成物，commit
+│   ├─ images\*.webp              # 需要時才加
+│   └─ data\*.json                # 生成物，commit
+├─ src\
+│   ├─ obs\                       # ★ 觀測層：logger（唯一碰 console/window 的地方）
+│   │   └─ logger.ts              # [Area][TAG] 格式、環形緩衝、window.__kidsDiag
+│   ├─ core\                      # ★ 純邏輯：不 import React / 不碰 DOM / 不 fetch
+│   │   ├─ types.ts               # Word, Topic, Question, Progress 型別
+│   │   ├─ deck.ts                # buildDeck(), shuffle(seeded)
+│   │   ├─ quiz.ts                # makeQuestion(deck, rng) → Question
+│   │   └─ progress.ts            # ProgressStore 介面 + createLocalProgress()
+│   ├─ services\                  # ★ 外部資源邊界：都可替換
+│   │   ├─ dataSource.ts          # loadContent(): Promise<Content>
+│   │   └─ audio\
+│   │       ├─ index.ts           # createAudioPlayer(manifest) — provider factory
+│   │       ├─ filePlayer.ts      # 播 MP3、解鎖手勢、stopPeers（不疊音）
+│   │       └─ speechPlayer.ts    # speechSynthesis fallback
+│   ├─ ui\                        # ★ 只做呈現，不含業務邏輯
+│   │   ├─ WordImage.tsx          # 依 WordImage union 渲染（唯一懂 emoji/file 的地方）
+│   │   ├─ SpeakButton.tsx        # 喇叭按鈕（含 slow 長按/雙擊）
+│   │   ├─ WordCard.tsx
+│   │   ├─ CardDeck.tsx           # 一次一張的卡片模式
+│   │   ├─ TopicGrid.tsx
+│   │   ├─ QuizView.tsx
+│   │   ├─ StarBar.tsx
+│   │   └─ Layout.tsx
+│   ├─ views\                     # 畫面組合（Home / Topic / Card / Quiz）
+│   ├─ App.tsx                    # 只有 view state + 資料載入
+│   ├─ main.tsx
+│   └─ styles\index.css
+├─ tests\core\{deck,quiz,progress}.test.ts
+├─ docs\
+│   ├─ PLAN_2026-12-03_kids-english-mvp.md   # 本文件
+│   └─ probe\elephant-*.mp3                  # Task 0 試聽樣本（音色決策用）
+├─ .github\workflows\deploy.yml              # GitHub Pages 自動部署
+├─ public\.nojekyll
+└─ package.json / tsconfig.json / vite.config.ts   # vite base = '/english-kids/'
+```
+
+**依賴方向鐵律**：`ui → views → App → services → core`，且**任何層都可 import `obs`，`obs` 不 import 任何業務模組**。
+`core` 不得 import React；`ui` 不得直接 `fetch`；音檔 URL 只能由 `services/audio` 產生。違反即為架構回歸（可用 `dependency-cruiser` 或 code review 擋）。
+
+> `obs/` 是 v3 新增的層。理由：logger 天生要碰 `console`/`window`，放進 `core` 就破壞「core 純函數」這條鐵律。獨立成觀測層後，core 保持乾淨、log 也能被所有層使用。
+
+---
+
+## 5. 擴展點（未來要加功能時改哪裡）
+
+| 想加的功能 | 只需改 | 不用改 |
+|---|---|---|
+| 新增單字 | `data/words.csv` 加一列 → `npm run data` | 任何 `.tsx` |
+| 新增主題 | `data/topics.csv` 加一列 | 任何 `.tsx` |
+| 新題型（拼字、例句填空） | `core/quiz.ts` 加一個 generator + `QuizView` 加一個分支 | 資料、音訊層 |
+| 換更好的語音（Azure） | `scripts/gen_audio.py` 的 provider | 前端全部 |
+| 換圖片風格（實拍/AI 插圖） | 只換 `public/images/*` + CSV 的 `image_type` | 除了 CSV 以外全部 |
+| 加 SRS 複習排程 | `core/progress.ts` 加 `dueWords()`；新 view | 音訊、圖片層 |
+| 帳號/雲端同步 | 新增 `services/progress/remoteStore.ts` 實作同一介面 | core、ui |
+| 多語系（爸媽講台語？） | 資料加 `zh_Hant` / `nan` 欄位 + i18n | core 邏輯 |
+| 打包成手機 App | PWA（`vite-plugin-pwa`）或 Capacitor 包同一份 `dist/` | 全部程式碼 |
+
+---
+
+## 6. 實作任務（bite-sized，含驗證指令）
+
+> 每個 Task 完成即 commit。`npm run data` = `python scripts/build_data.py && python scripts/gen_audio.py && python scripts/check_assets.py`
+
+### Task 0：可行性驗證 — ✅ **已完成（2026-12-03 15:48）**
+
+實測環境與結果：
+- `D:\APP\Web\english-kids\.venv`（Python 3.14.9）安裝 `edge-tts 7.4.2` 成功，無需 API key。
+- 生成 4 個檔案全數成功（`dog`、`dog` -25%、`A dog can run.`、`ice cream`），EXIT CODE 0。
+- 原始輸出：MP3 / 24 kHz / 單聲道 / 11–13 KB / 1.87–2.23 s。
+- 後處理（去靜音 + loudnorm + 64k 重編碼）後：0.595–0.966 s / 5–8 KB。
+- 慢速比例實測 1.254×（理論 1.25）。
+- 工具鏈確認：`ffmpeg` / `ffprobe` 可用；`gh` 已登入且有 `repo`+`workflow` scope → GitHub Pages 可自動部署。
+
+**結論：走 edge-tts 方案，不啟用 Azure 備案。** 備案仍保留在 §8 風險表（端點失效時切換）。
+
+教訓：`--rate=0%` 非法（須 `+0%`）；`tr -d '+-%'` 在 bash 會被當字元範圍而報錯，腳本內不要用。
+
+### Task 1：專案骨架 — ✅ **已完成（2026-12-03 16:02）**
+
+實作方式調整：**不跑 `npm create vite`**（專案目錄已有 `.venv`/`data`/`docs`，CLI 會卡在「目錄非空」的互動詢問）。改為手寫 `package.json` + `tsconfig.json` + `vite.config.ts` + `index.html` + `src/*`，全部可控且可重跑。
+
+實測結果（全部 exit 0）：
+
+| 檢查 | 指令 | 結果 |
+|---|---|---|
+| 依賴 | `npm install` | 57 packages / 19s |
+| 型別 | `npm run typecheck` | exit 0（TS 7.0.2 + `noUncheckedIndexedAccess`） |
+| 單元測試 | `npm test` | **7 passed**（logger 格式/環形緩衝/統計對帳/clear） |
+| 建置 | `npm run build` | 259ms，`dist/` JS 223.85 kB（gzip 70.72）、CSS 10.08 kB |
+| dev server | `npm run dev` | ready in 732ms，`http://localhost:5173/english-kids/` → 200 |
+| 瀏覽器渲染 | CDP 擷取 | `main` 背景 `oklch(0.987 0.022 95.277)`＝amber-50、按鈕高 **56px**、圓角 16px、`#root` 有 1 個子節點 |
+| 子路徑 | `npm run preview` + curl | `/english-kids/` → 200；兩個 asset 皆 200；根路徑 `/` → 302 導向 base |
+
+版本組合：React 19.3.1 / Vite 8.4.1 / TypeScript 7.0.2 / Vitest 5.1.2 / Tailwind 4.3.5 / Node 22.23.2。
+
+### Task 2：資料契約與空殼資料
+建 `data/schema.json`、`topics.csv`（6 主題）、`words.csv`（先 6 個字做樣板）。
+驗收：檔案存在、欄位齊全。
+
+### Task 3：`build_data.py`（TDD + fail-fast）
+測試目標（pytest 或純 assert 腳本）：
+- 缺必填欄 → `raise DataError` 並指出 `id` 與欄名
+- 重複 `id` → raise
+- `topic` 不在 topics.csv → raise
+- 正常輸入 → 產出符合 §3.6 格式的 JSON
+驗收：`python scripts/build_data.py` exit 0；故意留空一格 `zh` → exit 1 且訊息含欄名。
+
+### Task 4：`gen_audio.py`（冪等 + 後處理）
+規則：
+- 目標檔案（`{id}.mp3` / `{id}.slow.mp3`）已存在且 `--force` 未指定 → 跳過（不重打網路）。
+- 生成參數固定：`en-US-JennyNeural`、`+0%` / `-25%`、輸出 `public/audio/words/{id}.mp3`。
+- 每個檔案都過 §2.4 四步管線（生成 → silenceremove → loudnorm → 64k 重編碼）。
+- 併發上限 4（`asyncio.Semaphore`），失敗指數退避重試 3 次；連續 403 就中止並回報（避免被限流）。
+- 生成後自我驗證：`ffprobe` 讀長度必須落在 **0.25–1.6 s**，峰值 ≤ -1.5 dBFS，否則 raise 並列出該 `id`（fail-fast，不產出半成品 manifest）。
+
+驗收：
+1. 連跑兩次 → 第二次輸出 `generated 0, skipped 200`，且所有 mtime 不變。
+2. 故意把某個 mp3 換成 1 秒靜音檔再跑 → 該 `id` 被列為不合格並 raise。
+3. `ls public/audio/words | wc -l` 等於 100 × 2 = 200。
+
+### Task 5：`services/dataSource.ts` + `types.ts`
+驗收：`loadContent()` 回傳的 `words.length` 等於 CSV 列數（用 vitest 對 fixture JSON 測）。
+
+### Task 6：`core/deck.ts`（純函數 + 決定性洗牌）
+```ts
+export function mulberry32(seed: number): () => number { /* ... */ }
+export function shuffle<T>(items: readonly T[], rng: () => number): T[]
+export function buildDeck(words: readonly Word[], topicId: string): Word[]
+```
+驗收：同 seed 兩次洗牌結果相同；`shuffle` 不改變長度、不重複元素。
+
+### Task 7：`core/quiz.ts`（純函數）
+```ts
+export type Question = { answer: Word; choices: Word[]; kind: 'listen-pick-image' };
+export function makeQuestion(deck: readonly Word[], rng: () => number): Question
+```
+規則與測試：
+- `deck.length < 4` → `throw new Error('deck too small: need >= 4')`（**不 return null**）
+- `choices` 長度恆為 4、含 `answer`、無重複 id
+- 干擾項優先取**同主題**字（難度更合理），不足才跨主題
+驗收：`npx vitest run tests/core/quiz.test.ts` 全綠，含 200 次隨機抽樣不變式檢查。
+
+### Task 8：`services/audio/filePlayer.ts`
+- `unlock()`：首次使用者手勢時播放 0 秒靜音 buffer（iOS/Android 必要）
+- `speak(wordId, { slow })`：播放前先 `stopAll()` 確保不疊音
+- 若 `manifest.has_audio === false` → 自動降級到 `speechPlayer`
+驗收：手動在 Chrome + iPad Safari 各點 10 次，無疊音、無靜音失敗。
+
+### Task 9：UI — Home / Topic 兩頁（emoji 圖 + 喇叭）
+驗收：`npm run dev` 後 375px 寬度下按鈕 ≥ 64×64 px；點卡片出聲。
+
+### Task 10：UI — CardDeck（一次一張）+ QuizView
+驗收：鍵盤 ←/→ 可切卡；答對顯示 ✓ 並自動播該字發音；答錯顯示正確答案但不扣分（兒童不做負回饋）。
+
+### Task 11：`core/progress.ts` + localStorage
+驗收：重整頁面後星星數保留；`localStorage` 內容符合 `schema_version`。
+
+### Task 12：資料補到 60 字 + 中文校對 + 驗收
+`python scripts/check_assets.py` → 0 缺圖、0 缺音、0 簡體字。
+人工檢查：中文釋義全部由人看過（**不接受未校對的機翻**）。
+
+---
+
+## 7. 測試與驗證
+
+| 層級 | 工具 | 內容 |
+|---|---|---|
+| 資料 | pytest / assert 腳本 | 欄位契約、唯一性、主題存在、圖片/音檔存在 |
+| 核心邏輯 | Vitest | 洗牌決定性、出題不變式、進度序列化 |
+| 型別 | `tsc --noEmit` | `npm run typecheck` 必須 0 error |
+| 音檔 | `ffprobe` + `volumedetect` | 每檔 0.25–1.6 s、峰值 ≤ -1.5 dBFS、頭尾靜音各 ≤ 0.2 s |
+| 子路徑 | 瀏覽器 devtools | 部署到 Pages 後 Console/Network **零 404**（驗證 §2.3 相對路徑鐵律） |
+| 手動 | 瀏覽器 | iPhone Safari（實機）＋ Android Chrome ＋ PC Chrome，375 / 768 / 1280 px |
+| 文字 | `check_assets.py` | 簡體字掃描（用 opencc 或字表比對），避免「狗」打成「狗」這類混用 |
+
+**MVP 完成的定義（DoD）**
+1. `npm run typecheck && npm test && npm run build` 全部 exit 0
+2. 飛航模式下發音正常（證明音檔是本地的）
+3. 點擊到出聲 < 200 ms（本地檔）
+4. 60 字全部有圖有音，中文釋義 100% 人工校對
+5. 手機實機（iPhone Safari 與 Android Chrome）各連點 10 次都有聲、無疊音
+6. GitHub Pages 上線後 Network 面板零 404
+7. 小孩實際試用 10 分鐘，不用教就會點
+
+---
+
+## 7.5 自我開發循環（themed log → 讀 LOG → 修正 → 再跑）
+
+Task 1 已把這條循環的設備裝好。之後每個 Task 都走同一套：**改 → 跑 → 關 → 讀 LOG → 只依 LOG 的實際值修正**。
+
+### 三條證據通道（互補，缺一會盲）
+
+| 通道 | 檔案／入口 | 內容 | 用途 |
+|---|---|---|---|
+| A. dev server 磁碟 log | `logs/dev.log` | Vite 啟動訊息 ＋ **瀏覽器端 `console.warn`/`console.error` 的轉印** | 程式關掉後仍可讀；不需要瀏覽器就能拿到異常 |
+| B. 結構化快照 | 瀏覽器 `window.__kidsDiag()` | `buildId / base / href / stats(byLevel, byTag) / entries[] / errors[]` | 一次取回全部訊號＋計數對帳，不必解析文字 |
+| C. 自動化落地 | `logs/browser-console.log`、`logs/browser-diag.json` | 由 Hermes 瀏覽器自動化寫出 | 跨回合比對、貼 diff |
+
+**Vite 8 的意外收穫**：`console.warn` / `console.error` 會被轉印到 dev server 的 stdout（實測 `logs/dev.log` 內出現 `[vite] (client) [console.error] …`）。所以 **WARN/ERROR 有磁碟副本**，但 `log/info/debug` 沒有 —— 要完整軌跡時走通道 B。
+
+### 標準循環指令
+
+```bash
+# 1) 型別＋測試（每次改完必跑，快）
+npm run typecheck && npm test
+
+# 2) 起 dev server（背景、輸出進 logs/dev.log）
+npm run dev 2>&1 | tee logs/dev.log &
+
+# 3) 健康檢查（別假設起得來）
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:5173/english-kids/   # 期望 200
+
+# 4) 瀏覽器取證：window.__kidsDiag() 寫入 logs/browser-diag.json；觸發按鈕後再取一次
+
+# 5) 關閉程式並「證明」真的關了
+netstat -ano | grep ":5173.*LISTENING" | awk '{print $5}' | head -1
+MSYS2_ARG_CONV_EXCL='*' taskkill /F /T /PID <pid>
+curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/english-kids/   # 期望 000
+
+# 6) 讀 LOG 再決定下一步（不憑印象改碼）
+```
+
+### 判讀對照表（本輪實測建立，之後直接套用）
+
+| 看到的訊號 | 代表什麼 | 動作 |
+|---|---|---|
+| `[UI][MOUNT]` ×2 ＋ `[UI][UNMOUNT]` ×1（間隔約 2ms） | React StrictMode 開發模式刻意雙掛載 | **正常**，不是 bug；正式 build 不會 |
+| `[App][BOOT] booting {"base":"/english-kids/"}` | base 正確注入 | base 若是 `/` → `vite.config.ts` 沒生效 |
+| `byLevel.ERROR = 1` 且 tag ＝ `UI:PROBE-ERROR` | 刻意探針，證明擷取管線活著 | 忽略；同時確認 `byTag` 沒有非預期 tag |
+| `errors: []`（陣列為空） | 沒有任何未捕捉例外 | 這才是「健康」的可驗證定義 |
+| `[App][UNCAUGHT]` / `[App][UNHANDLED-REJECTION]` | 真的炸了 | 立刻修，並附該筆 entry 當證據 |
+| 程式已關閉卻仍收到背景程序通知 | 通知是**延遲補送**的舊輸出 | 忽略通知，用 `netstat` ＋ `curl` 重新判死活 |
+
+### 三個踩過的坑（別重踩）
+
+1. **`taskkill //F` 在 git-bash 會被參數轉換吃掉**，回「無效的參數 '//F'」。必須寫 `MSYS2_ARG_CONV_EXCL='*' taskkill /F /T /PID <pid>`。
+2. **dev server 的 PID ≠ npm 的 PID**：殺掉 `npm run dev` 的外殼後 vite 仍活著。要殺 `netstat` 上真正在 LISTENING 的 pid，殺完用 curl 期望 `000` 驗證。
+3. **`document.title` 會被瀏覽器 harness 注入 emoji**（實測多出 `🐴`，但 `curl` 回來的 HTML 與源檔都沒有）。DOM 值與伺服器值不一致時，先 `curl` 對照伺服器原文，別誤判成自己程式污染。
+4. **背景程序的 notify 通知會在程序結束後才補送**：實測 16:01 已確認關閉（curl 000 / 零 LISTENING），16:03 與 16:04 仍收到 `ready in` 與 `error` 兩筆通知，內容其實是 16:00:18 的舊輸出。**收到通知不等於程式還在跑**，一律用 `netstat` ＋ `curl` 判死活。
+5. **不要用裸 `error` 當 notify pattern**：它會命中 Vite 轉印過來的任何 `console.error`，包含我們自己刻意觸發的 `PROBE-ERROR` 探針 → 假警報。要監控就比對具體 tag（如 `[App][UNCAUGHT]`），不要比對日誌等級字樣。
+
+---
+
+## 8. 風險與對策
+
+| 風險 | 影響 | 對策 |
+|---|---|---|
+| `edge-tts` 走非官方端點，可能隨時失效 | 無法新增音檔 | 一次性生成後 commit；失效時改 Azure TTS（`gen_audio.py` 只換 provider） |
+| iOS Safari 禁止自動播放 | 點擊沒聲音 | `unlock()` 在手勢內播靜音 buffer；所有播放都綁 click |
+| 音檔在小喇叭太小聲 | 小孩聽不清 | 生成後用 `ffmpeg -af loudnorm=I=-16` 正規化（`gen_audio.py` 加一步） |
+| 圖片風格不一致 | 注意力分散 | Phase 1 全 emoji，禁止混用照片 |
+| 中文釋義誤譯 | 教錯小孩 | 人工校對為 DoD 條件；`check_assets.py` 只擋格式不擋語意，語意必須人看 |
+| 功能膨脹 | 做不完、小孩不用 | §1.3 明確不做清單；Phase 2 等一週真實使用後再談 |
+| **Pages 子路徑導致資產 404** | 全站破圖、沒聲音 | 路徑一律相對 + 只有 `services/` 拼 `BASE_URL`；上線後 devtools 檢查零 404（v1 缺陷已於 v2 修正） |
+| **Pages CDN 快取 JSON** | 更新字表後看不到新字 | fetch 帶 build id query cache bust |
+| **edge-tts 批量請求被限流（403）** | 生成中斷、manifest 半套 | 併發上限 4 + 指數退避；已生成的跳過；失敗即 raise 不寫 manifest |
+
+---
+
+## 9. 已定案的決策（v2）
+
+| # | 問題 | 決定 | 對計畫的影響 |
+|---|---|---|---|
+| 1 | 主要裝置 | **PC + 手機**（無平板） | 以 iPhone Safari 為最嚴格條件；觸控目標 ≥ 56px |
+| 2 | 部署方式 | **GitHub Pages** | `base: '/english-kids/'`、路徑全相對、Actions 自動部署（§2.3） |
+| 3 | 首批字量 | **100 字 / 8 主題** | 200 個音檔 ≈ 1.4 MB；圖卡 emoji 為主（§3.1） |
+| 4 | 專案路徑 | **`D:\APP\Web\english-kids`** | 已建立，含 `.venv` 與 Task 0 產物 |
+
+### 仍待你決定（不阻塞開工，可在 Task 8 前給答案即可）
+1. **音色**：`docs/probe/` 內有 Jenny（溫暖女聲，預設）/ Aria（較有表情）/ Ana（童聲）三個樣本，請試聽挑一個。
+2. **GitHub repo 名稱**：計畫假設為 `english-kids`（→ `base: '/english-kids/'`）。若你想用 `expetree3192.github.io` 當根站台，`base` 要改成 `'/'`。
+3. **注音/中文要不要也發音？** 目前設計只有英文發音，中文只顯示不唸。
+
+---
+
+## 附錄：v2 finding → 處置紀錄
+
+| # | 來源 | finding | 處置 |
+|---|---|---|---|
+| 1 | v1 設計缺陷（自查） | JSON 用 `/audio/...` 絕對路徑，在 Pages 子路徑下必 404 | §2.3 子路徑鐵律；§3.6 改相對路徑；§7 加「零 404」驗收 |
+| 2 | Task 0 實測 | `dog` 音檔 1.872s 中僅 0.42s 是語音，尾端 1.23s 靜音 | §2.4 定案四步後處理管線；Task 4 加驗收 |
+| 3 | Task 0 實測 | `--rate=0%` 被參數驗證拒絕 | §2.4 註記須寫 `+0%`；Task 4 參數固定 |
+| 4 | Task 0 實測 | 原始峰值 -7.6dB、各字音量不一致 | 加 `loudnorm I=-16:TP=-1.5`，實測 -1.8dB |
+| 5 | Task 0 實測 | 慢速若用 `playbackRate` 會變調 | 改為生成 `-25%` 獨立音檔，實測 1.254× |
+| 6 | 使用者決策 | 100 字 / 8 主題 | §3.1 主題分配表（15+15+10+10+12+14+12+12） |
+| 7 | 使用者決策 | GitHub Pages | §2.3 部署管線、Actions workflow、快取策略 |
+| 8 | 使用者決策 | PC + 手機 | §1.1 裝置基準、§7 加手機實機驗收 |
+| 9 | Task 1 自查 | logger 要碰 `console`/`window`，放 `core/` 會破壞「core 純函數」鐵律 | 新增 `src/obs/` 觀測層；依賴方向改為「任何層 → obs，obs → 無」 |
+| 10 | Task 1 實測 | Vite 8 會把瀏覽器 `console.warn/error` 轉印到 dev server stdout | §7.5 通道 A：ERROR/WARN 有磁碟副本，完整軌跡走 `__kidsDiag()` |
+| 11 | Task 1 實測 | `taskkill //F` 在 git-bash 被參數轉換吃掉，程式殺不掉 | §7.5 坑 1：`MSYS2_ARG_CONV_EXCL='*'` |
+| 12 | Task 1 實測 | dev server 的 PID ≠ npm 外殼 PID，殺錯對象會留下活著的 vite | §7.5 坑 2：殺 netstat 的 LISTENING pid ＋ curl 期望 000 |
+| 13 | Task 1 實測 | 瀏覽器 harness 會注入 `🐴` 到 `document.title` | §7.5 坑 3：以 `curl` 的伺服器原文為準 |
+| 14 | Task 1 決策 | `npm create vite` 在非空目錄會卡互動詢問 | 改為手寫骨架（可控、可重跑） |
