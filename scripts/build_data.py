@@ -45,6 +45,8 @@ TOPIC_COLUMNS: tuple[str, ...] = ("id", "name_en", "name_zh", "emoji", "order")
 COLUMN_TYPES: dict[str, type] = {"level": int, "order": int}
 
 MAX_EXAMPLE_WORDS = 8
+# 實測最小的 Twemoji SVG 是 🩸 239 B；低於這條線幾乎就是壞檔
+MIN_IMAGE_BYTES = 150
 
 # 台灣通用、但 OpenCC 會改成「標準體」的字。不列會擋掉正常寫法（實測：台灣→臺灣）。
 TRADITIONAL_VARIANT_ALLOW = set("台")
@@ -392,10 +394,17 @@ def check_cross_row(
             issues.append(f"words.csv: {wid} 含簡體字 {''.join(bad)}")
 
         if word.get("image_type") == "file":
-            # 絕對路徑由 schema 的 pattern 先擋掉（^images/...），這裡只檢查檔案是否存在
+            # 絕對路徑由 schema 的 pattern 先擋掉（^images/...），這裡檢查檔案本體
             src = str(word.get("image_value", ""))
-            if not (public_dir / src).is_file():
+            image_path = public_dir / src
+            if not image_path.is_file():
                 issues.append(f"words.csv: {wid} 找不到圖片 public/{src}")
+            elif image_path.stat().st_size < MIN_IMAGE_BYTES:
+                # 0 bytes / 半截檔在瀏覽器裡是「空白圖」，比缺檔更難查
+                issues.append(
+                    f"words.csv: {wid} 圖片太小 public/{src}"
+                    f"（{image_path.stat().st_size} B < {MIN_IMAGE_BYTES} B）"
+                )
 
     used = {str(w.get("topic", "")) for w in words}
     empty_topics = [t for t in topic_ids if t not in used]

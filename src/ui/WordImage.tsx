@@ -21,11 +21,18 @@ export function WordImage({ image, alt, className = '' }: Props): React.JSX.Elem
     );
   }
   return (
+    /**
+     * 尺寸用 `1em` 而不是固定 px：呼叫端傳的是 `text-6xl` 這種**字級**類別，
+     * emoji 會跟著字級放大，圖也要跟著同一個字級走，否則 Twemoji SVG 沒有
+     * width/height（只有 viewBox），瀏覽器會用預設尺寸把卡片撐破。
+     */
     <img
       src={assetUrl(image.src)}
       alt={image.alt || alt}
       loading="lazy"
-      className={`object-contain ${className}`}
+      decoding="async"
+      draggable={false}
+      className={`h-[1em] w-[1em] shrink-0 select-none object-contain ${className}`}
     />
   );
 }

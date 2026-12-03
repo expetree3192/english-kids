@@ -17,7 +17,9 @@
     "check-audio": ".venv\\Scripts\\python.exe scripts/verify_audio.py",
     "dict": ".venv\\Scripts\\python.exe scripts/ecdict.py",
     "test:py": ".venv\\Scripts\\python.exe -m pytest -q",
-    "verify": "npm run typecheck && npm test && npm run test:py"
+    "verify": "npm run typecheck && npm test && npm run test:py",
+    "images": ".venv\\Scripts\\python.exe scripts/fetch_images.py",
+    "check-images": ".venv\\Scripts\\python.exe scripts/fetch_images.py --check"
   },
   "dependencies": {
     "react": "^19.3.1",

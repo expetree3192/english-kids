@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:3ea0474fad445a665293977a7de90db2d4cb187234a5a1fe840cdb75ccc43db9",
+  "content_hash": "sha256:fccdea24be657f5ccc5e36961c68b25eff69ac236646b29f6d99cb91a6e8e0e6",
   "schema_version": 1,
   "words": [
     {
@@ -13,8 +13,9 @@
       },
       "id": "bear",
       "image": {
-        "type": "emoji",
-        "value": "🐻"
+        "alt": "bear",
+        "src": "images/bear.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -34,8 +35,9 @@
       },
       "id": "bee",
       "image": {
-        "type": "emoji",
-        "value": "🐝"
+        "alt": "bee",
+        "src": "images/bee.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -55,8 +57,9 @@
       },
       "id": "bird",
       "image": {
-        "type": "emoji",
-        "value": "🐦"
+        "alt": "bird",
+        "src": "images/bird.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -76,8 +79,9 @@
       },
       "id": "cat",
       "image": {
-        "type": "emoji",
-        "value": "🐱"
+        "alt": "cat",
+        "src": "images/cat.svg",
+        "type": "file"
       },
       "ipa": "/kæt/",
       "level": 1,
@@ -97,8 +101,9 @@
       },
       "id": "chicken",
       "image": {
-        "type": "emoji",
-        "value": "🐔"
+        "alt": "chicken",
+        "src": "images/chicken.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -118,8 +123,9 @@
       },
       "id": "cow",
       "image": {
-        "type": "emoji",
-        "value": "🐮"
+        "alt": "cow",
+        "src": "images/cow.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -139,8 +145,9 @@
       },
       "id": "dog",
       "image": {
-        "type": "emoji",
-        "value": "🐶"
+        "alt": "dog",
+        "src": "images/dog.svg",
+        "type": "file"
       },
       "ipa": "/dɔɡ/",
       "level": 1,
@@ -160,8 +167,9 @@
       },
       "id": "duck",
       "image": {
-        "type": "emoji",
-        "value": "🦆"
+        "alt": "duck",
+        "src": "images/duck.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -181,8 +189,9 @@
       },
       "id": "fish",
       "image": {
-        "type": "emoji",
-        "value": "🐟"
+        "alt": "fish",
+        "src": "images/fish.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -202,8 +211,9 @@
       },
       "id": "frog",
       "image": {
-        "type": "emoji",
-        "value": "🐸"
+        "alt": "frog",
+        "src": "images/frog.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -223,8 +233,9 @@
       },
       "id": "horse",
       "image": {
-        "type": "emoji",
-        "value": "🐴"
+        "alt": "horse",
+        "src": "images/horse.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -244,8 +255,9 @@
       },
       "id": "mouse",
       "image": {
-        "type": "emoji",
-        "value": "🐭"
+        "alt": "mouse",
+        "src": "images/mouse.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -265,8 +277,9 @@
       },
       "id": "panda",
       "image": {
-        "type": "emoji",
-        "value": "🐼"
+        "alt": "panda",
+        "src": "images/panda.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -286,8 +299,9 @@
       },
       "id": "pig",
       "image": {
-        "type": "emoji",
-        "value": "🐷"
+        "alt": "pig",
+        "src": "images/pig.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -307,8 +321,9 @@
       },
       "id": "rabbit",
       "image": {
-        "type": "emoji",
-        "value": "🐰"
+        "alt": "rabbit",
+        "src": "images/rabbit.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -328,8 +343,9 @@
       },
       "id": "snake",
       "image": {
-        "type": "emoji",
-        "value": "🐍"
+        "alt": "snake",
+        "src": "images/snake.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -349,8 +365,9 @@
       },
       "id": "turtle",
       "image": {
-        "type": "emoji",
-        "value": "🐢"
+        "alt": "turtle",
+        "src": "images/turtle.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -370,8 +387,9 @@
       },
       "id": "whale",
       "image": {
-        "type": "emoji",
-        "value": "🐳"
+        "alt": "whale",
+        "src": "images/whale.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -391,8 +409,9 @@
       },
       "id": "butterfly",
       "image": {
-        "type": "emoji",
-        "value": "🦋"
+        "alt": "butterfly",
+        "src": "images/butterfly.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -412,8 +431,9 @@
       },
       "id": "crocodile",
       "image": {
-        "type": "emoji",
-        "value": "🐊"
+        "alt": "crocodile",
+        "src": "images/crocodile.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -433,8 +453,9 @@
       },
       "id": "deer",
       "image": {
-        "type": "emoji",
-        "value": "🦌"
+        "alt": "deer",
+        "src": "images/deer.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -454,8 +475,9 @@
       },
       "id": "dolphin",
       "image": {
-        "type": "emoji",
-        "value": "🐬"
+        "alt": "dolphin",
+        "src": "images/dolphin.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -475,8 +497,9 @@
       },
       "id": "elephant",
       "image": {
-        "type": "emoji",
-        "value": "🐘"
+        "alt": "elephant",
+        "src": "images/elephant.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -496,8 +519,9 @@
       },
       "id": "goat",
       "image": {
-        "type": "emoji",
-        "value": "🐐"
+        "alt": "goat",
+        "src": "images/goat.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -517,8 +541,9 @@
       },
       "id": "lion",
       "image": {
-        "type": "emoji",
-        "value": "🦁"
+        "alt": "lion",
+        "src": "images/lion.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -538,8 +563,9 @@
       },
       "id": "monkey",
       "image": {
-        "type": "emoji",
-        "value": "🐵"
+        "alt": "monkey",
+        "src": "images/monkey.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -559,8 +585,9 @@
       },
       "id": "owl",
       "image": {
-        "type": "emoji",
-        "value": "🦉"
+        "alt": "owl",
+        "src": "images/owl.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -580,8 +607,9 @@
       },
       "id": "penguin",
       "image": {
-        "type": "emoji",
-        "value": "🐧"
+        "alt": "penguin",
+        "src": "images/penguin.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -601,8 +629,9 @@
       },
       "id": "rooster",
       "image": {
-        "type": "emoji",
-        "value": "🐓"
+        "alt": "rooster",
+        "src": "images/rooster.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -622,8 +651,9 @@
       },
       "id": "sheep",
       "image": {
-        "type": "emoji",
-        "value": "🐑"
+        "alt": "sheep",
+        "src": "images/sheep.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -643,8 +673,9 @@
       },
       "id": "tiger",
       "image": {
-        "type": "emoji",
-        "value": "🐯"
+        "alt": "tiger",
+        "src": "images/tiger.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -664,8 +695,9 @@
       },
       "id": "wolf",
       "image": {
-        "type": "emoji",
-        "value": "🐺"
+        "alt": "wolf",
+        "src": "images/wolf.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -685,8 +717,9 @@
       },
       "id": "kangaroo",
       "image": {
-        "type": "emoji",
-        "value": "🦘"
+        "alt": "kangaroo",
+        "src": "images/kangaroo.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 3,
@@ -706,8 +739,9 @@
       },
       "id": "apple",
       "image": {
-        "type": "emoji",
-        "value": "🍎"
+        "alt": "apple",
+        "src": "images/apple.svg",
+        "type": "file"
       },
       "ipa": "/ˈæpəl/",
       "level": 1,
@@ -727,8 +761,9 @@
       },
       "id": "banana",
       "image": {
-        "type": "emoji",
-        "value": "🍌"
+        "alt": "banana",
+        "src": "images/banana.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -748,8 +783,9 @@
       },
       "id": "bread",
       "image": {
-        "type": "emoji",
-        "value": "🍞"
+        "alt": "bread",
+        "src": "images/bread.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -769,8 +805,9 @@
       },
       "id": "cake",
       "image": {
-        "type": "emoji",
-        "value": "🍰"
+        "alt": "cake",
+        "src": "images/cake.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -790,8 +827,9 @@
       },
       "id": "candy",
       "image": {
-        "type": "emoji",
-        "value": "🍬"
+        "alt": "candy",
+        "src": "images/candy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -811,8 +849,9 @@
       },
       "id": "carrot",
       "image": {
-        "type": "emoji",
-        "value": "🥕"
+        "alt": "carrot",
+        "src": "images/carrot.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -832,8 +871,9 @@
       },
       "id": "cheese",
       "image": {
-        "type": "emoji",
-        "value": "🧀"
+        "alt": "cheese",
+        "src": "images/cheese.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -853,8 +893,9 @@
       },
       "id": "cookie",
       "image": {
-        "type": "emoji",
-        "value": "🍪"
+        "alt": "cookie",
+        "src": "images/cookie.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -874,8 +915,9 @@
       },
       "id": "corn",
       "image": {
-        "type": "emoji",
-        "value": "🌽"
+        "alt": "corn",
+        "src": "images/corn.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -895,8 +937,9 @@
       },
       "id": "egg",
       "image": {
-        "type": "emoji",
-        "value": "🥚"
+        "alt": "egg",
+        "src": "images/egg.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -916,8 +959,9 @@
       },
       "id": "grape",
       "image": {
-        "type": "emoji",
-        "value": "🍇"
+        "alt": "grape",
+        "src": "images/grape.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -937,8 +981,9 @@
       },
       "id": "ice_cream",
       "image": {
-        "type": "emoji",
-        "value": "🍦"
+        "alt": "ice cream",
+        "src": "images/ice_cream.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -958,8 +1003,9 @@
       },
       "id": "juice",
       "image": {
-        "type": "emoji",
-        "value": "🧃"
+        "alt": "juice",
+        "src": "images/juice.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -979,8 +1025,9 @@
       },
       "id": "lemon",
       "image": {
-        "type": "emoji",
-        "value": "🍋"
+        "alt": "lemon",
+        "src": "images/lemon.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1000,8 +1047,9 @@
       },
       "id": "milk",
       "image": {
-        "type": "emoji",
-        "value": "🥛"
+        "alt": "milk",
+        "src": "images/milk.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1021,8 +1069,9 @@
       },
       "id": "noodle",
       "image": {
-        "type": "emoji",
-        "value": "🍜"
+        "alt": "noodle",
+        "src": "images/noodle.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1042,8 +1091,9 @@
       },
       "id": "onion",
       "image": {
-        "type": "emoji",
-        "value": "🧅"
+        "alt": "onion",
+        "src": "images/onion.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1063,8 +1113,9 @@
       },
       "id": "orange",
       "image": {
-        "type": "emoji",
-        "value": "🍊"
+        "alt": "orange",
+        "src": "images/orange.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1084,8 +1135,9 @@
       },
       "id": "pizza",
       "image": {
-        "type": "emoji",
-        "value": "🍕"
+        "alt": "pizza",
+        "src": "images/pizza.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1105,8 +1157,9 @@
       },
       "id": "potato",
       "image": {
-        "type": "emoji",
-        "value": "🥔"
+        "alt": "potato",
+        "src": "images/potato.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1126,8 +1179,9 @@
       },
       "id": "rice",
       "image": {
-        "type": "emoji",
-        "value": "🍚"
+        "alt": "rice",
+        "src": "images/rice.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1147,8 +1201,9 @@
       },
       "id": "soup",
       "image": {
-        "type": "emoji",
-        "value": "🍲"
+        "alt": "soup",
+        "src": "images/soup.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1168,8 +1223,9 @@
       },
       "id": "tea",
       "image": {
-        "type": "emoji",
-        "value": "🍵"
+        "alt": "tea",
+        "src": "images/tea.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1189,8 +1245,9 @@
       },
       "id": "tomato",
       "image": {
-        "type": "emoji",
-        "value": "🍅"
+        "alt": "tomato",
+        "src": "images/tomato.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1210,8 +1267,9 @@
       },
       "id": "water",
       "image": {
-        "type": "emoji",
-        "value": "💧"
+        "alt": "water",
+        "src": "images/water.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1231,8 +1289,9 @@
       },
       "id": "avocado",
       "image": {
-        "type": "emoji",
-        "value": "🥑"
+        "alt": "avocado",
+        "src": "images/avocado.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1252,8 +1311,9 @@
       },
       "id": "donut",
       "image": {
-        "type": "emoji",
-        "value": "🍩"
+        "alt": "donut",
+        "src": "images/donut.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1273,8 +1333,9 @@
       },
       "id": "hamburger",
       "image": {
-        "type": "emoji",
-        "value": "🍔"
+        "alt": "hamburger",
+        "src": "images/hamburger.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1294,8 +1355,9 @@
       },
       "id": "mushroom",
       "image": {
-        "type": "emoji",
-        "value": "🍄"
+        "alt": "mushroom",
+        "src": "images/mushroom.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1315,8 +1377,9 @@
       },
       "id": "peach",
       "image": {
-        "type": "emoji",
-        "value": "🍑"
+        "alt": "peach",
+        "src": "images/peach.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1336,8 +1399,9 @@
       },
       "id": "sandwich",
       "image": {
-        "type": "emoji",
-        "value": "🥪"
+        "alt": "sandwich",
+        "src": "images/sandwich.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1357,8 +1421,9 @@
       },
       "id": "strawberry",
       "image": {
-        "type": "emoji",
-        "value": "🍓"
+        "alt": "strawberry",
+        "src": "images/strawberry.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1378,8 +1443,9 @@
       },
       "id": "watermelon",
       "image": {
-        "type": "emoji",
-        "value": "🍉"
+        "alt": "watermelon",
+        "src": "images/watermelon.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1399,8 +1465,9 @@
       },
       "id": "black",
       "image": {
-        "type": "emoji",
-        "value": "⬛"
+        "alt": "black",
+        "src": "images/black.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1420,8 +1487,9 @@
       },
       "id": "blue",
       "image": {
-        "type": "emoji",
-        "value": "🟦"
+        "alt": "blue",
+        "src": "images/blue.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1441,8 +1509,9 @@
       },
       "id": "brown",
       "image": {
-        "type": "emoji",
-        "value": "🟫"
+        "alt": "brown",
+        "src": "images/brown.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1462,8 +1531,9 @@
       },
       "id": "circle",
       "image": {
-        "type": "emoji",
-        "value": "⭕"
+        "alt": "circle",
+        "src": "images/circle.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1483,8 +1553,9 @@
       },
       "id": "cross",
       "image": {
-        "type": "emoji",
-        "value": "❌"
+        "alt": "cross",
+        "src": "images/cross.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1504,8 +1575,9 @@
       },
       "id": "green",
       "image": {
-        "type": "emoji",
-        "value": "🟩"
+        "alt": "green",
+        "src": "images/green.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1525,8 +1597,9 @@
       },
       "id": "heart",
       "image": {
-        "type": "emoji",
-        "value": "❤️"
+        "alt": "heart",
+        "src": "images/heart.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1546,8 +1619,9 @@
       },
       "id": "red",
       "image": {
-        "type": "emoji",
-        "value": "🟥"
+        "alt": "red",
+        "src": "images/red.svg",
+        "type": "file"
       },
       "ipa": "/red/",
       "level": 1,
@@ -1567,8 +1641,9 @@
       },
       "id": "square",
       "image": {
-        "type": "emoji",
-        "value": "🔲"
+        "alt": "square",
+        "src": "images/square.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1588,8 +1663,9 @@
       },
       "id": "star",
       "image": {
-        "type": "emoji",
-        "value": "⭐"
+        "alt": "star",
+        "src": "images/star.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1609,8 +1685,9 @@
       },
       "id": "white",
       "image": {
-        "type": "emoji",
-        "value": "⬜"
+        "alt": "white",
+        "src": "images/white.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1630,8 +1707,9 @@
       },
       "id": "yellow",
       "image": {
-        "type": "emoji",
-        "value": "🟨"
+        "alt": "yellow",
+        "src": "images/yellow.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1651,8 +1729,9 @@
       },
       "id": "arrow",
       "image": {
-        "type": "emoji",
-        "value": "➡️"
+        "alt": "arrow",
+        "src": "images/arrow.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1672,8 +1751,9 @@
       },
       "id": "diamond",
       "image": {
-        "type": "emoji",
-        "value": "🔷"
+        "alt": "diamond",
+        "src": "images/diamond.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1693,8 +1773,9 @@
       },
       "id": "purple",
       "image": {
-        "type": "emoji",
-        "value": "🟪"
+        "alt": "purple",
+        "src": "images/purple.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1714,8 +1795,9 @@
       },
       "id": "triangle",
       "image": {
-        "type": "emoji",
-        "value": "🔺"
+        "alt": "triangle",
+        "src": "images/triangle.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1735,8 +1817,9 @@
       },
       "id": "baby",
       "image": {
-        "type": "emoji",
-        "value": "👶"
+        "alt": "baby",
+        "src": "images/baby.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1756,8 +1839,9 @@
       },
       "id": "brother",
       "image": {
-        "type": "emoji",
-        "value": "👦"
+        "alt": "brother",
+        "src": "images/brother.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1777,8 +1861,9 @@
       },
       "id": "family",
       "image": {
-        "type": "emoji",
-        "value": "👨‍👩‍👧"
+        "alt": "family",
+        "src": "images/family.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1798,8 +1883,9 @@
       },
       "id": "father",
       "image": {
-        "type": "emoji",
-        "value": "👨"
+        "alt": "father",
+        "src": "images/father.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1819,8 +1905,9 @@
       },
       "id": "mother",
       "image": {
-        "type": "emoji",
-        "value": "👩"
+        "alt": "mother",
+        "src": "images/mother.svg",
+        "type": "file"
       },
       "ipa": "/ˈmʌðər/",
       "level": 1,
@@ -1840,8 +1927,9 @@
       },
       "id": "sister",
       "image": {
-        "type": "emoji",
-        "value": "👧"
+        "alt": "sister",
+        "src": "images/sister.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -1861,8 +1949,9 @@
       },
       "id": "aunt",
       "image": {
-        "type": "emoji",
-        "value": "👩‍🦰"
+        "alt": "aunt",
+        "src": "images/aunt.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1882,8 +1971,9 @@
       },
       "id": "cousin",
       "image": {
-        "type": "emoji",
-        "value": "🧑"
+        "alt": "cousin",
+        "src": "images/cousin.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1903,8 +1993,9 @@
       },
       "id": "grandfather",
       "image": {
-        "type": "emoji",
-        "value": "👴"
+        "alt": "grandfather",
+        "src": "images/grandfather.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1924,8 +2015,9 @@
       },
       "id": "grandmother",
       "image": {
-        "type": "emoji",
-        "value": "👵"
+        "alt": "grandmother",
+        "src": "images/grandmother.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1945,8 +2037,9 @@
       },
       "id": "parents",
       "image": {
-        "type": "emoji",
-        "value": "👫"
+        "alt": "parents",
+        "src": "images/parents.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1966,8 +2059,9 @@
       },
       "id": "uncle",
       "image": {
-        "type": "emoji",
-        "value": "👨‍🦱"
+        "alt": "uncle",
+        "src": "images/uncle.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -1987,8 +2081,9 @@
       },
       "id": "arm",
       "image": {
-        "type": "emoji",
-        "value": "💪"
+        "alt": "arm",
+        "src": "images/arm.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2008,8 +2103,9 @@
       },
       "id": "bone",
       "image": {
-        "type": "emoji",
-        "value": "🦴"
+        "alt": "bone",
+        "src": "images/bone.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2029,8 +2125,9 @@
       },
       "id": "ear",
       "image": {
-        "type": "emoji",
-        "value": "👂"
+        "alt": "ear",
+        "src": "images/ear.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2050,8 +2147,9 @@
       },
       "id": "eye",
       "image": {
-        "type": "emoji",
-        "value": "👁️"
+        "alt": "eye",
+        "src": "images/eye.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2071,8 +2169,9 @@
       },
       "id": "face",
       "image": {
-        "type": "emoji",
-        "value": "😊"
+        "alt": "face",
+        "src": "images/face.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2092,8 +2191,9 @@
       },
       "id": "finger",
       "image": {
-        "type": "emoji",
-        "value": "👆"
+        "alt": "finger",
+        "src": "images/finger.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2113,8 +2213,9 @@
       },
       "id": "foot",
       "image": {
-        "type": "emoji",
-        "value": "🦶"
+        "alt": "foot",
+        "src": "images/foot.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2134,8 +2235,9 @@
       },
       "id": "hair",
       "image": {
-        "type": "emoji",
-        "value": "💇"
+        "alt": "hair",
+        "src": "images/hair.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2155,8 +2257,9 @@
       },
       "id": "hand",
       "image": {
-        "type": "emoji",
-        "value": "✋"
+        "alt": "hand",
+        "src": "images/hand.svg",
+        "type": "file"
       },
       "ipa": "/hænd/",
       "level": 1,
@@ -2176,8 +2279,9 @@
       },
       "id": "leg",
       "image": {
-        "type": "emoji",
-        "value": "🦵"
+        "alt": "leg",
+        "src": "images/leg.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2197,8 +2301,9 @@
       },
       "id": "mouth",
       "image": {
-        "type": "emoji",
-        "value": "👄"
+        "alt": "mouth",
+        "src": "images/mouth.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2218,8 +2323,9 @@
       },
       "id": "nose",
       "image": {
-        "type": "emoji",
-        "value": "👃"
+        "alt": "nose",
+        "src": "images/nose.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2239,8 +2345,9 @@
       },
       "id": "tooth",
       "image": {
-        "type": "emoji",
-        "value": "🦷"
+        "alt": "tooth",
+        "src": "images/tooth.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2260,8 +2367,9 @@
       },
       "id": "blood",
       "image": {
-        "type": "emoji",
-        "value": "🩸"
+        "alt": "blood",
+        "src": "images/blood.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2281,8 +2389,9 @@
       },
       "id": "brain",
       "image": {
-        "type": "emoji",
-        "value": "🧠"
+        "alt": "brain",
+        "src": "images/brain.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2302,8 +2411,9 @@
       },
       "id": "tongue",
       "image": {
-        "type": "emoji",
-        "value": "👅"
+        "alt": "tongue",
+        "src": "images/tongue.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2323,8 +2433,9 @@
       },
       "id": "bag",
       "image": {
-        "type": "emoji",
-        "value": "🎒"
+        "alt": "bag",
+        "src": "images/bag.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2344,8 +2455,9 @@
       },
       "id": "book",
       "image": {
-        "type": "emoji",
-        "value": "📚"
+        "alt": "book",
+        "src": "images/book.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2365,8 +2477,9 @@
       },
       "id": "chair",
       "image": {
-        "type": "emoji",
-        "value": "🪑"
+        "alt": "chair",
+        "src": "images/chair.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2386,8 +2499,9 @@
       },
       "id": "clock",
       "image": {
-        "type": "emoji",
-        "value": "🕐"
+        "alt": "clock",
+        "src": "images/clock.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2407,8 +2521,9 @@
       },
       "id": "crayon",
       "image": {
-        "type": "emoji",
-        "value": "🖍️"
+        "alt": "crayon",
+        "src": "images/crayon.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2428,8 +2543,9 @@
       },
       "id": "map",
       "image": {
-        "type": "emoji",
-        "value": "🗺️"
+        "alt": "map",
+        "src": "images/map.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2449,8 +2565,9 @@
       },
       "id": "paper",
       "image": {
-        "type": "emoji",
-        "value": "📄"
+        "alt": "paper",
+        "src": "images/paper.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2470,8 +2587,9 @@
       },
       "id": "pen",
       "image": {
-        "type": "emoji",
-        "value": "🖊️"
+        "alt": "pen",
+        "src": "images/pen.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2491,8 +2609,9 @@
       },
       "id": "pencil",
       "image": {
-        "type": "emoji",
-        "value": "✏️"
+        "alt": "pencil",
+        "src": "images/pencil.svg",
+        "type": "file"
       },
       "ipa": "/ˈpensəl/",
       "level": 1,
@@ -2512,8 +2631,9 @@
       },
       "id": "ruler",
       "image": {
-        "type": "emoji",
-        "value": "📏"
+        "alt": "ruler",
+        "src": "images/ruler.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2533,8 +2653,9 @@
       },
       "id": "school",
       "image": {
-        "type": "emoji",
-        "value": "🏫"
+        "alt": "school",
+        "src": "images/school.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2554,8 +2675,9 @@
       },
       "id": "scissors",
       "image": {
-        "type": "emoji",
-        "value": "✂️"
+        "alt": "scissors",
+        "src": "images/scissors.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2575,8 +2697,9 @@
       },
       "id": "student",
       "image": {
-        "type": "emoji",
-        "value": "🧑‍🎓"
+        "alt": "student",
+        "src": "images/student.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2596,8 +2719,9 @@
       },
       "id": "teacher",
       "image": {
-        "type": "emoji",
-        "value": "👩‍🏫"
+        "alt": "teacher",
+        "src": "images/teacher.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2617,8 +2741,9 @@
       },
       "id": "trash",
       "image": {
-        "type": "emoji",
-        "value": "🗑️"
+        "alt": "trash",
+        "src": "images/trash.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2638,8 +2763,9 @@
       },
       "id": "calculator",
       "image": {
-        "type": "emoji",
-        "value": "🧮"
+        "alt": "calculator",
+        "src": "images/calculator.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2659,8 +2785,9 @@
       },
       "id": "clipboard",
       "image": {
-        "type": "emoji",
-        "value": "📋"
+        "alt": "clipboard",
+        "src": "images/clipboard.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2680,8 +2807,9 @@
       },
       "id": "computer",
       "image": {
-        "type": "emoji",
-        "value": "💻"
+        "alt": "computer",
+        "src": "images/computer.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2701,8 +2829,9 @@
       },
       "id": "envelope",
       "image": {
-        "type": "emoji",
-        "value": "✉️"
+        "alt": "envelope",
+        "src": "images/envelope.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2722,8 +2851,9 @@
       },
       "id": "globe",
       "image": {
-        "type": "emoji",
-        "value": "🌏"
+        "alt": "globe",
+        "src": "images/globe.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2743,8 +2873,9 @@
       },
       "id": "glue",
       "image": {
-        "type": "emoji",
-        "value": "🧴"
+        "alt": "glue",
+        "src": "images/glue.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2764,8 +2895,9 @@
       },
       "id": "notebook",
       "image": {
-        "type": "emoji",
-        "value": "🗒️"
+        "alt": "notebook",
+        "src": "images/notebook.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2785,8 +2917,9 @@
       },
       "id": "paint",
       "image": {
-        "type": "emoji",
-        "value": "🎨"
+        "alt": "paint",
+        "src": "images/paint.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2806,8 +2939,9 @@
       },
       "id": "paintbrush",
       "image": {
-        "type": "emoji",
-        "value": "🖌️"
+        "alt": "paintbrush",
+        "src": "images/paintbrush.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -2827,8 +2961,9 @@
       },
       "id": "brush",
       "image": {
-        "type": "emoji",
-        "value": "🪥"
+        "alt": "brush",
+        "src": "images/brush.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2848,8 +2983,9 @@
       },
       "id": "catch",
       "image": {
-        "type": "emoji",
-        "value": "🤲"
+        "alt": "catch",
+        "src": "images/catch.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2869,8 +3005,9 @@
       },
       "id": "climb",
       "image": {
-        "type": "emoji",
-        "value": "🧗"
+        "alt": "climb",
+        "src": "images/climb.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2890,8 +3027,9 @@
       },
       "id": "close",
       "image": {
-        "type": "emoji",
-        "value": "🔒"
+        "alt": "close",
+        "src": "images/close.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2911,8 +3049,9 @@
       },
       "id": "cook",
       "image": {
-        "type": "emoji",
-        "value": "🍳"
+        "alt": "cook",
+        "src": "images/cook.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2932,8 +3071,9 @@
       },
       "id": "cry",
       "image": {
-        "type": "emoji",
-        "value": "😭"
+        "alt": "cry",
+        "src": "images/cry.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2953,8 +3093,9 @@
       },
       "id": "dance",
       "image": {
-        "type": "emoji",
-        "value": "💃"
+        "alt": "dance",
+        "src": "images/dance.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2974,8 +3115,9 @@
       },
       "id": "drink",
       "image": {
-        "type": "emoji",
-        "value": "🥤"
+        "alt": "drink",
+        "src": "images/drink.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -2995,8 +3137,9 @@
       },
       "id": "eat",
       "image": {
-        "type": "emoji",
-        "value": "🍽️"
+        "alt": "eat",
+        "src": "images/eat.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3016,8 +3159,9 @@
       },
       "id": "help",
       "image": {
-        "type": "emoji",
-        "value": "🤝"
+        "alt": "help",
+        "src": "images/help.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3037,8 +3181,9 @@
       },
       "id": "jump",
       "image": {
-        "type": "emoji",
-        "value": "🤸"
+        "alt": "jump",
+        "src": "images/jump.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3058,8 +3203,9 @@
       },
       "id": "laugh",
       "image": {
-        "type": "emoji",
-        "value": "😂"
+        "alt": "laugh",
+        "src": "images/laugh.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3079,8 +3225,9 @@
       },
       "id": "listen",
       "image": {
-        "type": "emoji",
-        "value": "🎧"
+        "alt": "listen",
+        "src": "images/listen.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3100,8 +3247,9 @@
       },
       "id": "look",
       "image": {
-        "type": "emoji",
-        "value": "👀"
+        "alt": "look",
+        "src": "images/look.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3121,8 +3269,9 @@
       },
       "id": "open",
       "image": {
-        "type": "emoji",
-        "value": "🔓"
+        "alt": "open",
+        "src": "images/open.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3142,8 +3291,9 @@
       },
       "id": "play",
       "image": {
-        "type": "emoji",
-        "value": "⚽"
+        "alt": "play",
+        "src": "images/play.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3163,8 +3313,9 @@
       },
       "id": "pull",
       "image": {
-        "type": "emoji",
-        "value": "🫷"
+        "alt": "pull",
+        "src": "images/pull.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3184,8 +3335,9 @@
       },
       "id": "push",
       "image": {
-        "type": "emoji",
-        "value": "🫸"
+        "alt": "push",
+        "src": "images/push.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3205,8 +3357,9 @@
       },
       "id": "read",
       "image": {
-        "type": "emoji",
-        "value": "📖"
+        "alt": "read",
+        "src": "images/read.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3226,8 +3379,9 @@
       },
       "id": "ride",
       "image": {
-        "type": "emoji",
-        "value": "🚴"
+        "alt": "ride",
+        "src": "images/ride.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3247,8 +3401,9 @@
       },
       "id": "run",
       "image": {
-        "type": "emoji",
-        "value": "🏃"
+        "alt": "run",
+        "src": "images/run.svg",
+        "type": "file"
       },
       "ipa": "/rʌn/",
       "level": 1,
@@ -3268,8 +3423,9 @@
       },
       "id": "sing",
       "image": {
-        "type": "emoji",
-        "value": "🎤"
+        "alt": "sing",
+        "src": "images/sing.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3289,8 +3445,9 @@
       },
       "id": "sit",
       "image": {
-        "type": "emoji",
-        "value": "🪑"
+        "alt": "sit",
+        "src": "images/sit.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3310,8 +3467,9 @@
       },
       "id": "sleep",
       "image": {
-        "type": "emoji",
-        "value": "😴"
+        "alt": "sleep",
+        "src": "images/sleep.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3331,8 +3489,9 @@
       },
       "id": "stand",
       "image": {
-        "type": "emoji",
-        "value": "🧍"
+        "alt": "stand",
+        "src": "images/stand.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3352,8 +3511,9 @@
       },
       "id": "swim",
       "image": {
-        "type": "emoji",
-        "value": "🏊"
+        "alt": "swim",
+        "src": "images/swim.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3373,8 +3533,9 @@
       },
       "id": "touch",
       "image": {
-        "type": "emoji",
-        "value": "🤚"
+        "alt": "touch",
+        "src": "images/touch.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3394,8 +3555,9 @@
       },
       "id": "walk",
       "image": {
-        "type": "emoji",
-        "value": "🚶"
+        "alt": "walk",
+        "src": "images/walk.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3415,8 +3577,9 @@
       },
       "id": "wash",
       "image": {
-        "type": "emoji",
-        "value": "🧼"
+        "alt": "wash",
+        "src": "images/wash.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3436,8 +3599,9 @@
       },
       "id": "write",
       "image": {
-        "type": "emoji",
-        "value": "✍️"
+        "alt": "write",
+        "src": "images/write.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3457,8 +3621,9 @@
       },
       "id": "eight",
       "image": {
-        "type": "emoji",
-        "value": "8️⃣"
+        "alt": "eight",
+        "src": "images/eight.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3478,8 +3643,9 @@
       },
       "id": "first",
       "image": {
-        "type": "emoji",
-        "value": "🥇"
+        "alt": "first",
+        "src": "images/first.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3499,8 +3665,9 @@
       },
       "id": "five",
       "image": {
-        "type": "emoji",
-        "value": "5️⃣"
+        "alt": "five",
+        "src": "images/five.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3520,8 +3687,9 @@
       },
       "id": "four",
       "image": {
-        "type": "emoji",
-        "value": "4️⃣"
+        "alt": "four",
+        "src": "images/four.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3541,8 +3709,9 @@
       },
       "id": "nine",
       "image": {
-        "type": "emoji",
-        "value": "9️⃣"
+        "alt": "nine",
+        "src": "images/nine.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3562,8 +3731,9 @@
       },
       "id": "one",
       "image": {
-        "type": "emoji",
-        "value": "1️⃣"
+        "alt": "one",
+        "src": "images/one.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3583,8 +3753,9 @@
       },
       "id": "second",
       "image": {
-        "type": "emoji",
-        "value": "🥈"
+        "alt": "second",
+        "src": "images/second.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3604,8 +3775,9 @@
       },
       "id": "seven",
       "image": {
-        "type": "emoji",
-        "value": "7️⃣"
+        "alt": "seven",
+        "src": "images/seven.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3625,8 +3797,9 @@
       },
       "id": "six",
       "image": {
-        "type": "emoji",
-        "value": "6️⃣"
+        "alt": "six",
+        "src": "images/six.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3646,8 +3819,9 @@
       },
       "id": "ten",
       "image": {
-        "type": "emoji",
-        "value": "🔟"
+        "alt": "ten",
+        "src": "images/ten.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3667,8 +3841,9 @@
       },
       "id": "third",
       "image": {
-        "type": "emoji",
-        "value": "🥉"
+        "alt": "third",
+        "src": "images/third.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3688,8 +3863,9 @@
       },
       "id": "three",
       "image": {
-        "type": "emoji",
-        "value": "3️⃣"
+        "alt": "three",
+        "src": "images/three.svg",
+        "type": "file"
       },
       "ipa": "/θriː/",
       "level": 1,
@@ -3709,8 +3885,9 @@
       },
       "id": "two",
       "image": {
-        "type": "emoji",
-        "value": "2️⃣"
+        "alt": "two",
+        "src": "images/two.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3730,8 +3907,9 @@
       },
       "id": "zero",
       "image": {
-        "type": "emoji",
-        "value": "0️⃣"
+        "alt": "zero",
+        "src": "images/zero.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3751,8 +3929,9 @@
       },
       "id": "eleven",
       "image": {
-        "type": "emoji",
-        "value": "🔢"
+        "alt": "eleven",
+        "src": "images/eleven.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -3772,8 +3951,9 @@
       },
       "id": "hundred",
       "image": {
-        "type": "emoji",
-        "value": "💯"
+        "alt": "hundred",
+        "src": "images/hundred.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -3793,8 +3973,9 @@
       },
       "id": "coat",
       "image": {
-        "type": "emoji",
-        "value": "🧥"
+        "alt": "coat",
+        "src": "images/coat.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3814,8 +3995,9 @@
       },
       "id": "glasses",
       "image": {
-        "type": "emoji",
-        "value": "👓"
+        "alt": "glasses",
+        "src": "images/glasses.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3835,8 +4017,9 @@
       },
       "id": "hat",
       "image": {
-        "type": "emoji",
-        "value": "🧢"
+        "alt": "hat",
+        "src": "images/hat.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3856,8 +4039,9 @@
       },
       "id": "pants",
       "image": {
-        "type": "emoji",
-        "value": "👖"
+        "alt": "pants",
+        "src": "images/pants.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3877,8 +4061,9 @@
       },
       "id": "shirt",
       "image": {
-        "type": "emoji",
-        "value": "👕"
+        "alt": "shirt",
+        "src": "images/shirt.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3898,8 +4083,9 @@
       },
       "id": "shoes",
       "image": {
-        "type": "emoji",
-        "value": "👟"
+        "alt": "shoes",
+        "src": "images/shoes.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3919,8 +4105,9 @@
       },
       "id": "shorts",
       "image": {
-        "type": "emoji",
-        "value": "🩳"
+        "alt": "shorts",
+        "src": "images/shorts.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3940,8 +4127,9 @@
       },
       "id": "socks",
       "image": {
-        "type": "emoji",
-        "value": "🧦"
+        "alt": "socks",
+        "src": "images/socks.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3961,8 +4149,9 @@
       },
       "id": "watch",
       "image": {
-        "type": "emoji",
-        "value": "⌚"
+        "alt": "watch",
+        "src": "images/watch.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -3982,8 +4171,9 @@
       },
       "id": "boots",
       "image": {
-        "type": "emoji",
-        "value": "🥾"
+        "alt": "boots",
+        "src": "images/boots.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4003,8 +4193,9 @@
       },
       "id": "dress",
       "image": {
-        "type": "emoji",
-        "value": "👗"
+        "alt": "dress",
+        "src": "images/dress.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4024,8 +4215,9 @@
       },
       "id": "gloves",
       "image": {
-        "type": "emoji",
-        "value": "🧤"
+        "alt": "gloves",
+        "src": "images/gloves.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4045,8 +4237,9 @@
       },
       "id": "ring",
       "image": {
-        "type": "emoji",
-        "value": "💍"
+        "alt": "ring",
+        "src": "images/ring.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4066,8 +4259,9 @@
       },
       "id": "scarf",
       "image": {
-        "type": "emoji",
-        "value": "🧣"
+        "alt": "scarf",
+        "src": "images/scarf.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4087,8 +4281,9 @@
       },
       "id": "tie",
       "image": {
-        "type": "emoji",
-        "value": "👔"
+        "alt": "tie",
+        "src": "images/tie.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4108,8 +4303,9 @@
       },
       "id": "umbrella",
       "image": {
-        "type": "emoji",
-        "value": "☂️"
+        "alt": "umbrella",
+        "src": "images/umbrella.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4129,8 +4325,9 @@
       },
       "id": "cloudy",
       "image": {
-        "type": "emoji",
-        "value": "☁️"
+        "alt": "cloudy",
+        "src": "images/cloudy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4150,8 +4347,9 @@
       },
       "id": "cold",
       "image": {
-        "type": "emoji",
-        "value": "🥶"
+        "alt": "cold",
+        "src": "images/cold.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4171,8 +4369,9 @@
       },
       "id": "hot",
       "image": {
-        "type": "emoji",
-        "value": "🥵"
+        "alt": "hot",
+        "src": "images/hot.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4192,8 +4391,9 @@
       },
       "id": "rainy",
       "image": {
-        "type": "emoji",
-        "value": "🌧️"
+        "alt": "rainy",
+        "src": "images/rainy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4213,8 +4413,9 @@
       },
       "id": "sunny",
       "image": {
-        "type": "emoji",
-        "value": "☀️"
+        "alt": "sunny",
+        "src": "images/sunny.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4234,8 +4435,9 @@
       },
       "id": "weather",
       "image": {
-        "type": "emoji",
-        "value": "🌦️"
+        "alt": "weather",
+        "src": "images/weather.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4255,8 +4457,9 @@
       },
       "id": "windy",
       "image": {
-        "type": "emoji",
-        "value": "🌬️"
+        "alt": "windy",
+        "src": "images/windy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4276,8 +4479,9 @@
       },
       "id": "foggy",
       "image": {
-        "type": "emoji",
-        "value": "🌫️"
+        "alt": "foggy",
+        "src": "images/foggy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4297,8 +4501,9 @@
       },
       "id": "rainbow",
       "image": {
-        "type": "emoji",
-        "value": "🌈"
+        "alt": "rainbow",
+        "src": "images/rainbow.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4318,8 +4523,9 @@
       },
       "id": "snowy",
       "image": {
-        "type": "emoji",
-        "value": "❄️"
+        "alt": "snowy",
+        "src": "images/snowy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4339,8 +4545,9 @@
       },
       "id": "storm",
       "image": {
-        "type": "emoji",
-        "value": "⛈️"
+        "alt": "storm",
+        "src": "images/storm.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4360,8 +4567,9 @@
       },
       "id": "thunder",
       "image": {
-        "type": "emoji",
-        "value": "🌩️"
+        "alt": "thunder",
+        "src": "images/thunder.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4381,8 +4589,9 @@
       },
       "id": "bike",
       "image": {
-        "type": "emoji",
-        "value": "🚲"
+        "alt": "bike",
+        "src": "images/bike.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4402,8 +4611,9 @@
       },
       "id": "boat",
       "image": {
-        "type": "emoji",
-        "value": "⛵"
+        "alt": "boat",
+        "src": "images/boat.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4423,8 +4633,9 @@
       },
       "id": "bus",
       "image": {
-        "type": "emoji",
-        "value": "🚌"
+        "alt": "bus",
+        "src": "images/bus.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4444,8 +4655,9 @@
       },
       "id": "car",
       "image": {
-        "type": "emoji",
-        "value": "🚗"
+        "alt": "car",
+        "src": "images/car.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4465,8 +4677,9 @@
       },
       "id": "plane",
       "image": {
-        "type": "emoji",
-        "value": "✈️"
+        "alt": "plane",
+        "src": "images/plane.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4486,8 +4699,9 @@
       },
       "id": "ship",
       "image": {
-        "type": "emoji",
-        "value": "🚢"
+        "alt": "ship",
+        "src": "images/ship.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4507,8 +4721,9 @@
       },
       "id": "train",
       "image": {
-        "type": "emoji",
-        "value": "🚆"
+        "alt": "train",
+        "src": "images/train.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4528,8 +4743,9 @@
       },
       "id": "truck",
       "image": {
-        "type": "emoji",
-        "value": "🚚"
+        "alt": "truck",
+        "src": "images/truck.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4549,8 +4765,9 @@
       },
       "id": "ambulance",
       "image": {
-        "type": "emoji",
-        "value": "🚑"
+        "alt": "ambulance",
+        "src": "images/ambulance.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4570,8 +4787,9 @@
       },
       "id": "fire_truck",
       "image": {
-        "type": "emoji",
-        "value": "🚒"
+        "alt": "fire truck",
+        "src": "images/fire_truck.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4591,8 +4809,9 @@
       },
       "id": "helicopter",
       "image": {
-        "type": "emoji",
-        "value": "🚁"
+        "alt": "helicopter",
+        "src": "images/helicopter.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4612,8 +4831,9 @@
       },
       "id": "motorcycle",
       "image": {
-        "type": "emoji",
-        "value": "🏍️"
+        "alt": "motorcycle",
+        "src": "images/motorcycle.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4633,8 +4853,9 @@
       },
       "id": "police_car",
       "image": {
-        "type": "emoji",
-        "value": "🚓"
+        "alt": "police car",
+        "src": "images/police_car.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4654,8 +4875,9 @@
       },
       "id": "rocket",
       "image": {
-        "type": "emoji",
-        "value": "🚀"
+        "alt": "rocket",
+        "src": "images/rocket.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4675,8 +4897,9 @@
       },
       "id": "subway",
       "image": {
-        "type": "emoji",
-        "value": "🚇"
+        "alt": "subway",
+        "src": "images/subway.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4696,8 +4919,9 @@
       },
       "id": "taxi",
       "image": {
-        "type": "emoji",
-        "value": "🚕"
+        "alt": "taxi",
+        "src": "images/taxi.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4717,8 +4941,9 @@
       },
       "id": "angry",
       "image": {
-        "type": "emoji",
-        "value": "😠"
+        "alt": "angry",
+        "src": "images/angry.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4738,8 +4963,9 @@
       },
       "id": "happy",
       "image": {
-        "type": "emoji",
-        "value": "😀"
+        "alt": "happy",
+        "src": "images/happy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4759,8 +4985,9 @@
       },
       "id": "hungry",
       "image": {
-        "type": "emoji",
-        "value": "🤤"
+        "alt": "hungry",
+        "src": "images/hungry.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4780,8 +5007,9 @@
       },
       "id": "sad",
       "image": {
-        "type": "emoji",
-        "value": "😢"
+        "alt": "sad",
+        "src": "images/sad.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4801,8 +5029,9 @@
       },
       "id": "scared",
       "image": {
-        "type": "emoji",
-        "value": "😨"
+        "alt": "scared",
+        "src": "images/scared.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4822,8 +5051,9 @@
       },
       "id": "tired",
       "image": {
-        "type": "emoji",
-        "value": "🥱"
+        "alt": "tired",
+        "src": "images/tired.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4843,8 +5073,9 @@
       },
       "id": "bored",
       "image": {
-        "type": "emoji",
-        "value": "😐"
+        "alt": "bored",
+        "src": "images/bored.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4864,8 +5095,9 @@
       },
       "id": "excited",
       "image": {
-        "type": "emoji",
-        "value": "🤩"
+        "alt": "excited",
+        "src": "images/excited.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4885,8 +5117,9 @@
       },
       "id": "lonely",
       "image": {
-        "type": "emoji",
-        "value": "😔"
+        "alt": "lonely",
+        "src": "images/lonely.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4906,8 +5139,9 @@
       },
       "id": "proud",
       "image": {
-        "type": "emoji",
-        "value": "😌"
+        "alt": "proud",
+        "src": "images/proud.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4927,8 +5161,9 @@
       },
       "id": "shy",
       "image": {
-        "type": "emoji",
-        "value": "😳"
+        "alt": "shy",
+        "src": "images/shy.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4948,8 +5183,9 @@
       },
       "id": "surprised",
       "image": {
-        "type": "emoji",
-        "value": "😲"
+        "alt": "surprised",
+        "src": "images/surprised.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -4969,8 +5205,9 @@
       },
       "id": "month",
       "image": {
-        "type": "emoji",
-        "value": "🗓️"
+        "alt": "month",
+        "src": "images/month.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -4990,8 +5227,9 @@
       },
       "id": "morning",
       "image": {
-        "type": "emoji",
-        "value": "🌅"
+        "alt": "morning",
+        "src": "images/morning.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5011,8 +5249,9 @@
       },
       "id": "night",
       "image": {
-        "type": "emoji",
-        "value": "🌃"
+        "alt": "night",
+        "src": "images/night.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5032,8 +5271,9 @@
       },
       "id": "time",
       "image": {
-        "type": "emoji",
-        "value": "⏰"
+        "alt": "time",
+        "src": "images/time.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5053,8 +5293,9 @@
       },
       "id": "today",
       "image": {
-        "type": "emoji",
-        "value": "📅"
+        "alt": "today",
+        "src": "images/today.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5074,8 +5315,9 @@
       },
       "id": "tomorrow",
       "image": {
-        "type": "emoji",
-        "value": "🔜"
+        "alt": "tomorrow",
+        "src": "images/tomorrow.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5095,8 +5337,9 @@
       },
       "id": "week",
       "image": {
-        "type": "emoji",
-        "value": "📆"
+        "alt": "week",
+        "src": "images/week.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5116,8 +5359,9 @@
       },
       "id": "afternoon",
       "image": {
-        "type": "emoji",
-        "value": "🌇"
+        "alt": "afternoon",
+        "src": "images/afternoon.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5137,8 +5381,9 @@
       },
       "id": "birthday",
       "image": {
-        "type": "emoji",
-        "value": "🎂"
+        "alt": "birthday",
+        "src": "images/birthday.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5158,8 +5403,9 @@
       },
       "id": "evening",
       "image": {
-        "type": "emoji",
-        "value": "🌆"
+        "alt": "evening",
+        "src": "images/evening.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5179,8 +5425,9 @@
       },
       "id": "hour",
       "image": {
-        "type": "emoji",
-        "value": "⏳"
+        "alt": "hour",
+        "src": "images/hour.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5200,8 +5447,9 @@
       },
       "id": "yesterday",
       "image": {
-        "type": "emoji",
-        "value": "🔙"
+        "alt": "yesterday",
+        "src": "images/yesterday.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5221,8 +5469,9 @@
       },
       "id": "doctor",
       "image": {
-        "type": "emoji",
-        "value": "👨‍⚕️"
+        "alt": "doctor",
+        "src": "images/doctor.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5242,8 +5491,9 @@
       },
       "id": "nurse",
       "image": {
-        "type": "emoji",
-        "value": "👩‍⚕️"
+        "alt": "nurse",
+        "src": "images/nurse.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5263,8 +5513,9 @@
       },
       "id": "police",
       "image": {
-        "type": "emoji",
-        "value": "👮"
+        "alt": "police",
+        "src": "images/police.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5284,8 +5535,9 @@
       },
       "id": "artist",
       "image": {
-        "type": "emoji",
-        "value": "🧑‍🎨"
+        "alt": "artist",
+        "src": "images/artist.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5305,8 +5557,9 @@
       },
       "id": "chef",
       "image": {
-        "type": "emoji",
-        "value": "👨‍🍳"
+        "alt": "chef",
+        "src": "images/chef.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5326,8 +5579,9 @@
       },
       "id": "dentist",
       "image": {
-        "type": "emoji",
-        "value": "🦷"
+        "alt": "dentist",
+        "src": "images/dentist.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5347,8 +5601,9 @@
       },
       "id": "engineer",
       "image": {
-        "type": "emoji",
-        "value": "👷"
+        "alt": "engineer",
+        "src": "images/engineer.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5368,8 +5623,9 @@
       },
       "id": "farmer",
       "image": {
-        "type": "emoji",
-        "value": "👨‍🌾"
+        "alt": "farmer",
+        "src": "images/farmer.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5389,8 +5645,9 @@
       },
       "id": "firefighter",
       "image": {
-        "type": "emoji",
-        "value": "👨‍🚒"
+        "alt": "firefighter",
+        "src": "images/firefighter.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5410,8 +5667,9 @@
       },
       "id": "pilot",
       "image": {
-        "type": "emoji",
-        "value": "👨‍✈️"
+        "alt": "pilot",
+        "src": "images/pilot.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5431,8 +5689,9 @@
       },
       "id": "singer",
       "image": {
-        "type": "emoji",
-        "value": "🧑‍🎤"
+        "alt": "singer",
+        "src": "images/singer.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5452,8 +5711,9 @@
       },
       "id": "writer",
       "image": {
-        "type": "emoji",
-        "value": "✍️"
+        "alt": "writer",
+        "src": "images/writer.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 2,
@@ -5473,8 +5733,9 @@
       },
       "id": "excuse_me",
       "image": {
-        "type": "emoji",
-        "value": "🙇"
+        "alt": "Excuse me",
+        "src": "images/excuse_me.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5494,8 +5755,9 @@
       },
       "id": "good_afternoon",
       "image": {
-        "type": "emoji",
-        "value": "🌤️"
+        "alt": "Good afternoon",
+        "src": "images/good_afternoon.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5515,8 +5777,9 @@
       },
       "id": "good_evening",
       "image": {
-        "type": "emoji",
-        "value": "🌆"
+        "alt": "Good evening",
+        "src": "images/good_evening.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5536,8 +5799,9 @@
       },
       "id": "good_morning",
       "image": {
-        "type": "emoji",
-        "value": "🌞"
+        "alt": "Good morning",
+        "src": "images/good_morning.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5557,8 +5821,9 @@
       },
       "id": "good_night",
       "image": {
-        "type": "emoji",
-        "value": "🌙"
+        "alt": "Good night",
+        "src": "images/good_night.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5578,8 +5843,9 @@
       },
       "id": "goodbye",
       "image": {
-        "type": "emoji",
-        "value": "🙋"
+        "alt": "Goodbye",
+        "src": "images/goodbye.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5599,8 +5865,9 @@
       },
       "id": "happy_birthday",
       "image": {
-        "type": "emoji",
-        "value": "🎂"
+        "alt": "Happy birthday",
+        "src": "images/happy_birthday.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5620,8 +5887,9 @@
       },
       "id": "hello",
       "image": {
-        "type": "emoji",
-        "value": "👋"
+        "alt": "Hello",
+        "src": "images/hello.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5641,8 +5909,9 @@
       },
       "id": "hi",
       "image": {
-        "type": "emoji",
-        "value": "🙌"
+        "alt": "Hi",
+        "src": "images/hi.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5662,8 +5931,9 @@
       },
       "id": "how_are_you",
       "image": {
-        "type": "emoji",
-        "value": "❓"
+        "alt": "How are you",
+        "src": "images/how_are_you.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5683,8 +5953,9 @@
       },
       "id": "i_am_fine",
       "image": {
-        "type": "emoji",
-        "value": "😊"
+        "alt": "I am fine",
+        "src": "images/i_am_fine.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5704,8 +5975,9 @@
       },
       "id": "nice_to_meet_you",
       "image": {
-        "type": "emoji",
-        "value": "🤝"
+        "alt": "Nice to meet you",
+        "src": "images/nice_to_meet_you.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5725,8 +5997,9 @@
       },
       "id": "please",
       "image": {
-        "type": "emoji",
-        "value": "🥺"
+        "alt": "Please",
+        "src": "images/please.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5746,8 +6019,9 @@
       },
       "id": "see_you_later",
       "image": {
-        "type": "emoji",
-        "value": "✌️"
+        "alt": "See you later",
+        "src": "images/see_you_later.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5767,8 +6041,9 @@
       },
       "id": "sorry",
       "image": {
-        "type": "emoji",
-        "value": "😔"
+        "alt": "Sorry",
+        "src": "images/sorry.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5788,8 +6063,9 @@
       },
       "id": "thank_you",
       "image": {
-        "type": "emoji",
-        "value": "🙏"
+        "alt": "Thank you",
+        "src": "images/thank_you.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5809,8 +6085,9 @@
       },
       "id": "welcome",
       "image": {
-        "type": "emoji",
-        "value": "🤗"
+        "alt": "Welcome",
+        "src": "images/welcome.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5830,8 +6107,9 @@
       },
       "id": "any_questions",
       "image": {
-        "type": "emoji",
-        "value": "❓"
+        "alt": "Any questions",
+        "src": "images/any_questions.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5851,8 +6129,9 @@
       },
       "id": "be_quiet",
       "image": {
-        "type": "emoji",
-        "value": "🤫"
+        "alt": "Be quiet",
+        "src": "images/be_quiet.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5872,8 +6151,9 @@
       },
       "id": "close_your_book",
       "image": {
-        "type": "emoji",
-        "value": "📕"
+        "alt": "Close your book",
+        "src": "images/close_your_book.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5893,8 +6173,9 @@
       },
       "id": "come_here",
       "image": {
-        "type": "emoji",
-        "value": "🚶"
+        "alt": "Come here",
+        "src": "images/come_here.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5914,8 +6195,9 @@
       },
       "id": "good_job",
       "image": {
-        "type": "emoji",
-        "value": "👍"
+        "alt": "Good job",
+        "src": "images/good_job.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5935,8 +6217,9 @@
       },
       "id": "i_dont_know",
       "image": {
-        "type": "emoji",
-        "value": "🤷"
+        "alt": "I don't know",
+        "src": "images/i_dont_know.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5956,8 +6239,9 @@
       },
       "id": "line_up",
       "image": {
-        "type": "emoji",
-        "value": "🧑‍🤝‍🧑"
+        "alt": "Line up",
+        "src": "images/line_up.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5977,8 +6261,9 @@
       },
       "id": "listen_carefully",
       "image": {
-        "type": "emoji",
-        "value": "👂"
+        "alt": "Listen carefully",
+        "src": "images/listen_carefully.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -5998,8 +6283,9 @@
       },
       "id": "look_at_the_board",
       "image": {
-        "type": "emoji",
-        "value": "🖼️"
+        "alt": "Look at the board",
+        "src": "images/look_at_the_board.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6019,8 +6305,9 @@
       },
       "id": "may_i_go_to_the_toilet",
       "image": {
-        "type": "emoji",
-        "value": "🚽"
+        "alt": "May I go to the toilet",
+        "src": "images/may_i_go_to_the_toilet.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6040,8 +6327,9 @@
       },
       "id": "open_your_book",
       "image": {
-        "type": "emoji",
-        "value": "📖"
+        "alt": "Open your book",
+        "src": "images/open_your_book.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6061,8 +6349,9 @@
       },
       "id": "put_away",
       "image": {
-        "type": "emoji",
-        "value": "🗄️"
+        "alt": "Put away",
+        "src": "images/put_away.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6082,8 +6371,9 @@
       },
       "id": "raise_your_hand",
       "image": {
-        "type": "emoji",
-        "value": "✋"
+        "alt": "Raise your hand",
+        "src": "images/raise_your_hand.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6103,8 +6393,9 @@
       },
       "id": "repeat_after_me",
       "image": {
-        "type": "emoji",
-        "value": "🔁"
+        "alt": "Repeat after me",
+        "src": "images/repeat_after_me.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6124,8 +6415,9 @@
       },
       "id": "sit_down",
       "image": {
-        "type": "emoji",
-        "value": "🪑"
+        "alt": "Sit down",
+        "src": "images/sit_down.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6145,8 +6437,9 @@
       },
       "id": "stand_up",
       "image": {
-        "type": "emoji",
-        "value": "🧍"
+        "alt": "Stand up",
+        "src": "images/stand_up.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6166,8 +6459,9 @@
       },
       "id": "take_out_your_book",
       "image": {
-        "type": "emoji",
-        "value": "📚"
+        "alt": "Take out your book",
+        "src": "images/take_out_your_book.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,
@@ -6187,8 +6481,9 @@
       },
       "id": "time_is_up",
       "image": {
-        "type": "emoji",
-        "value": "⏳"
+        "alt": "Time is up",
+        "src": "images/time_is_up.svg",
+        "type": "file"
       },
       "ipa": null,
       "level": 1,

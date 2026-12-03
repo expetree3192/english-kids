@@ -184,6 +184,44 @@ def test_duplicate_id_is_rejected(tmp_path: Path) -> None:
     assert "dog" in issues_of(exc)
 
 
+FILE_WORDS_CSV = (
+    "id,word,pos,zh,topic,level,image_type,image_value,example_en,example_zh,ipa,note\n"
+    "dog,dog,noun,狗,animals,1,file,images/dog.svg,A dog can run.,狗會跑。,/dɔɡ/,\n"
+)
+
+
+def test_file_image_builds_with_type_file(tmp_path: Path) -> None:
+    root = make_project(tmp_path, words=FILE_WORDS_CSV)
+    (root / "public" / "images").mkdir(parents=True, exist_ok=True)
+    (root / "public" / "images" / "dog.svg").write_bytes(
+        b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">'
+        b'<path fill="#FFCC4D" d="M36 18a18 18 0 1 1-36 0 18 18 0 0 1 36 0"/>'
+        b'<circle cx="12" cy="15" r="2.5"/><circle cx="24" cy="15" r="2.5"/>'
+        b"</svg>"
+    )
+    build_data.run(root)
+    word = read_json(root / "public" / "data" / "words.json")["words"][0]
+    assert word["image"] == {"type": "file", "src": "images/dog.svg", "alt": "dog"}
+
+
+def test_missing_image_file_is_rejected(tmp_path: Path) -> None:
+    root = make_project(tmp_path, words=FILE_WORDS_CSV)
+    with pytest.raises(build_data.DataError) as exc:
+        build_data.run(root)
+    assert "找不到圖片" in issues_of(exc)
+
+
+def test_tiny_image_file_is_rejected(tmp_path: Path) -> None:
+    """0 byte / 半截的 SVG 在瀏覽器裡是空白圖，比缺檔更難查 → build 就要擋。"""
+    root = make_project(tmp_path, words=FILE_WORDS_CSV)
+    (root / "public" / "images").mkdir(parents=True, exist_ok=True)
+    (root / "public" / "images" / "dog.svg").write_bytes(b"<svg/>")
+
+    with pytest.raises(build_data.DataError) as exc:
+        build_data.run(root)
+    assert "圖片太小" in issues_of(exc)
+
+
 def test_duplicate_word_text_is_rejected(tmp_path: Path) -> None:
     """同一個英文單字兩個詞條（例如 orange 橘子／橘色）→ 聽音選圖發音相同，題目無解。"""
     broken = WORDS_CSV + "orange2,apple,noun,蘋果,food,1,emoji,🍊,I eat one.,我吃一顆。,/ˈæpəl/,\n"

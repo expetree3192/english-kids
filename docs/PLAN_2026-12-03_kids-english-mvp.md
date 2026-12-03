@@ -765,3 +765,39 @@ GitHub Pages 官方限制（實抓文件）：站台 ≤ 1 GB、頻寬 100 GB/�
 
 **已知限制**：片語主題不套例句樣板（會生出 `It is good morning.`）；片語沒有 IPA；
 `--create-topic` 的 id 一定要跟 `--topic` 一致（先前用 name_en 推導踩過 `classroom_english`）。
+
+---
+
+## Task 15：emoji → Twemoji SVG（Phase 2A）
+
+**動機**：emoji 會隨作業系統長得不一樣（Windows/macOS/Android 三種字型），且動詞／抽象字表達弱。
+換成 Twemoji 後風格固定、可跨平台一致，而且 SVG 是**純文字**（git 可 diff、不會像 PNG 每換一版就多存一份 blob）。
+
+**交付**
+
+| 檔案 | 內容 |
+|---|---|
+| `scripts/fetch_images.py` | emoji → Twemoji 檔名 → 下載 → 驗證 → 改寫 xlsx；`--dry-run/--ids/--force/--check` |
+| `scripts/twemoji_map.json` | emoji → 檔名對照（快取＋稽核用，278 筆） |
+| `public/images/*.svg` | **295 檔 / 433.4 KB / 平均 1,504 B** |
+| `src/ui/WordImage.tsx` | img 改用 `h-[1em] w-[1em]`，沿用呼叫端的字級類別 |
+| `src/views/HomeView.tsx` | 頁尾加 Twemoji CC BY 4.0 標註（授權要求） |
+| `scripts/build_data.py` | 新增 `MIN_IMAGE_BYTES = 150` 驗證（0 byte／半截檔會變空白圖，比缺檔更難查） |
+
+**實測數據**
+
+- 295/295 全部轉換成功、0 失敗；`--check` 全綠（無孤兒檔、無壞檔）
+- 實際站台（localhost preview，動物主題）：`1em` = **60×60 px**、卡片高 221 px 不變、無橫向溢出
+- **lazy loading 有效**：33 張卡只請求 **7 張圖、合計 8.3 KB**（其餘在視窗外）
+- 全部資源：js 76.6 KB(gzip)＋css 4.3 KB＋images 8.3 KB，**沒有 audio 請求**（點了才抓）
+- 測試：pytest **126**（新增 fetch_images 8 個＋build_data 3 個）、vitest 44、typecheck 0
+
+**踩到的坑**
+
+| 坑 | 真相 |
+|---|---|
+| Twemoji 檔名規則不一致 | 單體去 VS16（`✌️→270c`），**ZWJ 序列保留**（`👨‍⚕️→1f468-200d-2695-fe0f`）；先探測 16 個難例才寫規則 |
+| 跨主題共用 emoji | 🦷/🪑/✍️ 三組共用，先落 `.tmp` 再 rename 會讓第二個字找不到檔 → 改成抓一次 bytes 逐字寫 |
+| `<img>` 尺寸 | 呼叫端傳 `text-6xl` 是**字級**，對 img 無效；Twemoji SVG 無 width/height → 會用預設尺寸撐破卡片。改 `1em` 後與 emoji 完全等價 |
+| 契約限制路徑 | `image_value` 必須符合 `^images/[a-z0-9_-]+\.(webp|png|svg)$` → 不能放子目錄，檔名用 `{id}.svg` |
+| 測試 fixture 太小 | 我寫的假 SVG 只有 ~90 B，被新的 150 B 門檻擋下 —— 測試紅燈是**對的**，改 fixture 而不是改門檻 |

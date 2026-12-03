@@ -58,7 +58,9 @@ npm run add -- --topic greetings --manual-file data/inbox/greetings.tsv --update
 | `npm run data` | `build_data.py` | xlsx → `public/data/*.json`（含契約與跨列驗證） |
 | `npm run audio` | `gen_audio.py` | 產生 MP3（正常 + 慢速）；`--ids` 只處理指定字 |
 | `npm run review` | `review_senses.py` | 產出「字典首義 vs 目前釋義」複查 xlsx 給家長 |
-| `npm run check-audio` | `verify_audio.py` | 抽驗音檔長度／峰值／慢速比／缺檔 |
+| `npm run check-audio` | `verify_audio.py` (94) | 音檔長度／峰值／慢速比／缺檔抽驗 |
+| `npm run images` | `fetch_images.py` | emoji → **Twemoji SVG** 下載並改寫 xlsx（`image_type=file`） |
+| `npm run check-images` | `fetch_images.py --check` | 驗證 SVG 內容與引用（孤兒檔、0 byte、非 SVG） |
 
 ## `add_words.py` 的規則（也是它的極限）
 
@@ -74,6 +76,28 @@ npm run add -- --topic greetings --manual-file data/inbox/greetings.tsv --update
 5. **難度**：ECDICT 中考標籤／牛津三千／詞頻 + 字長 → level 1–3。
 6. **衝突**：id 重複、單字已存在、同主題 emoji 重複、簡體字、例句過長 → 直接拒寫。
 7. 每一列 `note` 欄都寫「自動草稿：…」，人改過就把 note 改掉，方便日後分辨。
+
+## 換圖：emoji → Twemoji SVG
+
+```bash
+npm run images            # 預設只轉還是 emoji 的列（已轉的會跳過）
+npm run images -- --ids dog,cat --force    # 指定字重抓
+npm run check-images      # 驗證 SVG 本體與引用
+npm run data              # 重建 JSON（build 也會驗檔案大小）
+```
+
+規則與坑（都實測）：
+
+- **檔名轉換**：單體 emoji 去 VS16（`✌️ → 270c`、`❤️ → 2764`），但 **ZWJ 序列要保留**
+  （`👨‍⚕️ → 1f468-200d-2695-fe0f`）。腳本會依序試「去 VS16」「保留」兩種，取第一個 200。
+- **跨主題共用 emoji**（🦷 tooth/dentist、🪑 chair/sit、✍️ write/writer）：抓一次 bytes 再逐字寫檔，
+  不要先落 `.tmp` 再 rename —— 第二個字會找不到暫存檔（實測會炸）。
+- **`image_value` 路徑格式受契約限制**：`^images/[a-z0-9_-]+\.(webp|png|svg)$`，所以檔案放
+  `public/images/{id}.svg`，**不能**有子目錄。
+- **前端尺寸**：`<WordImage>` 給 img 的是 `h-[1em] w-[1em]`。Twemoji SVG 只有 viewBox、
+  沒有 width/height，若照原本傳 `text-6xl`（字級類別）給 img，瀏覽器會用預設尺寸把卡片撐破。
+- **授權**：Twemoji 是 CC BY 4.0，頁尾必須標註（`HomeView` 的 footer 已放）。
+- **改回 emoji**：把該列 `image_type` 改 `emoji`、`image_value` 填回 emoji 即可，前端兩種都支援。
 
 ## 已知的坑（都實測過）
 
