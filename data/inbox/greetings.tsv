@@ -1,19 +1,19 @@
-# 打招呼 Greetings —— 片語，用 --manual-file 匯入
+# 打招呼 Greetings —— 片語（句首大寫，與例句一致）
 # word<TAB>zh<TAB>emoji[<TAB>例句英[<TAB>例句中]]
-hello	你好	👋	Hello!	你好！
-hi	嗨	🙌	Hi, I am Amy.	嗨，我是 Amy。
-good morning	早安	🌞	Good morning!	早安！
-good afternoon	午安	🌤️	Good afternoon!	午安！
-good evening	傍晚好	🌆	Good evening!	傍晚好！
-good night	晚安	🌙	Good night!	晚安！
-goodbye	再見	🙋	Goodbye!	再見！
-thank you	謝謝	🙏	Thank you.	謝謝。
-sorry	對不起	😔	I am sorry.	對不起。
-excuse me	不好意思	🙇	Excuse me.	不好意思。
-please	請	🥺	Please help me.	請幫我。
-welcome	歡迎	🤗	Welcome!	歡迎！
-nice to meet you	很高興認識你	🤝	Nice to meet you.	很高興認識你。
-see you later	待會見	✌️	See you later!	待會見！
-happy birthday	生日快樂	🎂	Happy birthday!	生日快樂！
-how are you	你好嗎	❓	How are you?	你好嗎？
+Hello	你好	👋	Hello!	你好！
+Hi	嗨	🙌	Hi, I am Amy.	嗨，我是 Amy。
+Good morning	早安	🌞	Good morning!	早安！
+Good afternoon	午安	🌤️	Good afternoon!	午安！
+Good evening	傍晚好	🌆	Good evening!	傍晚好！
+Good night	晚安	🌙	Good night!	晚安！
+Goodbye	再見	🙋	Goodbye!	再見！
+Thank you	謝謝	🙏	Thank you.	謝謝。
+Sorry	對不起	😔	I am sorry.	對不起。
+Excuse me	不好意思	🙇	Excuse me.	不好意思。
+Please	請	🥺	Please help me.	請幫我。
+Welcome	歡迎	🤗	Welcome!	歡迎！
+Nice to meet you	很高興認識你	🤝	Nice to meet you.	很高興認識你。
+See you later	待會見	✌️	See you later!	待會見！
+Happy birthday	生日快樂	🎂	Happy birthday!	生日快樂！
+How are you	你好嗎	❓	How are you?	你好嗎？
 I am fine	我很好	😊	I am fine, thank you.	我很好，謝謝。

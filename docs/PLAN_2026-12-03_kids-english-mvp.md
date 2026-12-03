@@ -728,4 +728,40 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 `260 字 / 14 主題 / 520 音檔`，10/10 音檔合格，pytest **95 passed**、vitest **44 passed**、typecheck 0、build 1.2 s。
 
 **極限（誠實記錄）**：義項「對不對」rule 判斷不了，只能標出來讓人看（`note` 欄＋終端 ⚠ 清單）；
-emoji 沒在表裡就跳過不亂塞；新主題要先手動加 `topics.xlsx` 一列。
+emoji 沒在表裡就跳過不亂塞。
+
+---
+
+## Task 14：片語主題 + 就地更新 + 容量評估
+
+**交付**
+
+| 能力 | 用法 | 實測 |
+|---|---|---|
+| 一行建主題 | `--create-topic "classroom,Classroom English,教室用語,🏫,16"`（5 欄，**id 必須明寫**） | 建了 greetings(15) / classroom(16) |
+| 片語匯入 | `--manual-file data/inbox/greetings.tsv`（word/zh/emoji/例句） | 17 + 18 句，0 衝突 |
+| 就地更新 | `--update`（同 id 取代，順序不動） | 修 35 個片語的大小寫，`updated` 正確、位置仍連續 |
+| npm script | `npm run data/audio/add/review/check-audio/dict/verify` | **Windows cmd 不吃正斜線** → 全部改 `\\` |
+
+內容：**16 主題 / 295 字 / 590 音檔**，片語主題測驗 `poolSize 17`、4 選項、答對正常。
+
+**「Emoji 換成實圖」的容量評估（全部實測，非估算）**
+
+| 每字成本 | 250 字 | 1000 字 | 2000 字 | 5000 字 |
+|---|---|---|---|---|
+| 現況 emoji（字型，0 B） | 0 MB | 0 MB | 0 MB | 0 MB |
+| Twemoji SVG（實測 14 檔平均 2,073 B） | 0.5 MB | 2.0 MB | 4.0 MB | 9.9 MB |
+| OpenMoji WebP 256px q75（實測 4,776 B） | 1.1 MB | 4.6 MB | 9.1 MB | 22.8 MB |
+| OpenMoji WebP 512px q80（實測 10,725 B） | 2.6 MB | 10.2 MB | 20.5 MB | 51.1 MB |
+| **音檔（每字 2 檔，實測平均 11.92 KB）** | **2.9 MB** | **11.6 MB** | **23.3 MB** | **58.2 MB** |
+
+結論：**音檔一直是最大宗**，2000 字時 SVG 圖只佔音檔的 1/6；就算用 512px WebP，圖也只跟音檔相当。
+單一主題頁（33 張卡）首次載入圖檔：SVG **66.8 KB**、WebP512 **345 KB**。
+GitHub Pages 官方限制（實抓文件）：站台 ≤ 1 GB、頻寬 100 GB/月（soft）→ 2000 字全站約 27 MB，**完全不是容量問題**。
+
+真正的成本是「git 歷史」與「手機流量」：每換一次圖 git 就多存一份舊 blob，
+所以優先選 **SVG（文字可 diff、2 KB）**，只有動詞/抽象字（約 40 個）才用 512px WebP。
+授權（實抓 LICENSE）：Twemoji 圖 = CC BY 4.0、OpenMoji = CC BY-SA 4.0，**都需要在頁尾標註**。
+
+**已知限制**：片語主題不套例句樣板（會生出 `It is good morning.`）；片語沒有 IPA；
+`--create-topic` 的 id 一定要跟 `--topic` 一致（先前用 name_en 推導踩過 `classroom_english`）。

@@ -38,6 +38,17 @@ npm run add -- --topic time --manual-file phrases.tsv --audio
 規則：`pos` 自動設為 `phrase`（含空白時）；**片語不套例句樣板**（否則會生出
 `It is good morning.` 這種錯句子），沒給例句就留空，卡片就不顯示例句。
 
+## 改錯字／改大小寫（就地更新，不必開 Excel）
+
+```bash
+# 改 TSV 內容後，加 --update 就是「同 id 換掉」
+npm run add -- --topic greetings --manual-file data/inbox/greetings.tsv --update
+```
+
+- 同 id → **原地取代**，卡片順序不會跳掉（`merge_rows` 保證）
+- 沒加 `--update` 而 id 已存在 → 會被當成衝突擋下，並提示可以加 `--update`
+- 衝突檢查會**排除**要更新的那幾列，但仍會抓「撞到別人的 emoji／單字」
+
 ## 工具清單
 
 | 指令 | 腳本 | 做什麼 |

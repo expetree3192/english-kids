@@ -231,6 +231,41 @@ def test_check_conflicts_accepts_clean_rows() -> None:
     assert add_words.check_conflicts([], new) == []
 
 
+# ── --update（就地修改）
+
+def test_merge_rows_replaces_in_place_and_keeps_order() -> None:
+    existing = [
+        {"id": "a", "word": "a"}, {"id": "b", "word": "b"}, {"id": "c", "word": "c"},
+    ]
+    replaced = [{"id": "b", "word": "B"}]
+    merged = add_words.merge_rows(existing, replaced, {"b"})
+    assert [row["word"] for row in merged] == ["a", "B", "c"]
+
+
+def test_merge_rows_appends_new_rows_at_end() -> None:
+    existing = [{"id": "a", "word": "a"}]
+    merged = add_words.merge_rows(existing, [{"id": "z", "word": "z"}], {"z"})
+    assert [row["id"] for row in merged] == ["a", "z"]
+
+
+def test_update_does_not_count_as_conflict_but_other_rows_do() -> None:
+    existing = [
+        {"id": "hello", "word": "hello", "topic": "greetings", "image_value": "👋"},
+        {"id": "hi", "word": "hi", "topic": "greetings", "image_value": "🙌"},
+    ]
+    new = [
+        # 同 id 改大小寫 → 不算衝突
+        {"id": "hello", "word": "Hello", "topic": "greetings", "image_value": "👋",
+         "zh": "你好", "example_en": "Hello!", "example_zh": "你好！"},
+        # 但 emoji 撞到「沒被更新」的 hi → 要擋
+        {"id": "hey", "word": "Hey", "topic": "greetings", "image_value": "🙌",
+         "zh": "嘿", "example_en": "Hey!", "example_zh": "嘿！"},
+    ]
+    issues = add_words.check_conflicts(existing, new, replace_ids={"hello"})
+    assert any("emoji 重複" in issue for issue in issues)
+    assert not any("單字已存在" in issue and "Hello" in issue for issue in issues)
+
+
 # ── build_row
 
 def test_build_row_skips_unknown_word() -> None:

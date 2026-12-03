@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:6c9b06a73a95533abe4562e5d27822ec680b12630ccf421a9053defe2a46dfc2",
+  "content_hash": "sha256:3ea0474fad445a665293977a7de90db2d4cb187234a5a1fe840cdb75ccc43db9",
   "schema_version": 1,
   "words": [
     {
@@ -5480,7 +5480,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "excuse me",
+      "word": "Excuse me",
       "zh": "不好意思"
     },
     {
@@ -5501,7 +5501,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "good afternoon",
+      "word": "Good afternoon",
       "zh": "午安"
     },
     {
@@ -5522,7 +5522,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "good evening",
+      "word": "Good evening",
       "zh": "傍晚好"
     },
     {
@@ -5543,7 +5543,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "good morning",
+      "word": "Good morning",
       "zh": "早安"
     },
     {
@@ -5564,7 +5564,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "good night",
+      "word": "Good night",
       "zh": "晚安"
     },
     {
@@ -5585,7 +5585,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "goodbye",
+      "word": "Goodbye",
       "zh": "再見"
     },
     {
@@ -5606,7 +5606,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "happy birthday",
+      "word": "Happy birthday",
       "zh": "生日快樂"
     },
     {
@@ -5627,7 +5627,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "hello",
+      "word": "Hello",
       "zh": "你好"
     },
     {
@@ -5648,7 +5648,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "hi",
+      "word": "Hi",
       "zh": "嗨"
     },
     {
@@ -5669,7 +5669,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "how are you",
+      "word": "How are you",
       "zh": "你好嗎"
     },
     {
@@ -5711,7 +5711,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "nice to meet you",
+      "word": "Nice to meet you",
       "zh": "很高興認識你"
     },
     {
@@ -5732,7 +5732,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "please",
+      "word": "Please",
       "zh": "請"
     },
     {
@@ -5753,7 +5753,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "see you later",
+      "word": "See you later",
       "zh": "待會見"
     },
     {
@@ -5774,7 +5774,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "sorry",
+      "word": "Sorry",
       "zh": "對不起"
     },
     {
@@ -5795,7 +5795,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "thank you",
+      "word": "Thank you",
       "zh": "謝謝"
     },
     {
@@ -5816,7 +5816,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "greetings",
-      "word": "welcome",
+      "word": "Welcome",
       "zh": "歡迎"
     },
     {
@@ -5837,7 +5837,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "any questions",
+      "word": "Any questions",
       "zh": "有問題嗎"
     },
     {
@@ -5858,7 +5858,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "be quiet",
+      "word": "Be quiet",
       "zh": "安靜"
     },
     {
@@ -5879,7 +5879,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "close your book",
+      "word": "Close your book",
       "zh": "闔上書本"
     },
     {
@@ -5900,7 +5900,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "come here",
+      "word": "Come here",
       "zh": "過來"
     },
     {
@@ -5910,7 +5910,7 @@
       },
       "example": {
         "en": "Good job!",
-        "zh": "做得好！"
+        "zh": "做得好。"
       },
       "id": "good_job",
       "image": {
@@ -5921,7 +5921,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "good job",
+      "word": "Good job",
       "zh": "做得好"
     },
     {
@@ -5963,7 +5963,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "line up",
+      "word": "Line up",
       "zh": "排隊"
     },
     {
@@ -5984,7 +5984,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "listen carefully",
+      "word": "Listen carefully",
       "zh": "仔細聽"
     },
     {
@@ -6005,7 +6005,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "look at the board",
+      "word": "Look at the board",
       "zh": "看黑板"
     },
     {
@@ -6026,7 +6026,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "may I go to the toilet",
+      "word": "May I go to the toilet",
       "zh": "我可以上廁所嗎"
     },
     {
@@ -6047,7 +6047,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "open your book",
+      "word": "Open your book",
       "zh": "打開書本"
     },
     {
@@ -6068,7 +6068,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "put away",
+      "word": "Put away",
       "zh": "收起來"
     },
     {
@@ -6089,7 +6089,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "raise your hand",
+      "word": "Raise your hand",
       "zh": "舉手"
     },
     {
@@ -6110,7 +6110,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "repeat after me",
+      "word": "Repeat after me",
       "zh": "跟我唸"
     },
     {
@@ -6131,7 +6131,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "sit down",
+      "word": "Sit down",
       "zh": "坐下"
     },
     {
@@ -6152,7 +6152,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "stand up",
+      "word": "Stand up",
       "zh": "站起來"
     },
     {
@@ -6173,7 +6173,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "take out your book",
+      "word": "Take out your book",
       "zh": "拿出書本"
     },
     {
@@ -6194,7 +6194,7 @@
       "level": 1,
       "pos": "phrase",
       "topic": "classroom",
-      "word": "time is up",
+      "word": "Time is up",
       "zh": "時間到"
     }
   ]

@@ -394,11 +394,36 @@ def write_words(rows: Sequence[dict[str, Any]]) -> None:
     workbook.save(DATA / "words.xlsx")
 
 
-def check_conflicts(existing: Sequence[dict[str, Any]], new_rows: Sequence[dict[str, Any]]) -> list[str]:
+def merge_rows(
+    existing: Sequence[dict[str, Any]], rows: Sequence[dict[str, Any]], replace_ids: set[str]
+) -> list[dict[str, Any]]:
+    """--update 用：同 id 就原地換掉（保留原本順序），新的接在後面。
+
+    保留順序很重要 —— 卡片顯示順序就是 xlsx 列順序，改一個字不該讓它跳到最後。
+    """
+    pending = {str(row["id"]): row for row in rows}
+    merged: list[dict[str, Any]] = []
+    for row in existing:
+        replacement = pending.pop(str(row["id"]), None)
+        merged.append(replacement if replacement is not None else row)
+    merged.extend(pending.values())
+    return merged
+
+
+def check_conflicts(
+    existing: Sequence[dict[str, Any]],
+    new_rows: Sequence[dict[str, Any]],
+    replace_ids: set[str] | None = None,
+) -> list[str]:
+    """replace_ids 裡的列會被視為「即將被取代」，不算衝突（--update 模式）。"""
+    skipped = replace_ids or set()
     issues: list[str] = []
-    ids = {str(row["id"]) for row in existing}
-    words = {str(row["word"]).strip().lower() for row in existing}
-    emojis = {(str(row["topic"]), str(row["image_value"])) for row in existing}
+    ids = {str(row["id"]) for row in existing if str(row["id"]) not in skipped}
+    words = {str(row["word"]).strip().lower() for row in existing if str(row["id"]) not in skipped}
+    emojis = {
+        (str(row["topic"]), str(row["image_value"]))
+        for row in existing if str(row["id"]) not in skipped
+    }
     for row in new_rows:
         if row["id"] in ids:
             issues.append(f"id 重複：{row['id']}")
@@ -492,6 +517,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--emoji", help="強制 emoji（覆蓋 emoji_map）")
     parser.add_argument("--manual-file", help="手動 TSV：word<TAB>zh<TAB>emoji[<TAB>例句英[<TAB>例句中]]（片語用）")
     parser.add_argument("--create-topic", help='同時建立主題："id,name_en,name_zh,emoji,order"，例："classroom,Classroom English,教室用語,🏫,16"')
+    parser.add_argument("--update", action="store_true", help="同 id 就地更新（改錯字／大小寫／釋義），不是新增")
     parser.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔")
     parser.add_argument("--audio", action="store_true", help="寫入後立即產生音檔並重建 JSON")
     args = parser.parse_args(list(argv) if argv is not None else None)
@@ -557,7 +583,16 @@ def main(argv: Iterable[str] | None = None) -> int:
         rows.append(row)
 
     existing = read_existing()
-    issues = check_conflicts(existing, rows)
+    existing_ids = {str(row["id"]) for row in existing}
+    replace_ids = {str(row["id"]) for row in rows} if args.update else set()
+    if not args.update:
+        replaced = {str(row["id"]) for row in rows} & existing_ids
+        if replaced:
+            log("HINT", "這些 id 已存在；要修改請加 --update，否則會被當成衝突", ids=sorted(replaced))
+    elif not rows:
+        log("FAIL", "--update 沒有對應到任何資料")
+        return 1
+    issues = check_conflicts(existing, rows, replace_ids=replace_ids)
     for issue in issues:
         log("CONFLICT", issue)
 
@@ -593,8 +628,14 @@ def main(argv: Iterable[str] | None = None) -> int:
         write_topics(list(topic_rows) + [new_topic])
         log("WRITE", "已寫入 topics.xlsx", added=1, total=len(topic_rows) + 1)
 
-    write_words(existing + rows)
-    log("WRITE", "已寫入 words.xlsx", added=len(rows), total=len(existing) + len(rows))
+    merged = merge_rows(existing, rows, replace_ids)
+    write_words(merged)
+    log(
+        "WRITE", "已寫入 words.xlsx",
+        updated=len(replace_ids) if args.update else 0,
+        added=len(merged) - len(existing),
+        total=len(merged),
+    )
 
     if args.audio:
         # gen_audio 直接讀 words.xlsx，所以先出音檔再一次 build 就好
@@ -611,7 +652,10 @@ def main(argv: Iterable[str] | None = None) -> int:
         build_data.run(ROOT)
 
     print()
-    print(f"完成：新增 {len(rows)} 個字（總計 {len(existing) + len(rows)}）")
+    if args.update:
+        print(f"完成：更新 {len(replace_ids)} 個字（總計 {len(merged)}）")
+    else:
+        print(f"完成：新增 {len(rows)} 個字（總計 {len(merged)}）")
     if not args.audio:
         print("下一步：npm run data（重建 JSON + 音檔）")
     return 0
