@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:fccdea24be657f5ccc5e36961c68b25eff69ac236646b29f6d99cb91a6e8e0e6",
+  "content_hash": "sha256:601c79e2394d8cb9a5ed6d4976a665de5a0409e53b4356a03964b214608ae3b2",
   "schema_version": 1,
   "words": [
     {
@@ -661,6 +661,28 @@
       "topic": "animals",
       "word": "sheep",
       "zh": "綿羊"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/squirrel.mp3",
+        "slow": "audio/words/squirrel.slow.mp3"
+      },
+      "example": {
+        "en": "I see a squirrel.",
+        "zh": "我看見一隻松鼠。"
+      },
+      "id": "squirrel",
+      "image": {
+        "alt": "squirrel",
+        "src": "images/squirrel.svg",
+        "type": "file"
+      },
+      "ipa": null,
+      "level": 2,
+      "pos": "noun",
+      "topic": "animals",
+      "word": "squirrel",
+      "zh": "松鼠"
     },
     {
       "audio": {

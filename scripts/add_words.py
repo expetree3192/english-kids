@@ -519,7 +519,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--create-topic", help='同時建立主題："id,name_en,name_zh,emoji,order"，例："classroom,Classroom English,教室用語,🏫,16"')
     parser.add_argument("--update", action="store_true", help="同 id 就地更新（改錯字／大小寫／釋義），不是新增")
     parser.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔")
-    parser.add_argument("--audio", action="store_true", help="寫入後立即產生音檔並重建 JSON")
+    parser.add_argument("--audio", action="store_true", help="寫入後產生音檔＋抓圖＋重建 JSON（完整收尾）")
+    parser.add_argument("--images", action="store_true", help="只做抓圖（emoji → Twemoji SVG）")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     words = collect_words(args)
@@ -637,17 +638,25 @@ def main(argv: Iterable[str] | None = None) -> int:
         total=len(merged),
     )
 
-    if args.audio:
-        # gen_audio 直接讀 words.xlsx，所以先出音檔再一次 build 就好
-        # （先前 build → audio → build 跑三次，log 也會有三份重複的 [Data][DONE]）
+    if args.audio or args.images:
+        # 一次性收尾：音檔 → 抓圖 → build。腳本都直接讀 words.xlsx，
+        # 所以中間不用反覆 build（先前跑三次，log 會有三份重複的 [Data][DONE]）。
         import subprocess
 
-        log("AUDIO", "產生音檔（只處理新字）", ids=len(rows))
         ids = ",".join(row["id"] for row in rows)
-        subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "gen_audio.py"), "--ids", ids],
-            check=True,
+        if args.audio:
+            log("AUDIO", "產生音檔（只處理新字）", ids=len(rows))
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "gen_audio.py"), "--ids", ids],
+                check=True,
+            )
+        log("IMAGES", "抓 Twemoji SVG（只處理新字）", ids=len(rows))
+        # 抓不到圖不算失敗：該字保留 emoji，前端兩種都支援（例如自訂 emoji 沒有 Twemoji 版）
+        fetch_result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "fetch_images.py"), "--ids", ids],
         )
+        if fetch_result.returncode != 0:
+            log("WARN", "有字沒抓到圖，會保留 emoji（詳見上面 [Img][FAIL]）")
         log("BUILD", "重建 JSON")
         build_data.run(ROOT)
 

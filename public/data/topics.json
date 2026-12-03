@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:fccdea24be657f5ccc5e36961c68b25eff69ac236646b29f6d99cb91a6e8e0e6",
+  "content_hash": "sha256:601c79e2394d8cb9a5ed6d4976a665de5a0409e53b4356a03964b214608ae3b2",
   "schema_version": 1,
   "topics": [
     {
@@ -8,7 +8,7 @@
       "name_en": "Animals",
       "name_zh": "動物",
       "order": 1,
-      "word_count": 33
+      "word_count": 34
     },
     {
       "emoji": "🍎",
