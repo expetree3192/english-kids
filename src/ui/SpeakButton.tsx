@@ -35,7 +35,12 @@ export function SpeakButton({
       className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl px-5 text-lg font-bold ${palette} ${className}`}
     >
       <span aria-hidden="true">{emoji}</span>
-      <span>{label}</span>
+      {/*
+        whitespace-nowrap 不能省：在 4 欄的窄格（390px 手機 → 每格 84px）裡，
+        中文的最小內容寬是「一個字」，flex 會把 label 壓成 14px 再逐字換行，
+        畫面上就變成「上/一/張」直排（實測 textW=14 抓到）。
+      */}
+      <span className="whitespace-nowrap">{label}</span>
     </button>
   );
 }

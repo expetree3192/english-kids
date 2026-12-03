@@ -91,22 +91,27 @@ export function CardDeckView({ words, index, onNavigate, onSpeak, onExit }: Prop
           emoji="◀"
           label="上一張"
           onClick={() => onNavigate(index - 1)}
-          className="px-2 text-sm"
+          className="flex-col gap-0 px-1 text-sm"
         />
-        <SpeakButton emoji="🔊" label="唸一次" onClick={() => onSpeak(word, false)} className="px-2 text-sm" />
+        <SpeakButton
+          emoji="🔊"
+          label="唸一次"
+          onClick={() => onSpeak(word, false)}
+          className="flex-col gap-0 px-1 text-sm"
+        />
         <SpeakButton
           variant="ghost"
           emoji="▶"
           label="下一張"
           onClick={() => onNavigate(index + 1)}
-          className="px-2 text-sm"
+          className="flex-col gap-0 px-1 text-sm"
         />
         <SpeakButton
           variant="ghost"
           emoji="🐢"
           label="慢速"
           onClick={() => onSpeak(word, true)}
-          className="px-2 text-sm"
+          className="flex-col gap-0 px-1 text-sm"
           ariaLabel={`慢速播放 ${word.word}`}
         />
       </div>
