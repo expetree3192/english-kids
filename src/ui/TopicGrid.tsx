@@ -1,0 +1,37 @@
+import type { Topic } from '../core/types';
+
+interface Props {
+  topics: readonly Topic[];
+  onSelect: (topicId: string) => void;
+}
+
+/** 首頁的主題格。字數為 0 的主題仍顯示但標示「準備中」，避免小孩點進去一片空白。 */
+export function TopicGrid({ topics, onSelect }: Props): React.JSX.Element {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {topics.map((topic) => {
+        const empty = topic.word_count === 0;
+        return (
+          <button
+            key={topic.id}
+            type="button"
+            disabled={empty}
+            onClick={() => onSelect(topic.id)}
+            className={`flex min-h-32 flex-col items-center justify-center gap-1 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-amber-200 ${
+              empty ? 'opacity-40' : 'active:bg-amber-50'
+            }`}
+          >
+            <span aria-hidden="true" className="text-4xl">
+              {topic.emoji}
+            </span>
+            <span className="text-lg font-bold text-slate-800">{topic.name_zh}</span>
+            <span className="text-sm text-slate-500">{topic.name_en}</span>
+            <span className="text-sm font-semibold text-amber-700">
+              {empty ? '準備中' : `${topic.word_count} 個字`}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

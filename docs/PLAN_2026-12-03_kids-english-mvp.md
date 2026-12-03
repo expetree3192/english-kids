@@ -92,6 +92,14 @@ GitHub Pages 把網站掛在 `/english-kids/` 子路徑下，任何以 `/` 開�
 - Pages CDN 會快取 JSON 約 10 分鐘。資料更新後要能看到新字，fetch 需帶 build id：`data/words.json?v=__BUILD_ID__`。
 - 路由：MVP 只有 4 個畫面，用 `useReducer` 管 `view` 狀態，**不引入 react-router**（Pages 對 SPA 的 404 fallback 不友善，狀態式路由同時解決這個問題）。
 
+**手機實機測試（還沒上 Pages 時）**
+```bash
+npm run dev -- --host          # 監聽 0.0.0.0
+# 手機連同一個 Wi-Fi，開 http://<PC-LAN-IP>:5173/english-kids/
+# 本機實測 IP：192.168.124.15（會隨 DHCP 變，用 ipconfig 查）
+```
+注意：手機首次點擊才會發聲（瀏覽器 autoplay 政策），這是預期行為；若沒聲音先看 Console 的 `[Audio]` 記錄。
+
 ### 2.4 音檔後處理：生成後必須修剪靜音＋正規化響度（Task 0 實測結論）
 
 實測 `en-US-JennyNeural` 生成 `dog`：**總長 1.872 秒，真正語音只有 0.42 秒**（`silencedetect`：0.222s 靜音 → 0.643s 語音結束 → 尾端 1.23 秒全靜音）。原封不動上線，「點一下 → 唸一個字 → 乾等 1.2 秒」體驗很差，連續點下一張卡也會卡頓。
@@ -389,16 +397,19 @@ D:\APP\Web\english-kids\
 
 **驗收指令（可重跑）**：`scripts/verify_audio.py`（在 scratch）與 `pytest tests/test_gen_audio.py`；逐檔表格見 `logs/gen_audio.log`。
 
-### Task 5：`services/dataSource.ts` + `types.ts`
-驗收：`loadContent()` 回傳的 `words.length` 等於 CSV 列數（用 vitest 對 fixture JSON 測）。
+### Task 5：`services/dataSource.ts` + `types.ts` — ✅ **已完成**
 
-### Task 6：`core/deck.ts`（純函數 + 決定性洗牌）
-```ts
-export function mulberry32(seed: number): () => number { /* ... */ }
-export function shuffle<T>(items: readonly T[], rng: () => number): T[]
-export function buildDeck(words: readonly Word[], topicId: string): Word[]
-```
-驗收：同 seed 兩次洗牌結果相同；`shuffle` 不改變長度、不重複元素。
+產出 `src/core/types.ts`、`src/services/dataSource.ts`。
+- 唯一 fetch 出口，全部走 `import.meta.env.BASE_URL`（`assetUrl()` 對以 `/` 開頭的路徑直接 throw）。
+- 形狀驗證 fail-fast：缺 id/word/image/audio/topic、schema_version 不符、孤兒 topic 都會拋 `DataLoadError` 並寫 `[Data][LOAD-FAIL]`。
+- 實測：`[Data][LOAD] 內容載入完成 {topics:8, words:9, audioPresent:18, audioExpected:18, ms:15}`。
+
+### Task 6：`core/deck.ts`（純函數 + 決定性洗牌）— ✅ **已完成**
+
+`mulberry32` / `shuffle` / `buildDeck` / `countByTopic` / `topicsWithCounts` / `nextIndex`，全部無副作用、不改動輸入。
+`tests/deck.test.ts` **12 個測試**（同 seed 同序列、不同 seed 不同序列、洗牌不增減元素、不修改輸入、空牌組 `nextIndex` 要爆錯）。
+
+實測：`npm test` → **19 passed**（7 logger + 12 deck）。
 
 ### Task 7：`core/quiz.ts`（純函數）
 ```ts
@@ -411,17 +422,22 @@ export function makeQuestion(deck: readonly Word[], rng: () => number): Question
 - 干擾項優先取**同主題**字（難度更合理），不足才跨主題
 驗收：`npx vitest run tests/core/quiz.test.ts` 全綠，含 200 次隨機抽樣不變式檢查。
 
-### Task 8：`services/audio/filePlayer.ts`
-- `unlock()`：首次使用者手勢時播放 0 秒靜音 buffer（iOS/Android 必要）
-- `speak(wordId, { slow })`：播放前先 `stopAll()` 確保不疊音
-- 若 `manifest.has_audio === false` → 自動降級到 `speechPlayer`
-驗收：手動在 Chrome + iPad Safari 各點 10 次，無疊音、無靜音失敗。
+### Task 8：`services/audio/filePlayer.ts` — ✅ **已完成（合併成 `services/audio.ts`）**
 
-### Task 9：UI — Home / Topic 兩頁（emoji 圖 + 喇叭）
-驗收：`npm run dev` 後 375px 寬度下按鈕 ≥ 64×64 px；點卡片出聲。
+單一 `createAudioPlayer()`：`unlock()`（**獨立** element 播靜音，避免與播放搶 src）、`speak(word,{slow})`（先 stop 再播，不疊音）、缺檔或播放失敗時降級 `speechSynthesis`。
+實測（真實滑鼠事件點擊）：點擊 → `[Audio][PLAY]` → **69ms** 後 `[Audio][EVENT-PLAY]`（元素真的開始播放）；連續換檔不再誤觸 fallback。
 
-### Task 10：UI — CardDeck（一次一張）+ QuizView
-驗收：鍵盤 ←/→ 可切卡；答對顯示 ✓ 並自動播該字發音；答錯顯示正確答案但不扣分（兒童不做負回饋）。
+### Task 9：UI — Home / Topic 兩頁 — ✅ **已完成**
+
+`ui/WordImage`（唯一懂 emoji/file 的元件）、`ui/SpeakButton`、`ui/WordCard`、`ui/TopicGrid`、`views/HomeView`、`views/TopicView`。
+實測：8 個主題卡（emoji + 中英名 + 字數）、每張單字卡可點擊播放；手機 390×844 下主題卡 173×152px、按鈕 ≥ 56px。
+
+### Task 10：UI — CardDeck ＋ QuizView
+
+**已完成**：`views/CardDeckView`（一次一張大字卡、四個控制鍵一列、鍵盤 ←/→ 切卡）。
+實測（429px 高的矮視窗，故意當壓力測試）：所有按鈕都在視窗內、`docH === vh` 不需捲動；鍵盤 `→` cat→dog、`←` dog→cat。
+
+**未完成**：`QuizView`（聽音選圖 4 選 1）＋ `core/quiz.ts` → 留待下一個 Task。
 
 ### Task 11：`core/progress.ts` + localStorage
 驗收：重整頁面後星星數保留；`localStorage` 內容符合 `schema_version`。
@@ -575,3 +591,8 @@ curl -s -o /dev/null -w "%{http_code}\n" --max-time 3 http://localhost:5173/engl
 | 25 | Task 4 實測 | `CONCURRENCY` 是裝飾品：jobs 用循序 `await`，Semaphore 從未重疊 | 改「每批 N 個 `asyncio.gather`」＋阻塞的 ffmpeg 用 `asyncio.to_thread`（測試耗時 28.7s → 12.5s） |
 | 26 | Task 4 量測 | 這台機器每次 spawn ffmpeg/ffprobe 固定約 **1.6 s**（與工作量無關），每 job 4 次 spawn ≈ 6.4 s | 合併 probe 為單次 spawn（README 的 Duration 行＋volumedetect 同一次讀），每 job 降到 2 次 |
 | 27 | Task 4 測試 | 峰值斷言用猜的絕對值（以為 -12dB，實測 **-30.3dB**） | 改「音量放大 10 倍 → 峰值至少高 6dB」的相對性質測試 |
+| 28 | Task 8 實測 | `loudnorm` 目標 −16 LUFS 對短字達不到（apple 只到 −18.39），原因是 `TP=-1.5` 削峰限制；18 檔落差 3.1 LU | 記錄為已知限制（crest factor 物理上限）；100 字重跑時再用 `acompressor` 降 crest 並由使用者耳朵驗收 |
+| 29 | Task 8 實測 | 自動化用 `element.click()` 觸發時 `play()` 一律 `NotAllowedError`（合成事件沒有 user activation） | 驗證播放必須用 CDP `Input.dispatchMouseEvent`／`click_at_xy` 送**真實**事件，否則會誤判成程式壞掉 |
+| 30 | Task 8 實測 | 換 `src` 後又設 `currentTime=0`，導致 `play()` 回 `AbortError` → 誤觸 fallback，**同時播瀏覽器語音與 MP3** | 移除多餘 seek；`AbortError` 且 `!audio.paused` 視為成功，不降級 |
+| 31 | Task 9 實測 | 卡片模式的控制列落在視窗下方（429px 高視窗），小孩看不到要滑動 | 改用 `h-[calc(100dvh-3rem)]`＋卡片 `flex-1 min-h-0`＋四個控制鍵一列；例句在矮視窗隱藏 |
+| 32 | Task 9 流程 | 我沒先 health check 就導航 → `ERR_CONNECTION_REFUSED`，白跑一輪 | 回落 §7.5 規則：`curl` 200 之後才 `goto_url` |

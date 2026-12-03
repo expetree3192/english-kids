@@ -1,81 +1,134 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { baseUrl, buildId, debug, dumpLogs, error, info, warn } from './obs/logger';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { buildDeck, nextIndex, topicsWithCounts } from './core/deck';
+import type { Content, Word } from './core/types';
+import { info, warn } from './obs/logger';
+import type { AudioPlayer } from './services/audio';
+import { createAudioPlayer, missingAudioSet } from './services/audio';
+import { loadContent, logLoadFailure } from './services/dataSource';
+import { CardDeckView } from './views/CardDeckView';
+import { HomeView } from './views/HomeView';
+import { TopicView } from './views/TopicView';
+
+type View =
+  | { name: 'home' }
+  | { name: 'topic'; topicId: string }
+  | { name: 'cards'; topicId: string; index: number };
 
 /**
- * Task 1 的骨架驗收頁：不是最終 UI，目的是證明
- * 「Vite dev/build 可用 + React 會渲染 + Tailwind 有作用 + themed log 有訊號」。
- * 真正的畫面在 Task 9/10（Home / Topic / CardDeck / Quiz）取代此檔內容。
+ * 畫面只有三個（home / topic / cards），用 state 當路由。
+ * 刻意不引入 react-router：GitHub Pages 對 SPA 的 404 fallback 不友善，
+ * 而 MVP 也不需要 URL 分享（PLAN §2.3）。
  */
 export default function App(): React.JSX.Element {
-  const [taps, setTaps] = useState(0);
-  const [lastLine, setLastLine] = useState('—');
-  const mountCount = useRef(0);
+  const [content, setContent] = useState<Content | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [view, setView] = useState<View>({ name: 'home' });
+  const playerRef = useRef<AudioPlayer | null>(null);
 
   useEffect(() => {
-    mountCount.current += 1;
-    info('UI', 'MOUNT', 'App mounted', { mountCount: mountCount.current });
+    const controller = new AbortController();
+    info('UI', 'MOUNT', 'App mounted');
+
+    loadContent(controller.signal)
+      .then((loaded) => {
+        setContent(loaded);
+        playerRef.current = createAudioPlayer(missingAudioSet(loaded.manifest.audio.missing));
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        setLoadError(logLoadFailure(err));
+      });
+
     return () => {
-      info('UI', 'UNMOUNT', 'App unmounted', { mountCount: mountCount.current });
+      controller.abort();
+      playerRef.current?.dispose();
+      playerRef.current = null;
+      info('UI', 'UNMOUNT', 'App unmounted');
     };
   }, []);
 
   useEffect(() => {
-    debug('UI', 'STATE', 'taps changed', { taps });
-  }, [taps]);
+    info('UI', 'NAV', 'view changed', {
+      view: view.name,
+      ...('topicId' in view ? { topicId: view.topicId } : {}),
+    });
+  }, [view]);
 
-  const emitAllLevels = useCallback((): void => {
-    debug('UI', 'PROBE-DEBUG', 'debug level probe', { taps });
-    info('UI', 'PROBE-INFO', 'info level probe', { taps });
-    warn('UI', 'PROBE-WARN', 'warn level probe', { taps });
-    error('UI', 'PROBE-ERROR', 'error level probe (刻意觸發，用來驗證擷取管線)', { taps });
+  const speak = useCallback((word: Word, slow: boolean): void => {
+    const player = playerRef.current;
+    if (!player) {
+      warn('Audio', 'NOT-READY', '播放器尚未初始化，忽略這次點擊', { id: word.id });
+      return;
+    }
+    // 必須在 click 的同步呼叫堆疊裡 unlock（iOS/Android 的自動播放限制）
+    player.unlock();
+    void player.speak(word, { slow });
+  }, []);
 
-    const lines = dumpLogs();
-    setLastLine(lines[lines.length - 1] ?? '(empty)');
-    setTaps((prev) => prev + 1);
-  }, [taps]);
+  const topics = useMemo(
+    () => (content ? topicsWithCounts(content.topics, content.words) : []),
+    [content],
+  );
+
+  const activeTopicId = view.name === 'home' ? null : view.topicId;
+  const deck = useMemo(
+    () => (content && activeTopicId ? buildDeck(content.words, activeTopicId) : []),
+    [content, activeTopicId],
+  );
+
+  if (loadError) {
+    return (
+      <main className="mx-auto max-w-xl p-6">
+        <h1 className="text-xl font-bold text-red-600">內容載入失敗</h1>
+        <p className="mt-2 break-all text-sm text-slate-600">{loadError}</p>
+        <p className="mt-4 text-xs text-slate-400">
+          請確認 public/data/*.json 存在（執行 <code>npm run data</code>），並查看 Console 的{' '}
+          <code>[Data][LOAD-FAIL]</code> 記錄。
+        </p>
+      </main>
+    );
+  }
+
+  if (!content) {
+    return (
+      <main className="flex min-h-dvh items-center justify-center p-6">
+        <p className="animate-pulse text-lg text-amber-600">載入中…</p>
+      </main>
+    );
+  }
 
   return (
-    <main className="min-h-dvh bg-amber-50 px-5 py-8 text-slate-800">
-      <div className="mx-auto w-full max-w-xl space-y-6">
-        <header className="space-y-1">
-          <h1 className="text-3xl font-extrabold tracking-tight text-amber-700">
-            英文單字圖卡
-          </h1>
-          <p className="text-base text-slate-500">Kids English — Task 1 骨架驗收頁</p>
-        </header>
+    <main className="min-h-dvh bg-amber-50 px-4 py-6 text-slate-800">
+      <div className="mx-auto w-full max-w-xl">
+        {view.name === 'home' ? (
+          <HomeView
+            topics={topics}
+            wordCount={content.words.length}
+            onSelect={(topicId) => setView({ name: 'topic', topicId })}
+          />
+        ) : null}
 
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-200">
-          <h2 className="mb-2 text-lg font-bold">渲染與樣式</h2>
-          <p className="text-base leading-relaxed">
-            看到這張卡片＝Vite 已啟動、React 已掛載、Tailwind 已生效。
-          </p>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-            <dt className="text-slate-500">BASE_URL</dt>
-            <dd className="font-mono break-all">{baseUrl()}</dd>
-            <dt className="text-slate-500">BUILD_ID</dt>
-            <dd className="font-mono break-all">{buildId()}</dd>
-          </dl>
-        </section>
+        {view.name === 'topic' ? (
+          <TopicView
+            topic={topics.find((t) => t.id === view.topicId)}
+            words={deck}
+            onSpeak={speak}
+            onExit={() => setView({ name: 'home' })}
+            onEnterCards={() => setView({ name: 'cards', topicId: view.topicId, index: 0 })}
+          />
+        ) : null}
 
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-amber-200">
-          <h2 className="mb-2 text-lg font-bold">Themed debug log 探針</h2>
-          <p className="mb-3 text-base leading-relaxed">
-            按一次會寫入 DEBUG / INFO / WARN / ERROR 四行，證明 log 管線可被擷取。
-          </p>
-          <button
-            type="button"
-            onClick={emitAllLevels}
-            className="min-h-14 w-full rounded-2xl bg-amber-500 px-6 text-lg font-bold text-white active:bg-amber-600"
-          >
-            寫入 4 個等級的 log（已按 {taps} 次）
-          </button>
-          <p className="mt-3 font-mono text-xs break-all text-slate-500">最後一行：{lastLine}</p>
-        </section>
-
-        <section className="rounded-3xl bg-amber-100 p-5 text-sm leading-relaxed text-amber-900">
-          <strong>已知現象：</strong>開發模式下 React StrictMode 會讓元件掛載兩次，
-          所以 log 會看到 <code>MOUNT → UNMOUNT → MOUNT</code>，這是正常的，正式 build 不會。
-        </section>
+        {view.name === 'cards' ? (
+          <CardDeckView
+            words={deck}
+            index={view.index}
+            onNavigate={(next) =>
+              setView({ name: 'cards', topicId: view.topicId, index: nextIndex(next, deck.length, 0) })
+            }
+            onSpeak={speak}
+            onExit={() => setView({ name: 'topic', topicId: view.topicId })}
+          />
+        ) : null}
       </div>
     </main>
   );
