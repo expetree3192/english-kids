@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:d9107caf2403b46052e9c5793ff4b529e2c50828e4023d1a753cd76c43a16ec1",
+  "content_hash": "sha256:6c9b06a73a95533abe4562e5d27822ec680b12630ccf421a9053defe2a46dfc2",
   "schema_version": 1,
   "words": [
     {
@@ -5461,6 +5461,741 @@
       "topic": "jobs",
       "word": "writer",
       "zh": "作家"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/excuse_me.mp3",
+        "slow": "audio/words/excuse_me.slow.mp3"
+      },
+      "example": {
+        "en": "Excuse me.",
+        "zh": "不好意思。"
+      },
+      "id": "excuse_me",
+      "image": {
+        "type": "emoji",
+        "value": "🙇"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "excuse me",
+      "zh": "不好意思"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/good_afternoon.mp3",
+        "slow": "audio/words/good_afternoon.slow.mp3"
+      },
+      "example": {
+        "en": "Good afternoon!",
+        "zh": "午安！"
+      },
+      "id": "good_afternoon",
+      "image": {
+        "type": "emoji",
+        "value": "🌤️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "good afternoon",
+      "zh": "午安"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/good_evening.mp3",
+        "slow": "audio/words/good_evening.slow.mp3"
+      },
+      "example": {
+        "en": "Good evening!",
+        "zh": "傍晚好！"
+      },
+      "id": "good_evening",
+      "image": {
+        "type": "emoji",
+        "value": "🌆"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "good evening",
+      "zh": "傍晚好"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/good_morning.mp3",
+        "slow": "audio/words/good_morning.slow.mp3"
+      },
+      "example": {
+        "en": "Good morning!",
+        "zh": "早安！"
+      },
+      "id": "good_morning",
+      "image": {
+        "type": "emoji",
+        "value": "🌞"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "good morning",
+      "zh": "早安"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/good_night.mp3",
+        "slow": "audio/words/good_night.slow.mp3"
+      },
+      "example": {
+        "en": "Good night!",
+        "zh": "晚安！"
+      },
+      "id": "good_night",
+      "image": {
+        "type": "emoji",
+        "value": "🌙"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "good night",
+      "zh": "晚安"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/goodbye.mp3",
+        "slow": "audio/words/goodbye.slow.mp3"
+      },
+      "example": {
+        "en": "Goodbye!",
+        "zh": "再見！"
+      },
+      "id": "goodbye",
+      "image": {
+        "type": "emoji",
+        "value": "🙋"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "goodbye",
+      "zh": "再見"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/happy_birthday.mp3",
+        "slow": "audio/words/happy_birthday.slow.mp3"
+      },
+      "example": {
+        "en": "Happy birthday!",
+        "zh": "生日快樂！"
+      },
+      "id": "happy_birthday",
+      "image": {
+        "type": "emoji",
+        "value": "🎂"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "happy birthday",
+      "zh": "生日快樂"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/hello.mp3",
+        "slow": "audio/words/hello.slow.mp3"
+      },
+      "example": {
+        "en": "Hello!",
+        "zh": "你好！"
+      },
+      "id": "hello",
+      "image": {
+        "type": "emoji",
+        "value": "👋"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "hello",
+      "zh": "你好"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/hi.mp3",
+        "slow": "audio/words/hi.slow.mp3"
+      },
+      "example": {
+        "en": "Hi, I am Amy.",
+        "zh": "嗨，我是 Amy。"
+      },
+      "id": "hi",
+      "image": {
+        "type": "emoji",
+        "value": "🙌"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "hi",
+      "zh": "嗨"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/how_are_you.mp3",
+        "slow": "audio/words/how_are_you.slow.mp3"
+      },
+      "example": {
+        "en": "How are you?",
+        "zh": "你好嗎？"
+      },
+      "id": "how_are_you",
+      "image": {
+        "type": "emoji",
+        "value": "❓"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "how are you",
+      "zh": "你好嗎"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/i_am_fine.mp3",
+        "slow": "audio/words/i_am_fine.slow.mp3"
+      },
+      "example": {
+        "en": "I am fine, thank you.",
+        "zh": "我很好，謝謝。"
+      },
+      "id": "i_am_fine",
+      "image": {
+        "type": "emoji",
+        "value": "😊"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "I am fine",
+      "zh": "我很好"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/nice_to_meet_you.mp3",
+        "slow": "audio/words/nice_to_meet_you.slow.mp3"
+      },
+      "example": {
+        "en": "Nice to meet you.",
+        "zh": "很高興認識你。"
+      },
+      "id": "nice_to_meet_you",
+      "image": {
+        "type": "emoji",
+        "value": "🤝"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "nice to meet you",
+      "zh": "很高興認識你"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/please.mp3",
+        "slow": "audio/words/please.slow.mp3"
+      },
+      "example": {
+        "en": "Please help me.",
+        "zh": "請幫我。"
+      },
+      "id": "please",
+      "image": {
+        "type": "emoji",
+        "value": "🥺"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "please",
+      "zh": "請"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/see_you_later.mp3",
+        "slow": "audio/words/see_you_later.slow.mp3"
+      },
+      "example": {
+        "en": "See you later!",
+        "zh": "待會見！"
+      },
+      "id": "see_you_later",
+      "image": {
+        "type": "emoji",
+        "value": "✌️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "see you later",
+      "zh": "待會見"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/sorry.mp3",
+        "slow": "audio/words/sorry.slow.mp3"
+      },
+      "example": {
+        "en": "I am sorry.",
+        "zh": "對不起。"
+      },
+      "id": "sorry",
+      "image": {
+        "type": "emoji",
+        "value": "😔"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "sorry",
+      "zh": "對不起"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/thank_you.mp3",
+        "slow": "audio/words/thank_you.slow.mp3"
+      },
+      "example": {
+        "en": "Thank you.",
+        "zh": "謝謝。"
+      },
+      "id": "thank_you",
+      "image": {
+        "type": "emoji",
+        "value": "🙏"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "thank you",
+      "zh": "謝謝"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/welcome.mp3",
+        "slow": "audio/words/welcome.slow.mp3"
+      },
+      "example": {
+        "en": "Welcome!",
+        "zh": "歡迎！"
+      },
+      "id": "welcome",
+      "image": {
+        "type": "emoji",
+        "value": "🤗"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "greetings",
+      "word": "welcome",
+      "zh": "歡迎"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/any_questions.mp3",
+        "slow": "audio/words/any_questions.slow.mp3"
+      },
+      "example": {
+        "en": "Any questions?",
+        "zh": "有問題嗎？"
+      },
+      "id": "any_questions",
+      "image": {
+        "type": "emoji",
+        "value": "❓"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "any questions",
+      "zh": "有問題嗎"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/be_quiet.mp3",
+        "slow": "audio/words/be_quiet.slow.mp3"
+      },
+      "example": {
+        "en": "Be quiet, please.",
+        "zh": "請安靜。"
+      },
+      "id": "be_quiet",
+      "image": {
+        "type": "emoji",
+        "value": "🤫"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "be quiet",
+      "zh": "安靜"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/close_your_book.mp3",
+        "slow": "audio/words/close_your_book.slow.mp3"
+      },
+      "example": {
+        "en": "Close your book.",
+        "zh": "闔上你的書。"
+      },
+      "id": "close_your_book",
+      "image": {
+        "type": "emoji",
+        "value": "📕"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "close your book",
+      "zh": "闔上書本"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/come_here.mp3",
+        "slow": "audio/words/come_here.slow.mp3"
+      },
+      "example": {
+        "en": "Come here, please.",
+        "zh": "請過來。"
+      },
+      "id": "come_here",
+      "image": {
+        "type": "emoji",
+        "value": "🚶"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "come here",
+      "zh": "過來"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/good_job.mp3",
+        "slow": "audio/words/good_job.slow.mp3"
+      },
+      "example": {
+        "en": "Good job!",
+        "zh": "做得好！"
+      },
+      "id": "good_job",
+      "image": {
+        "type": "emoji",
+        "value": "👍"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "good job",
+      "zh": "做得好"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/i_dont_know.mp3",
+        "slow": "audio/words/i_dont_know.slow.mp3"
+      },
+      "example": {
+        "en": "I don't know.",
+        "zh": "我不知道。"
+      },
+      "id": "i_dont_know",
+      "image": {
+        "type": "emoji",
+        "value": "🤷"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "I don't know",
+      "zh": "我不知道"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/line_up.mp3",
+        "slow": "audio/words/line_up.slow.mp3"
+      },
+      "example": {
+        "en": "Line up here.",
+        "zh": "在這裡排隊。"
+      },
+      "id": "line_up",
+      "image": {
+        "type": "emoji",
+        "value": "🧑‍🤝‍🧑"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "line up",
+      "zh": "排隊"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/listen_carefully.mp3",
+        "slow": "audio/words/listen_carefully.slow.mp3"
+      },
+      "example": {
+        "en": "Listen carefully.",
+        "zh": "仔細聽。"
+      },
+      "id": "listen_carefully",
+      "image": {
+        "type": "emoji",
+        "value": "👂"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "listen carefully",
+      "zh": "仔細聽"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/look_at_the_board.mp3",
+        "slow": "audio/words/look_at_the_board.slow.mp3"
+      },
+      "example": {
+        "en": "Look at the board.",
+        "zh": "看黑板。"
+      },
+      "id": "look_at_the_board",
+      "image": {
+        "type": "emoji",
+        "value": "🖼️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "look at the board",
+      "zh": "看黑板"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/may_i_go_to_the_toilet.mp3",
+        "slow": "audio/words/may_i_go_to_the_toilet.slow.mp3"
+      },
+      "example": {
+        "en": "May I go to the toilet?",
+        "zh": "我可以上廁所嗎？"
+      },
+      "id": "may_i_go_to_the_toilet",
+      "image": {
+        "type": "emoji",
+        "value": "🚽"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "may I go to the toilet",
+      "zh": "我可以上廁所嗎"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/open_your_book.mp3",
+        "slow": "audio/words/open_your_book.slow.mp3"
+      },
+      "example": {
+        "en": "Open your book.",
+        "zh": "打開你的書。"
+      },
+      "id": "open_your_book",
+      "image": {
+        "type": "emoji",
+        "value": "📖"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "open your book",
+      "zh": "打開書本"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/put_away.mp3",
+        "slow": "audio/words/put_away.slow.mp3"
+      },
+      "example": {
+        "en": "Put away your things.",
+        "zh": "把東西收起來。"
+      },
+      "id": "put_away",
+      "image": {
+        "type": "emoji",
+        "value": "🗄️"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "put away",
+      "zh": "收起來"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/raise_your_hand.mp3",
+        "slow": "audio/words/raise_your_hand.slow.mp3"
+      },
+      "example": {
+        "en": "Raise your hand.",
+        "zh": "舉手。"
+      },
+      "id": "raise_your_hand",
+      "image": {
+        "type": "emoji",
+        "value": "✋"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "raise your hand",
+      "zh": "舉手"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/repeat_after_me.mp3",
+        "slow": "audio/words/repeat_after_me.slow.mp3"
+      },
+      "example": {
+        "en": "Repeat after me.",
+        "zh": "跟我唸。"
+      },
+      "id": "repeat_after_me",
+      "image": {
+        "type": "emoji",
+        "value": "🔁"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "repeat after me",
+      "zh": "跟我唸"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/sit_down.mp3",
+        "slow": "audio/words/sit_down.slow.mp3"
+      },
+      "example": {
+        "en": "Sit down.",
+        "zh": "坐下。"
+      },
+      "id": "sit_down",
+      "image": {
+        "type": "emoji",
+        "value": "🪑"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "sit down",
+      "zh": "坐下"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/stand_up.mp3",
+        "slow": "audio/words/stand_up.slow.mp3"
+      },
+      "example": {
+        "en": "Stand up.",
+        "zh": "站起來。"
+      },
+      "id": "stand_up",
+      "image": {
+        "type": "emoji",
+        "value": "🧍"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "stand up",
+      "zh": "站起來"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/take_out_your_book.mp3",
+        "slow": "audio/words/take_out_your_book.slow.mp3"
+      },
+      "example": {
+        "en": "Take out your book.",
+        "zh": "拿出你的書。"
+      },
+      "id": "take_out_your_book",
+      "image": {
+        "type": "emoji",
+        "value": "📚"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "take out your book",
+      "zh": "拿出書本"
+    },
+    {
+      "audio": {
+        "normal": "audio/words/time_is_up.mp3",
+        "slow": "audio/words/time_is_up.slow.mp3"
+      },
+      "example": {
+        "en": "Time is up.",
+        "zh": "時間到。"
+      },
+      "id": "time_is_up",
+      "image": {
+        "type": "emoji",
+        "value": "⏳"
+      },
+      "ipa": null,
+      "level": 1,
+      "pos": "phrase",
+      "topic": "classroom",
+      "word": "time is up",
+      "zh": "時間到"
     }
   ]
 }

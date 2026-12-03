@@ -42,7 +42,7 @@ npm run add -- --topic time --manual-file phrases.tsv --audio
 
 | 指令 | 腳本 | 做什麼 |
 |---|---|---|
-| `npm run add` | `add_words.py` | 英文 → 完整一列（id/詞性/釋義/難度/emoji/例句），寫進 `data/words.xlsx` |
+| `npm run add` | `add_words.py` | 英文 → 完整一列（id/詞性/釋義/難度/emoji/例句）；也能建主題（`--create-topic`）與匯入片語（`--manual-file`） |
 | `npm run dict` | `ecdict.py` | 查 ECDICT：音標、詞頻、所有義項（判斷義項時用） |
 | `npm run data` | `build_data.py` | xlsx → `public/data/*.json`（含契約與跨列驗證） |
 | `npm run audio` | `gen_audio.py` | 產生 MP3（正常 + 慢速）；`--ids` 只處理指定字 |
@@ -75,10 +75,20 @@ npm run add -- --topic time --manual-file phrases.tsv --audio
   新加字請用 `--ids`，只處理那幾個字（20 個 job，約 1 分鐘）。
 - **同字不得兩義**：`orange` 只能出現在一個主題（發音相同會讓聽音選圖無解）。build 會擋。
 
-## 加新主題
+## 加新主題（一行指令，不必開 Excel）
 
 ```bash
-# 1. 手動加一列到 data/topics.xlsx：id, name_en, name_zh, emoji, order
-# 2. 在 add_words.py 的 TOPIC_HINTS / TEMPLATES 各加一項（沒有也能跑，會用預設樣板）
-# 3. 照上面的「加一批新字」流程
+npm run add -- --topic classroom \
+  --create-topic "classroom,Classroom English,教室用語,🏫,16" \
+  --manual-file data/inbox/classroom.tsv --audio
 ```
+
+`--create-topic` 格式是 **`id,name_en,name_zh,emoji,order`**，五欄都要寫。
+**id 必須明寫**：先前用 `name_en` 推導，`Classroom English` 推出 `classroom_english`，
+跟 `--topic classroom` 不一致就直接失敗。
+
+自動判斷（`TOPIC_HINTS` / `TEMPLATES`）只適用「字典查得到的單字」；
+片語主題走 `--manual-file`，不需要另外註冊。
+
+現成的片語語料放在 `data/inbox/`（`greetings.tsv` 17 句、`classroom.tsv` 18 句），
+改完直接重跑上面那行就會 upsert 進 xlsx。

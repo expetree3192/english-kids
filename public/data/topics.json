@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:d9107caf2403b46052e9c5793ff4b529e2c50828e4023d1a753cd76c43a16ec1",
+  "content_hash": "sha256:6c9b06a73a95533abe4562e5d27822ec680b12630ccf421a9053defe2a46dfc2",
   "schema_version": 1,
   "topics": [
     {
@@ -113,6 +113,22 @@
       "name_zh": "職業",
       "order": 14,
       "word_count": 12
+    },
+    {
+      "emoji": "👋",
+      "id": "greetings",
+      "name_en": "Greetings",
+      "name_zh": "打招呼",
+      "order": 15,
+      "word_count": 17
+    },
+    {
+      "emoji": "🏫",
+      "id": "classroom",
+      "name_en": "Classroom English",
+      "name_zh": "教室用語",
+      "order": 16,
+      "word_count": 18
     }
   ]
 }

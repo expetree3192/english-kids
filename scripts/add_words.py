@@ -318,6 +318,60 @@ def read_topics() -> list[dict[str, Any]]:
     return cast("list[dict[str, Any]]", [dict(zip(header, r)) for r in rows[1:] if r and r[0]])
 
 
+TOPIC_COLUMNS = ("id", "name_en", "name_zh", "emoji", "order")
+
+
+def write_topics(rows: Sequence[dict[str, Any]]) -> None:
+    workbook = Workbook()
+    sheet = workbook.active
+    if sheet is None:
+        raise RuntimeError("openpyxl 沒有建立預設工作表")
+    sheet.title = "topics"
+    sheet.append(list(TOPIC_COLUMNS))
+    for cell in sheet[1]:
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill("solid", fgColor="FFF3C4")
+    for row in sorted(rows, key=lambda item: int(item["order"])):
+        sheet.append([row[column] for column in TOPIC_COLUMNS])
+    for index, width in enumerate([14, 18, 16, 8, 8], start=1):
+        letter = sheet.cell(row=1, column=index).column_letter
+        sheet.column_dimensions[letter].width = width
+    sheet.freeze_panes = "A2"
+    workbook.save(DATA / "topics.xlsx")
+
+
+def parse_create_topic(spec: str) -> tuple[dict[str, Any] | None, list[str]]:
+    """`--create-topic "classroom,Classroom English,教室用語,🏫,16"` → 一列 topics。
+
+    **id 一定要明寫**：先前用 name_en 推導，`Classroom English` → `classroom_english`，
+    和 `--topic classroom` 對不起來就直接失敗（實測踩過）。
+    """
+    parts = [part.strip() for part in spec.split(",")]
+    if len(parts) != 5:
+        return None, [
+            "--create-topic 需要 5 欄（id,name_en,name_zh,emoji,order），"
+            f"收到 {len(parts)} 欄：{spec}"
+        ]
+    topic_id, name_en, name_zh, emoji, order_text = parts
+    if not topic_id or not name_en or not name_zh or not emoji:
+        return None, [f"--create-topic 有空欄位：{spec}"]
+    if slugify(topic_id) != topic_id:
+        return None, [f"主題 id 只能用 a-z0-9_：{topic_id}"]
+    try:
+        order = int(order_text)
+    except ValueError:
+        return None, [f"--create-topic 的 order 不是整數：{order_text}"]
+    if order < 1:
+        return None, [f"--create-topic 的 order 必須 >= 1：{order}"]
+    return {
+        "id": topic_id,
+        "name_en": name_en,
+        "name_zh": name_zh,
+        "emoji": emoji,
+        "order": order,
+    }, []
+
+
 def write_words(rows: Sequence[dict[str, Any]]) -> None:
     workbook = Workbook()
     sheet = workbook.active
@@ -437,6 +491,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--level", type=int, help="強制難度 1–3（預設依詞頻自動判斷）")
     parser.add_argument("--emoji", help="強制 emoji（覆蓋 emoji_map）")
     parser.add_argument("--manual-file", help="手動 TSV：word<TAB>zh<TAB>emoji[<TAB>例句英[<TAB>例句中]]（片語用）")
+    parser.add_argument("--create-topic", help='同時建立主題："id,name_en,name_zh,emoji,order"，例："classroom,Classroom English,教室用語,🏫,16"')
     parser.add_argument("--dry-run", action="store_true", help="只印結果，不寫檔")
     parser.add_argument("--audio", action="store_true", help="寫入後立即產生音檔並重建 JSON")
     args = parser.parse_args(list(argv) if argv is not None else None)
@@ -451,7 +506,24 @@ def main(argv: Iterable[str] | None = None) -> int:
     if not words and not manual_rows:
         parser.error("請用 --words / --file（自動）或 --manual-file（手動）指定內容")
 
-    topics = {str(row["id"]) for row in read_topics()}
+    topic_rows = read_topics()
+    topics = {str(row["id"]) for row in topic_rows}
+    new_topic: dict[str, Any] | None = None
+    if args.create_topic:
+        new_topic, topic_issues = parse_create_topic(args.create_topic)
+        if new_topic is None:
+            for issue in topic_issues:
+                log("FAIL", issue)
+            return 1
+        if new_topic["id"] != args.topic:
+            log("FAIL", "主題 id 與 --create-topic 不一致",
+                topic=args.topic, create_topic=new_topic["id"])
+            return 1
+        if new_topic["id"] in topics:
+            log("FAIL", f"主題已存在，請直接指定 --topic {args.topic} 而不要 --create-topic")
+            return 1
+        topics.add(str(new_topic["id"]))
+        log("TOPIC", "將建立新主題", **new_topic)
     if args.topic not in topics:
         log("FAIL", f"主題不存在：{args.topic}（現有：{sorted(topics)}）")
         return 1
@@ -516,6 +588,10 @@ def main(argv: Iterable[str] | None = None) -> int:
         print()
         print("（未寫入檔案）" if args.dry_run or issues else "（沒有可寫入的資料）")
         return 0 if not issues else 1
+
+    if new_topic is not None:
+        write_topics(list(topic_rows) + [new_topic])
+        log("WRITE", "已寫入 topics.xlsx", added=1, total=len(topic_rows) + 1)
 
     write_words(existing + rows)
     log("WRITE", "已寫入 words.xlsx", added=len(rows), total=len(existing) + len(rows))

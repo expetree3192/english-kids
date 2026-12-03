@@ -1,16 +1,16 @@
 {
   "audio": {
-    "expected": 520,
+    "expected": 590,
     "missing": [],
-    "present": 520
+    "present": 590
   },
-  "content_hash": "sha256:d9107caf2403b46052e9c5793ff4b529e2c50828e4023d1a753cd76c43a16ec1",
+  "content_hash": "sha256:6c9b06a73a95533abe4562e5d27822ec680b12630ccf421a9053defe2a46dfc2",
   "counts": {
-    "topics": 14,
-    "words": 260
+    "topics": 16,
+    "words": 295
   },
   "images": {
-    "emoji": 260,
+    "emoji": 295,
     "file": 0
   },
   "schema_version": 1

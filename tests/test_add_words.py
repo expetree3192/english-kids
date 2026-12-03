@@ -272,6 +272,45 @@ def test_build_row_respects_level_override() -> None:
     assert row is not None and row["level"] == 3
 
 
+# ── 建立主題
+
+def test_parse_create_topic_accepts_explicit_id() -> None:
+    row, issues = add_words.parse_create_topic("classroom,Classroom English,教室用語,🏫,16")
+    assert issues == []
+    assert row == {"id": "classroom", "name_en": "Classroom English",
+                   "name_zh": "教室用語", "emoji": "🏫", "order": 16}
+
+
+def test_parse_create_topic_requires_five_fields() -> None:
+    row, issues = add_words.parse_create_topic("Greetings,打招呼,👋,15")
+    assert row is None
+    assert "5 欄" in issues[0]
+
+
+def test_parse_create_topic_rejects_non_integer_order() -> None:
+    row, issues = add_words.parse_create_topic("x,Xy,中文,🙂,abc")
+    assert row is None
+    assert "order" in issues[0]
+
+
+def test_parse_create_topic_rejects_zero_order() -> None:
+    row, issues = add_words.parse_create_topic("x,Xy,中文,🙂,0")
+    assert row is None
+    assert ">= 1" in issues[0]
+
+
+def test_parse_create_topic_rejects_unsafe_id() -> None:
+    row, issues = add_words.parse_create_topic("Class Room,Xy,中文,🙂,5")
+    assert row is None
+    assert "a-z0-9_" in issues[0]
+
+
+def test_parse_create_topic_rejects_blank_field() -> None:
+    row, issues = add_words.parse_create_topic("x,,中文,🙂,5")
+    assert row is None
+    assert "空欄位" in issues[0]
+
+
 # ── 手動輸入（片語用）
 
 def test_manual_row_requires_word_zh_emoji() -> None:
