@@ -204,10 +204,11 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit, onRecor
       </div>
 
       {/*
-        回饋區固定 min-h：未作答的提示是一行、作答後是兩行，沒有保留高度的話
-        作答瞬間上面的格子會跳一下。內容不同、高度固定，版面才穩。
+        回饋區保留 88px（min-h-[5.5rem]）：實測最長的答案（May I go to the toilet? 的
+        單字＋音標＋中文折成 2 行）需要 85px；留 88px 可以讓 296 個字全部都不推擠版面。
+        用 min-h 而不是 h，未來出現更長的內容會自己長高，不會被切掉。
       */}
-      <div className="flex min-h-16 shrink-0 flex-col justify-center">
+      <div className="flex min-h-[5.5rem] shrink-0 flex-col justify-center">
         {answered ? (
           <div className="space-y-1">
             <p className={`text-center text-lg font-bold ${pickedCorrect ? 'text-emerald-600' : 'text-slate-700'}`}>
