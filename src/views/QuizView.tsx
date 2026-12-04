@@ -147,14 +147,6 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit, onRecor
         </span>
       </div>
 
-      <SpeakButton
-        emoji="🔊"
-        label="聽一次"
-        onClick={() => speakQuestion(question)}
-        className="w-full"
-        ariaLabel="再聽一次題目"
-      />
-
       <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-2">
         {question.choices.map((choice, position) => {
           const isAnswer = choice.id === question.answer.id;
@@ -211,9 +203,13 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit, onRecor
         })}
       </div>
 
-      <div className="shrink-0">
+      {/*
+        回饋區固定 min-h：未作答的提示是一行、作答後是兩行，沒有保留高度的話
+        作答瞬間上面的格子會跳一下。內容不同、高度固定，版面才穩。
+      */}
+      <div className="flex min-h-16 shrink-0 flex-col justify-center">
         {answered ? (
-          <div className="space-y-2">
+          <div className="space-y-1">
             <p className={`text-center text-lg font-bold ${pickedCorrect ? 'text-emerald-600' : 'text-slate-700'}`}>
               {pickedCorrect ? '✓ 答對了！' : '正確答案是：'}
             </p>
@@ -225,25 +221,44 @@ export function QuizView({ pool, distractorTopic, seed, onSpeak, onExit, onRecor
               ) : null}
               <span className="text-base text-slate-500">{question.answer.zh}</span>
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                if (index + 1 >= total) {
-                  setFinished(true);
-                  info('UI', 'QUIZ-FINISH', '測驗結束', { correct: correctCount, total });
-                } else {
-                  setIndex(index + 1);
-                  setPicked(null);
-                }
-              }}
-              className="min-h-14 w-full rounded-2xl bg-amber-500 px-6 text-lg font-bold text-white active:bg-amber-600"
-            >
-              {index + 1 >= total ? '看結果' : '下一題'}
-            </button>
           </div>
         ) : (
-          <p className="py-4 text-center text-sm text-slate-400">先按「聽一次」，再選出你聽到的圖片</p>
+          <p className="text-center text-sm text-slate-400">先按「聽一次」，再選出你聽到的圖片</p>
         )}
+      </div>
+
+      {/*
+        「聽一次」與「下一題」同一列、放在圖片下方。
+        未作答時「下一題」用 invisible（不是不渲染）：保留寬度 → 作答時按鈕不會位移，
+        也避免小孩看到一顆不能按的灰按鈕。
+      */}
+      <div className="grid shrink-0 grid-cols-2 gap-2">
+        <SpeakButton
+          emoji="🔊"
+          label="聽一次"
+          onClick={() => speakQuestion(question)}
+          className="w-full"
+          ariaLabel="再聽一次題目"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            if (index + 1 >= total) {
+              setFinished(true);
+              info('UI', 'QUIZ-FINISH', '測驗結束', { correct: correctCount, total });
+            } else {
+              setIndex(index + 1);
+              setPicked(null);
+            }
+          }}
+          disabled={!answered}
+          aria-hidden={!answered}
+          className={`min-h-14 w-full rounded-2xl bg-amber-500 px-6 text-lg font-bold text-white active:bg-amber-600 ${
+            answered ? '' : 'invisible'
+          }`}
+        >
+          {index + 1 >= total ? '看結果' : '下一題'}
+        </button>
       </div>
     </section>
   );

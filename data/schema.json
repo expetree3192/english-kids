@@ -80,8 +80,8 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 40,
-          "pattern": "^[A-Za-z][A-Za-z '\\-]*$",
-          "description": "只允許英文字母、空白、單引號、連字號（片語如 ice cream 可以）。"
+          "pattern": "^[A-Za-z][A-Za-z '\\-?]*$",
+          "description": "只允許英文字母、空白、單引號、連字號、問號（片語如 ice cream、問句如 How are you? 可以）。"
         },
         "pos": {
           "type": "string",

@@ -1,5 +1,5 @@
 {
-  "content_hash": "sha256:56911a74dc496bbcb6e6cf71ab86c82a032c0949dd408305d5b4b0333975d947",
+  "content_hash": "sha256:98e5323cbd7d62f6dde531ae5755a88be8025c48cc241e3942a9b35d659f6dfb",
   "schema_version": 2,
   "words": [
     {
@@ -6223,7 +6223,7 @@
       },
       "id": "how_are_you",
       "image": {
-        "alt": "How are you",
+        "alt": "How are you?",
         "src": "images/how_are_you.svg",
         "type": "file"
       },
@@ -6232,7 +6232,7 @@
       "note": "手動輸入（未經字典規則）；圖：Twemoji 2753；音標：取第一種讀音（are×2）",
       "pos": "phrase",
       "topic": "greetings",
-      "word": "How are you",
+      "word": "How are you?",
       "zh": "你好嗎"
     },
     {
@@ -6407,7 +6407,7 @@
       },
       "id": "any_questions",
       "image": {
-        "alt": "Any questions",
+        "alt": "Any questions?",
         "src": "images/any_questions.svg",
         "type": "file"
       },
@@ -6416,7 +6416,7 @@
       "note": "手動輸入（未經字典規則）；圖：Twemoji 2753",
       "pos": "phrase",
       "topic": "classroom",
-      "word": "Any questions",
+      "word": "Any questions?",
       "zh": "有問題嗎"
     },
     {
@@ -6614,7 +6614,7 @@
       },
       "id": "may_i_go_to_the_toilet",
       "image": {
-        "alt": "May I go to the toilet",
+        "alt": "May I go to the toilet?",
         "src": "images/may_i_go_to_the_toilet.svg",
         "type": "file"
       },
@@ -6623,7 +6623,7 @@
       "note": "手動輸入（未經字典規則）；圖：Twemoji 1f6bd；音標：取第一種讀音（to×3, the×3）",
       "pos": "phrase",
       "topic": "classroom",
-      "word": "May I go to the toilet",
+      "word": "May I go to the toilet?",
       "zh": "我可以上廁所嗎"
     },
     {

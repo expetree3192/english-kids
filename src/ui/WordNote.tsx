@@ -36,7 +36,7 @@ export function WordNote({ note, align = 'left' }: Props): React.JSX.Element | n
     // text-sm（14px）而不是 text-xs：家長多半在手機上看，12px 太吃力
     <details className={`w-full text-sm text-slate-600 ${align === 'center' ? 'text-center' : ''}`}>
       <summary className="cursor-pointer list-none select-none py-1 text-slate-600 marker:content-none">
-        ℹ️ 家長參考
+        ℹ️ 其他參考
       </summary>
       <ul className={`mt-1 space-y-0.5 ${align === 'center' ? 'inline-block text-left' : ''}`}>
         {lines.map((line, index) => (

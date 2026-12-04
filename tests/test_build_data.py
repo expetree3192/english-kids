@@ -421,6 +421,18 @@ def test_word_note_is_written_to_payload(tmp_path: Path) -> None:
     assert apple["note"] is None, "沒有 note 的列要給 null，不是空字串"
 
 
+def test_question_mark_is_allowed_in_word(tmp_path: Path) -> None:
+    """問句片語（How are you? / Any questions?）要能進資料 —— schema 的 word pattern 必須允許 ?。"""
+    words = (
+        "id,word,pos,zh,topic,level,image_type,image_value,example_en,example_zh,ipa,note\n"
+        "how_are_you,How are you?,phrase,你好嗎,animals,1,emoji,🙂,How are you?,你好嗎？,/haʊ ɑːr juː/,\n"
+    )
+    root = make_project(tmp_path, words=words)
+    build_data.run(root)
+    saved = read_json(root / "public" / "data" / "words.json")["words"][0]
+    assert saved["word"] == "How are you?"
+
+
 def test_manifest_counts_topic_images_separately(tmp_path: Path) -> None:
     """manifest.images 要能對上磁碟上的檔數：單字圖 296 + 主題圖 16 = 312。
 

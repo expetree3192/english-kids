@@ -912,3 +912,15 @@ whale 展開註記後卡高 324 px、`scrollWidth == clientWidth`（無溢出）
 
 **驗證**：三種視窗、真實點擊作答、`gridClipY=0`、`tileClipY=0`、`offscreen=0`、
 `pageScroll == innerHeight`（單屏）；vision 逐項核對四圖等大、徽章、文字齊全、無裁切。
+
+**追修（同日，使用者驗收後）**
+
+| 項目 | 處理 |
+|---|---|
+| 三個問句的單字沒有 `?`（`How are you` / `Any questions` / `May I go to the toilet`） | schema 的 word pattern 從 `^[A-Za-z][A-Za-z '\-]*$` 放寬成允許 `?`；改 3 列資料（id 不變）並 `gen_audio --force` 重生 8 檔（含慢速）——問號會改變語調，不能只改字串。加測試 `test_question_mark_is_allowed_in_word` |
+| 「ℹ️ 家長參考」→「ℹ️ 其他參考」 | `WordNote` 標題文字 |
+| 「聽一次」搬到「下一題」同一列、都放在圖片下方 | 移除頂部按鈕、底部改成 `grid-cols-2`；未作答時「下一題」用 `invisible`（保留寬度，作答時按鈕不位移，也不給小孩看到不能按的灰鈕） |
+
+**量測（三種視窗，作答前後各一次）**：兩顆按鈕 `sameRow: true`、`equalWidth: true`（175/175、284/284）、
+`belowImages: true`；作答前後 `grid` 的 y/height **完全相同**（76/608、76/404、76/464）→ 沒有版面位移；
+圖片因為讓出頂部按鈕的空間又更大（390×844：252 → **284px**）。
